@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "z-ai/glm-5.3-flash",
   "label": "glm-5.3-flash",
-  "as_of": "2026-11-27",
-  "nights": 31,
+  "as_of": "2026-11-28",
+  "nights": 32,
   "endpoint_count": 50,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -1709,7 +1709,7 @@
       "movement_flag": false,
       "price_in_per_m": 0.075,
       "price_out_per_m": 0.25,
-      "state": "within",
+      "state": "untrusted",
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -1743,7 +1743,10 @@
           "date": "2026-11-26",
           "exact": 97.2
         }
-      ]
+      ],
+      "graded_state": "within",
+      "trust_reason": "lost ZDR 2026-11-28",
+      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
       "tag": "fireworks/flex",
@@ -2686,6 +2689,11 @@
       "tag": "river",
       "reason": "delisted 2026-11-11; listed again 2026-11-14, 5 of 7 fresh nights",
       "source_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints"
+    },
+    {
+      "tag": "tenstorrent/fp8",
+      "reason": "lost ZDR 2026-11-28",
+      "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
       "tag": "together",
