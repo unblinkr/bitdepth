@@ -1,34 +1,33 @@
-# Bitdepth scorecard 2026-11-28
+# Bitdepth scorecard 2026-11-29
 
-Run `2026-11-28-live`, source `live`, started 2026-11-28T16:15:03Z, finished 2026-11-28T16:18:54Z.
+Run `2026-11-29-live`, source `live`, started 2026-11-29T16:20:31Z, finished 2026-11-29T16:24:08Z.
 Each row is one OpenRouter endpoint. Exact match is against the reference output for the same prompt; the reference rule per model is in the footer. Family columns are graded against the generated answer. All numbers are percentages unless the column says otherwise.
 
 ## gpt-oss-120b (`openai/gpt-oss-120b`)
 
 | Endpoint | Declared quant | Seed | Exact % | Compared | Div. word | Len ratio | Math | JSON | String | Needle | Echo | Err % | Misrouted | Truncated | Latency ms | Cost USD |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| deepinfra/bf16 | bf16 | yes | 100.0 | 10 | n/a | 1.00 | 100.0 | 100.0 | 66.7 | n/a | 100.0 | 93.1 | 0 | 1 | 4543.5 | 0.0002 |
-| near-ai/fp4 | fp4 | yes | 87.5 | 8 | 0 | 1.00 | 100.0 | 100.0 | 50.0 | 100.0 | 100.0 | 89.6 | 0 | 0 | 848.0 | 0.0005 |
-| coreweave/fp4 | fp4 | yes | 85.7 | 7 | 0 | 1.00 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 91.0 | 0 | 0 | 731.0 | 0.0004 |
-| akashml/fp4 | fp4 | yes | 75.0 | 8 | 0.00 | 1.00 | 100.0 | 100.0 | 33.3 | 100.0 | 100.0 | 88.2 | 0 | 1 | 1401.0 | 0.0007 |
-| venice/int4 | int4 | no | 66.7 | 6 | 0.00 | 1.00 | 100.0 | 100.0 | 66.7 | 100.0 | 100.0 | 89.6 | 0 | 0 | 1530.0 | 0.0004 |
+| akashml/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | amazon-bedrock | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | amazon-bedrock/eu-west-1 | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | baseten/fp4 | fp4 | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | baseten/fp4/us | fp4 | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | cerebras/fp16 | fp16 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
+| coreweave/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | crusoe/bf16 | bf16 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
+| deepinfra/bf16 | bf16 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | digitalocean | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
-| fireworks | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | google-vertex/global | unknown | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | groq | unknown | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | mancer/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
+| near-ai/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | nebius/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | parasail/fast | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | parasail/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | primeintellect/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | sambanova | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | siliconflow/fp8 | fp8 | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
+| venice/int4 | int4 | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 
 Reference rule: plurality among endpoints declaring bf16 or fp16. Reference endpoints: deepinfra/bf16, crusoe/bf16, cerebras/fp16. Prompts with no plurality (excluded from exact match): 0.
 
@@ -65,7 +64,6 @@ Reference rule: plurality across all endpoints (fewer than two declare bf16 or f
 | crusoe/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | deepinfra/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | deepinfra/fp8/flex | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
-| deepinfra/fp8/priority | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | deepseek | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | digitalocean | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | featherless/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
@@ -107,13 +105,13 @@ Reference rule: plurality across all endpoints (fewer than two declare bf16 or f
 | wafer/mxfp4 | mxfp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | wafer/us | mxfp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 
-Reference rule: plurality across all endpoints (fewer than two declare bf16 or fp16). Reference endpoints: wafer/us, sail-research/fp4/us, sail-research/fp4, particle-ai/us/flex, ambient/fp4, open-inference/fp4, pearl-research/fp8, particle-ai/us, tenstorrent/fp8, morph/fp8, wafer/mxfp4, pareto-inference/fp8, cloudflare, deepinfra/fp8/flex, inference-net/us, inference-net/fp8, streamlake/fp8, alibaba, deepinfra/fp8, modelrun/fp4, inceptron/fp4, cohere/fp8, river, relace/fp4, deepinfra/fp8/priority, baidu/fp8, fireworks/flex, fireworks/spot, siliconflow/fp8, deepseek, makora/fp8, nebius/fp4, crusoe/fp8, primeintellect, digitalocean, ionstream, featherless/fp8, primalabs, modal, google-vertex/global, coreweave/fp8, near-ai, venice/fp8, mistral/fp8, reka, fireworks, baseten, parasail/fp8, fireworks/us, morph/fast, baseten/fast, venice/ultrafast. Prompts with no plurality (excluded from exact match): 0.
+Reference rule: plurality across all endpoints (fewer than two declare bf16 or fp16). Reference endpoints: wafer/us, sail-research/fp4/us, sail-research/fp4, particle-ai/us/flex, ambient/fp4, open-inference/fp4, pearl-research/fp8, particle-ai/us, tenstorrent/fp8, morph/fp8, wafer/mxfp4, pareto-inference/fp8, cloudflare, deepinfra/fp8/flex, inference-net/us, inference-net/fp8, streamlake/fp8, alibaba, baidu/fp8, deepinfra/fp8, modelrun/fp4, inceptron/fp4, cohere/fp8, river, relace/fp4, fireworks/flex, fireworks/spot, siliconflow/fp8, deepseek, makora/fp8, nebius/fp4, crusoe/fp8, primeintellect, digitalocean, ionstream, featherless/fp8, primalabs, modal, google-vertex/global, coreweave/fp8, near-ai, venice/fp8, mistral/fp8, reka, fireworks, baseten, parasail/fp8, fireworks/us, morph/fast, baseten/fast, venice/ultrafast. Prompts with no plurality (excluded from exact match): 0.
 
 ## Footer
 
-- Rows: 12240; errors 12170; misrouted 0; truncated (finish_reason length) 2; skipped by runtime budget stop 0.
+- Rows: 11952; errors 11952; misrouted 0; truncated (finish_reason length) 0; skipped by runtime budget stop 0.
 - Prompts kept 144 of 144; dropped for budget: 0 ().
-- Estimate before sending: $4.3441; billed: $0.0022; cap $7.75; runtime budget stop: False.
+- Estimate before sending: $4.2817; billed: $0.0; cap $7.75; runtime budget stop: False.
 - Div. word is the median index of the first differing word, on whitespace-split words, over non-matching outputs only. Len ratio is the median of output words divided by reference words.
 - Misrouted means the provider named in the response differs from the pinned provider; those rows are excluded from every metric. Detection is at provider level, not endpoint-variant level.
 - A row counts as truncated when the endpoint stopped at max_tokens; its output is still scored as returned.
