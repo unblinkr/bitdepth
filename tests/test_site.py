@@ -137,3 +137,20 @@ def test_form_options_match_the_endpoint():
     js = (ROOT / "site" / "api" / "report-request.js").read_text()
     for o in site.WHERE_OPTIONS + site.BILL_OPTIONS + site.JOB_OPTIONS:
         assert f'"{o}"' in js, o
+
+
+def test_agent_article_and_blog_index(tmp_path):
+    import json as _json
+    data = site.load(DATA)
+    site.build(data, tmp_path, "", False, site.SITE, home=True)
+    page = (tmp_path / site.AGENT_ARTICLE_PATH / "index.html").read_text()
+    assert '<link rel="canonical" href="https://bitdepth.dev/blog/trading-agent-cheap-model">' in page
+    run = _json.loads((site.ROOT / "data" / "agentlogs" / "2026-11-19" / "run.json").read_text())
+    flash = [r for r in run["results"] if r["model"] == "deepseek-v4.1-flash-1017" and r["job"].startswith("cron:0274")][0]
+    assert (flash["sent"], flash["passed"]) == (20, 16) and "16 of 20" in page
+    assert round(flash["option_per_month_usd"]) == 23 and "about $23" in page
+    assert "$0.35" in page and round(run["total_billed_usd"], 2) == 0.35
+    assert "—" not in page
+    blog = (tmp_path / "blog" / "index.html").read_text()
+    for path, *_ in site.BLOG_POSTS:
+        assert f'href="/{path}"' in blog

@@ -656,7 +656,7 @@ def untrusted_table(m: dict[str, Any]) -> str:
 def footer() -> str:
     return """<footer><div class="wrap">
 <div><span class="fm">Bitdepth</span>Cut your AI bill. Keep the quality.<br><br>hello@bitdepth.dev<br>Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-<div><h4>Savings</h4><ul><li><a href="/#report">Free report</a></li><li><a href="/sample-report">Sample report</a></li><li><a href="/blog/five-routine-ai-jobs">The test, in full</a></li><li><a href="/#how">How it works</a></li></ul></div>
+<div><h4>Savings</h4><ul><li><a href="/#report">Free report</a></li><li><a href="/sample-report">Sample report</a></li><li><a href="/blog/five-routine-ai-jobs">The test, in full</a></li><li><a href="/blog">Blog</a></li><li><a href="/#how">How it works</a></li></ul></div>
 <div><h4>The data</h4><ul><li><a href="/leaderboard">Leaderboard</a></li><li><a href="/charts">Charts</a></li><li><a href="/method">Method</a></li><li><a href="/api-access">API</a></li><li><a href="/pricing">Data pricing</a></li><li><a href="/market">Market</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></li></ul></div>
 </div></footer>
@@ -1262,6 +1262,128 @@ def page_article(abs_base: str) -> str:
     return "".join(h)
 
 
+# The agent-log replay of Nov 19, written up. Source: data/agentlogs/2026-11-19/run.json (counts and costs only).
+AGENT_ARTICLE_PATH = "blog/trading-agent-cheap-model"
+AGENT_ARTICLE_DATE = "Dec 1, 2026"
+AGENT_ARTICLE_DATE_ISO = "2026-12-01"
+AGENT_ARTICLE_TITLE = "A trading agent ran every few minutes on a top model. A $23 model made the same call 16 times out of 20."
+AGENT_JOBS = [("Market and position monitor", "about 8,500", "about $3,700"),
+              ("Strategy self-review", "about 970", "about $3,000"),
+              ("App auto-builder", "about 1,800", "about $2,700")]
+AGENT_REPLAY = [("Claude Opus 4.6 (the original)", "reference", "about $3,700"),
+                ("DeepSeek V4.1 Flash", "16 of 20", "about $23"),
+                ("gpt-oss-120b", "13 of 20", "about $22"),
+                ("DeepSeek V4 Pro", "12 of 20", "about $650")]
+
+# Every post on the blog, newest first: (path, date, title, one line).
+BLOG_POSTS = [
+    (AGENT_ARTICLE_PATH, AGENT_ARTICLE_DATE, AGENT_ARTICLE_TITLE,
+     "We replayed a public OpenClaw agent's busiest scheduled job on cheaper models. Close, but not a pass."),
+    (ARTICLE_PATH, ARTICLE_DATE, "Five routine AI jobs: $258 on a top model, $11 on open models",
+     "Four of the five moved without one wrong answer. The fifth should stay where it is."),
+]
+
+
+def _table(head_: list[str], rows_: list[tuple]) -> str:
+    th = "".join(f'<th scope="col"{" class=\"num\"" if i else ""}>{escape(c)}</th>' for i, c in enumerate(head_))
+    tb = "".join("<tr>" + "".join(f'<td{" class=\"num\"" if i else ""}>{"<b>" + escape(c) + "</b>" if not i else escape(c)}</td>'
+                                  for i, c in enumerate(r)) + "</tr>" for r in rows_)
+    return f'<div class="rep doc art-t"><div class="rep-s"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div></div>'
+
+
+def page_agent_article(abs_base: str) -> str:
+    """/blog/trading-agent-cheap-model: the Nov 19 replay of one public OpenClaw user's scheduled jobs. A dated result."""
+    title = "A trading agent, a top model, and a $23 alternative | Bitdepth"
+    desc = ("We replayed 20 runs of a public OpenClaw trading agent's market monitor on cheaper models. "
+            "DeepSeek V4.1 Flash made the same call 16 times out of 20 at about $23 a month instead of $3,700. Not a pass yet.")
+    url = f"{abs_base}/{AGENT_ARTICLE_PATH}"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": AGENT_ARTICLE_TITLE,
+                     "datePublished": AGENT_ARTICLE_DATE_ISO, "author": {"@type": "Organization", "name": "Bitdepth"},
+                     "publisher": {"@type": "Organization", "name": "Bitdepth"}, "mainEntityOfPage": url, "description": desc})
+    h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
+         '<link rel="stylesheet" href="/assets/home.css">\n'
+         f'<script type="application/ld+json">{ld}</script>\n<div class="home">\n', nav("", "article")]
+    h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
+<h1>{escape(AGENT_ARTICLE_TITLE)}</h1>
+<p class="sub">Close enough to deserve a real test. Not close enough to move.</p></div></div></section>
+<section class="hsec"><div class="wrap narrow"><article class="art">
+<p class="art-by">Bitdepth &middot; {AGENT_ARTICLE_DATE} &middot; test run Nov 19, 2026</p>
+<p>Some people publish their AI agent logs. We took one public set from an OpenClaw user and asked a simple question. How much of this work needs the expensive model?</p>
+<p>The busiest scheduled job was a market monitor. It ran on Claude Opus 4.6, about 130 times in 36 hours. We replayed 20 of those runs on a model that costs under 1% as much. It made the same decision 16 times.</p>
+<p>That is not a pass. It is close enough to deserve a real test. Here is what we did, and where it falls short.</p>
+
+<h2>What the logs showed</h2>
+<p>The logs come from <a href="https://pypi.org/project/dataclaw/">DataClaw</a>, an open tool that exports agent sessions and removes secrets before anyone shares them. This user had 199 OpenClaw sessions. Eleven jobs ran on a schedule, all on Opus 4.6. These were the three largest.</p>
+</article>
+{_table(["Scheduled job", "Runs a month", "Cost a month at list price"], AGENT_JOBS)}
+<article class="art">
+<p>That is about $9,400 a month. Two cautions on that number. The run counts are 36 hours of activity projected to a month. And the prices are OpenRouter list prices. This user may pay less through a subscription, and we can't see their bill.</p>
+<p>The monitor is the interesting job. Each run reads about 84,000 tokens of context, checks prices and positions, then does one of two things. It stays quiet, or it writes an alert. It stayed quiet in 49 of 134 runs.</p>
+<p>Scheduled work was 16% of this user's token spend. The rest was a person talking to the agent. So even for a heavy automation user, most of the bill was interactive.</p>
+
+<h2>The test</h2>
+<p>We took 20 monitor runs, ten quiet and ten alerts. Each cheaper model got the same job instructions and the same tool results the original model saw. Then we compared one thing: did it make the same call, quiet or alert? Code did the comparing. No model graded another model.</p>
+</article>
+{_table(["Model", "Same call as the original", "Cost a month on this job"], AGENT_REPLAY)}
+<article class="art">
+<p>Our pass bar is 90%. Nothing passed.</p>
+<p>Flash missed four. Three were alerts where the original stayed quiet. One was silence where the original alerted, and that is the expensive kind of miss. DeepSeek V4 Pro returned an empty message on five quiet runs, which we counted as misses.</p>
+<p>The whole test cost $0.35.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li><b>Twenty runs is a small sample.</b> Four misses could be three or six on another draw.</li>
+<li><b>The cheap models never saw the agent's own instructions.</b> The public export leaves out the system prompt, and that prompt holds the rules for when to alert. The cheaper models were guessing those rules. We expect a higher score with the full prompt. We have not measured it.</li>
+<li><b>"Same call as Opus" is not "the right call."</b> Opus is the reference here, not the truth.</li>
+<li><b>We compared the decision, not the wording.</b> A correct alert with a worse explanation still counts as a match.</li>
+<li><b>We threw out a result that looked better.</b> A second job scored 90% on two models. Its sample had only two quiet runs in 20, so a model that always alerts would score 90% too. The script now needs at least five runs of each decision before it grades a job.</li>
+</ul>
+
+<h2>Two other things the public logs showed</h2>
+<p><b>Some people have already done this by hand.</b> A second public set, from a Hermes Agent user, held 278 sessions. Most were an automated review pipeline, and all of it ran on cheap open models: Kimi, GLM, MiniMax and DeepSeek. The whole set came to about $13 at list price, estimated from the visible text.</p>
+<p><b>Coding logs had no scheduled work.</b> Two coding-only sets showed none at all. Interactive coding is a different problem, and nothing here says a cheap model can stand in for a top one there.</p>
+
+<h2>Run it on your own logs</h2>
+<p>The script is public at <a href="https://github.com/unblinkr/bitdepth">github.com/unblinkr/bitdepth</a>, in <code>probe/agentlogs.py</code>. The first step is free, needs no API key and sends nothing anywhere.</p>
+<ol>
+<li>Export your sessions to a local file. Nothing is uploaded.<br><code>pip install -U dataclaw</code><br><code>dataclaw export --source openclaw --no-push --output my_sessions.jsonl</code></li>
+<li>Group them into jobs and see which scheduled jobs cost the most.<br><code>git clone https://github.com/unblinkr/bitdepth &amp;&amp; cd bitdepth</code><br><code>pip install -r requirements.txt</code><br><code>python -m probe.agentlogs my_sessions.jsonl</code></li>
+</ol>
+<p>If a scheduled job shows up near the top of that list, we will run the replay on it and write up the result, free, for the first ten people who ask. With your full logs the test includes your system prompt, which is the part this one lacked. Write to <a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a>.</p>
+<p>If your agent already runs on cheap models, we'd like to hear that too. Tell us which jobs you moved and which ones you had to move back.</p>
+<p class="art-by">Counts and costs for this test are public: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/agentlogs/2026-11-19">data/agentlogs/2026-11-19</a>. Log text stays private. Numbers against a stated reference, not a claim about why any model answers as it does.</p>
+</article>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+</div></section>
+""")
+    h.append(footer())
+    h.append("</div></body></html>\n")
+    return "".join(h)
+
+
+def page_blog(abs_base: str) -> str:
+    """/blog: every post, newest first."""
+    title = "Blog | Bitdepth"
+    desc = "Tests of real and sample AI jobs on cheaper models: what moved, what failed, and what it cost."
+    url = f"{abs_base}/blog"
+    h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
+         '<link rel="stylesheet" href="/assets/home.css">\n<div class="home">\n', nav("", "article")]
+    items = "".join(f'<h2><a href="/{p}">{escape(t)}</a></h2><p class="art-by">{escape(d)}</p><p>{escape(line)}</p>'
+                    for p, d, t, line in BLOG_POSTS)
+    h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
+<h1>Blog</h1>
+<p class="sub">{escape(desc)}</p></div></div></section>
+<section class="hsec"><div class="wrap narrow"><article class="art">
+{items}
+</article>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+</div></section>
+""")
+    h.append(footer())
+    h.append("</div></body></html>\n")
+    return "".join(h)
+
+
 def og_home(path: Path) -> None:
     """Share card for the home page and the sample report: the headline and the two bars."""
     from PIL import Image, ImageDraw
@@ -1308,6 +1430,8 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             w("index.html", page_home(data, abs_base))
             w("sample-report/index.html", page_sample(abs_base))
             w(f"{ARTICLE_PATH}/index.html", page_article(abs_base))
+            w(f"{AGENT_ARTICLE_PATH}/index.html", page_agent_article(abs_base))
+            w("blog/index.html", page_blog(abs_base))
             og_home(out / "og" / "home.png")
             written.append(out / "og" / "home.png")
     w("charts/index.html", page_charts(data, base, "/", preview, abs_base))
@@ -1340,7 +1464,7 @@ def sitemap(site: Path, data: dict[str, Any]) -> None:
     text = p.read_text() if p.exists() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     as_of = data["index"]["as_of"]
-    urls = [f"{SITE}/sample-report", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
+    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
     add = "".join(f"  <url><loc>{u}</loc><lastmod>{as_of}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n"
                   for u in urls if f"<loc>{u}</loc>" not in text)
     text = text.replace(f"<loc>{SITE}/</loc><lastmod>", f"<loc>{SITE}/</loc><lastmod>{as_of}</lastmod><x>", 1)
