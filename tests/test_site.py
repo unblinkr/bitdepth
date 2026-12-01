@@ -154,3 +154,12 @@ def test_agent_article_and_blog_index(tmp_path):
     blog = (tmp_path / "blog" / "index.html").read_text()
     for path, *_ in site.BLOG_POSTS:
         assert f'href="/{path}"' in blog
+
+
+def test_newsletter_box_on_blog_pages(tmp_path):
+    data = site.load(DATA)
+    site.build(data, tmp_path, "", False, site.SITE, home=True)
+    for rel in (site.ARTICLE_PATH, site.AGENT_ARTICLE_PATH, "blog"):
+        page = (tmp_path / rel / "index.html").read_text()
+        assert f'href="{site.SUBSTACK_URL}"' in page and "AI price watch" in page
+    assert site.SUBSTACK_URL not in (tmp_path / "sample-report" / "index.html").read_text()

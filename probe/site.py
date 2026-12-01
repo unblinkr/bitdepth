@@ -1254,6 +1254,7 @@ def page_article(abs_base: str) -> str:
 <p>Or we do it for you. Send us a sample of your routine AI jobs and we send back a report: what each job costs now, which ones pass on a cheaper model, and which should stay. It is free. <a href="/sample-report">See a sample report.</a></p>
 <p class="art-by">The raw data for this test is public: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/routine/2026-11-13-pass2">data/routine/2026-11-13-pass2</a>. Numbers against a stated answer. Not a claim about why any host answers as it does.</p>
 </article>
+{NEWSLETTER_BOX}
 <div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
 </div></section>
 """)
@@ -1274,6 +1275,14 @@ AGENT_REPLAY = [("Claude Opus 4.6 (the original)", "reference", "about $3,700"),
                 ("DeepSeek V4.1 Flash", "16 of 20", "about $23"),
                 ("gpt-oss-120b", "13 of 20", "about $22"),
                 ("DeepSeek V4 Pro", "12 of 20", "about $650")]
+
+# Weekly newsletter: the Substack publication (renamed from Paddock.Finance to Bitdepth.dev). Shown on every blog page.
+SUBSTACK_URL = "https://substack.com/@bitdepthdev"
+NEWSLETTER_BOX = (
+    '<div class="nl"><h3>One email a week: AI price watch</h3>'
+    '<p>What changed in open-model prices and host quality this week, from our nightly checks, plus one real job we tested on a cheaper model. Free.</p>'
+    f'<a class="btn" href="{SUBSTACK_URL}" rel="noopener">Subscribe on Substack</a></div>\n'
+)
 
 # Every post on the blog, newest first: (path, date, title, one line).
 BLOG_POSTS = [
@@ -1353,6 +1362,7 @@ def page_agent_article(abs_base: str) -> str:
 <p>If your agent already runs on cheap models, we'd like to hear that too. Tell us which jobs you moved and which ones you had to move back.</p>
 <p class="art-by">Counts and costs for this test are public: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/agentlogs/2026-11-19">data/agentlogs/2026-11-19</a>. Log text stays private. Numbers against a stated reference, not a claim about why any model answers as it does.</p>
 </article>
+{NEWSLETTER_BOX}
 <div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
 </div></section>
 """)
@@ -1376,6 +1386,7 @@ def page_blog(abs_base: str) -> str:
 <section class="hsec"><div class="wrap narrow"><article class="art">
 {items}
 </article>
+{NEWSLETTER_BOX}
 <div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
 </div></section>
 """)
