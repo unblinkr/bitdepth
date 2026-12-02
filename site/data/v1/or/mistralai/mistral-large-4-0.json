@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "mistralai/mistral-large-4-0",
   "label": "mistral-large-4-0",
-  "as_of": "2026-12-01",
-  "nights": 35,
+  "as_of": "2026-12-02",
+  "nights": 36,
   "endpoint_count": 2,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -44,7 +44,7 @@
       "movement_flag": false,
       "price_in_per_m": 0.77,
       "price_out_per_m": 2.31,
-      "state": "within",
+      "state": "untrusted",
       "nightly_exact": [
         {
           "date": "2026-11-05",
@@ -98,7 +98,10 @@
           "date": "2026-11-30",
           "exact": null
         }
-      ]
+      ],
+      "graded_state": "within",
+      "trust_reason": "lost ZDR 2026-12-02",
+      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
       "tag": "mistral/zdr",
@@ -179,6 +182,12 @@
     }
   ],
   "first_look_until": null,
-  "untrusted": [],
+  "untrusted": [
+    {
+      "tag": "mistral/eu",
+      "reason": "lost ZDR 2026-12-02",
+      "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
+    }
+  ],
   "footer": "Numbers against a stated reference. Not a claim about intent."
 }

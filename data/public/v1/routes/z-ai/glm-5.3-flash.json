@@ -2,12 +2,11 @@
   "schema": "bitdepth.routelist.v1",
   "model": "z-ai/glm-5.3-flash",
   "label": "glm-5.3-flash",
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first",
   "allow": [
     "relace/fp4",
     "darkbloom/fp4",
-    "open-inference/fp4",
     "streamlake/fp8",
     "deepinfra/fp4",
     "cohere/nvfp4",
@@ -44,12 +43,6 @@
       "declared_quant": "fp4",
       "nights": 9,
       "blended_price_per_m": 0.0938
-    },
-    {
-      "tag": "open-inference/fp4",
-      "declared_quant": "fp4",
-      "nights": 9,
-      "blended_price_per_m": 0.1175
     },
     {
       "tag": "streamlake/fp8",
@@ -240,6 +233,10 @@
       "why": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     },
     {
+      "tag": "open-inference/fp4",
+      "why": "lost ZDR 2026-12-02"
+    },
+    {
       "tag": "parasail/fp4",
       "why": "delisted 2026-11-19"
     },
@@ -273,7 +270,7 @@
     },
     {
       "tag": "tenstorrent/fp8",
-      "why": "lost ZDR 2026-11-28"
+      "why": "lost ZDR 2026-12-02"
     },
     {
       "tag": "together",
@@ -297,7 +294,6 @@
       "only": [
         "relace/fp4",
         "darkbloom/fp4",
-        "open-inference/fp4",
         "streamlake/fp8",
         "deepinfra/fp4",
         "cohere/nvfp4",

@@ -1,6 +1,6 @@
-# Bitdepth scorecard 2026-12-01
+# Bitdepth scorecard 2026-12-02
 
-Run `2026-12-01-live`, source `live`, started 2026-12-01T00:09:29Z, finished 2026-12-01T00:13:36Z.
+Run `2026-12-02-live`, source `live`, started 2026-12-02T04:35:54Z, finished 2026-12-02T04:39:43Z.
 Each row is one OpenRouter endpoint. Exact match is against the reference output for the same prompt; the reference rule per model is in the footer. Family columns are graded against the generated answer. All numbers are percentages unless the column says otherwise.
 
 ## gpt-oss-120b (`openai/gpt-oss-120b`)
@@ -85,16 +85,14 @@ Reference rule: plurality across all endpoints (fewer than two declare bf16 or f
 | morph/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | near-ai | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | nebius/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
-| open-inference/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | parasail/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | pareto-inference/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | particle-ai/us | unknown | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | particle-ai/us/flex | unknown | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
-| pearl-research/fp8 | fp8 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
+| pearl-research/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | primalabs | unknown | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | primeintellect | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | reka | unknown | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
-| relace/fast | fp4 | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | relace/fp4 | fp4 | no | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | river | unknown | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | sail-research/fp4 | fp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
@@ -106,13 +104,13 @@ Reference rule: plurality across all endpoints (fewer than two declare bf16 or f
 | wafer/mxfp4 | mxfp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 | wafer/us | mxfp4 | yes | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 100.0 | 0 | 0 | n/a | 0.0000 |
 
-Reference rule: plurality across all endpoints (fewer than two declare bf16 or fp16). Reference endpoints: sail-research/fp4/us, sail-research/fp4, wafer/us, particle-ai/us/flex, ambient/fp4, open-inference/fp4, pearl-research/fp8, particle-ai/us, tenstorrent/fp8, morph/fp8, wafer/mxfp4, pareto-inference/fp8, cloudflare, deepinfra/fp8/flex, inference-net/us, inference-net/fp8, streamlake/fp8, deepinfra/fp8, modelrun/fp4, cohere/fp8, river, relace/fp4, relace/fast, inceptron/fp4, fireworks/flex, doubleword/fp8, fireworks/spot, siliconflow/fp8, deepseek, makora/fp8, alibaba, crusoe/fp8, primeintellect, nebius/fp4, digitalocean, ionstream, featherless/fp8, primalabs, modal, baidu/fp8, google-vertex/global, coreweave/fp8, near-ai, venice/fp8, mistral/fp8, reka, fireworks, baseten, parasail/fp8, fireworks/us, morph/fast, baseten/fast. Prompts with no plurality (excluded from exact match): 0.
+Reference rule: plurality across all endpoints (fewer than two declare bf16 or fp16). Reference endpoints: sail-research/fp4/us, sail-research/fp4, wafer/us, particle-ai/us/flex, ambient/fp4, particle-ai/us, tenstorrent/fp8, morph/fp8, pearl-research/fp4, wafer/mxfp4, pareto-inference/fp8, cloudflare, deepinfra/fp8/flex, inference-net/us, inference-net/fp8, deepinfra/fp8, modelrun/fp4, reka, cohere/fp8, river, streamlake/fp8, relace/fp4, inceptron/fp4, fireworks/flex, doubleword/fp8, fireworks/spot, siliconflow/fp8, deepseek, makora/fp8, alibaba, primeintellect, digitalocean, ionstream, crusoe/fp8, featherless/fp8, primalabs, modal, baidu/fp8, google-vertex/global, coreweave/fp8, near-ai, venice/fp8, mistral/fp8, nebius/fp4, fireworks, baseten, parasail/fp8, fireworks/us, morph/fast, baseten/fast. Prompts with no plurality (excluded from exact match): 0.
 
 ## Footer
 
-- Rows: 12096; errors 12096; misrouted 0; truncated (finish_reason length) 0; skipped by runtime budget stop 0.
+- Rows: 11808; errors 11808; misrouted 0; truncated (finish_reason length) 0; skipped by runtime budget stop 0.
 - Prompts kept 144 of 144; dropped for budget: 0 ().
-- Estimate before sending: $4.421; billed: $0.0; cap $7.75; runtime budget stop: False.
+- Estimate before sending: $4.3968; billed: $0.0; cap $7.75; runtime budget stop: False.
 - Div. word is the median index of the first differing word, on whitespace-split words, over non-matching outputs only. Len ratio is the median of output words divided by reference words.
 - Misrouted means the provider named in the response differs from the pinned provider; those rows are excluded from every metric. Detection is at provider level, not endpoint-variant level.
 - A row counts as truncated when the endpoint stopped at max_tokens; its output is still scored as returned.

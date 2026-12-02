@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "z-ai/glm-5.3-flash",
   "label": "glm-5.3-flash",
-  "as_of": "2026-12-01",
-  "nights": 35,
+  "as_of": "2026-12-02",
+  "nights": 36,
   "endpoint_count": 50,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -964,7 +964,7 @@
       "movement_flag": false,
       "price_in_per_m": 0.04,
       "price_out_per_m": 0.35,
-      "state": "within",
+      "state": "untrusted",
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -1002,7 +1002,10 @@
           "date": "2026-11-30",
           "exact": null
         }
-      ]
+      ],
+      "graded_state": "within",
+      "trust_reason": "lost ZDR 2026-12-02",
+      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
       "tag": "friendli",
@@ -1844,7 +1847,7 @@
         }
       ],
       "graded_state": "within",
-      "trust_reason": "lost ZDR 2026-11-28",
+      "trust_reason": "lost ZDR 2026-12-02",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
@@ -2822,6 +2825,11 @@
       "source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     },
     {
+      "tag": "open-inference/fp4",
+      "reason": "lost ZDR 2026-12-02",
+      "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
+    },
+    {
       "tag": "parasail/fp4",
       "reason": "delisted 2026-11-19",
       "source_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints"
@@ -2848,7 +2856,7 @@
     },
     {
       "tag": "tenstorrent/fp8",
-      "reason": "lost ZDR 2026-11-28",
+      "reason": "lost ZDR 2026-12-02",
       "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
