@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "mistralai/mistral-large-4-0",
   "label": "mistral-large-4-0",
-  "as_of": "2026-12-02",
-  "nights": 36,
+  "as_of": "2026-12-03",
+  "nights": 37,
   "endpoint_count": 2,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -42,8 +42,8 @@
       },
       "movement": 0.0,
       "movement_flag": false,
-      "price_in_per_m": 0.77,
-      "price_out_per_m": 2.31,
+      "price_in_per_m": null,
+      "price_out_per_m": null,
       "state": "untrusted",
       "nightly_exact": [
         {
@@ -108,17 +108,17 @@
       "provider_slug": "mistral",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 13,
+      "nights": 14,
       "exact": 100.0,
       "exact_sd": 0.0,
-      "string": 75.8,
+      "string": 75.7,
       "self_agree": 89.5,
       "families": {
-        "math": 99.0,
-        "json": 50.8,
-        "string": 75.8,
+        "math": 99.1,
+        "json": 50.0,
+        "string": 75.7,
         "needle": 100.0,
-        "echo": 89.0
+        "echo": 89.2
       },
       "movement": 0.0,
       "movement_flag": false,
@@ -177,6 +177,10 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 100.0
         }
       ]
     }

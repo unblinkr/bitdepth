@@ -2,12 +2,11 @@
   "schema": "bitdepth.routelist.v1",
   "model": "deepseek/deepseek-v4-pro",
   "label": "deepseek-v4-pro",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first",
   "allow": [
     "relace/fp4",
     "siliconflow/fp8",
-    "streamlake/fp8",
     "deepinfra/fp8/flex",
     "deepinfra/fp8",
     "alibaba/fp8",
@@ -21,67 +20,61 @@
     {
       "tag": "relace/fp4",
       "declared_quant": "fp4",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 1.0432
     },
     {
       "tag": "siliconflow/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 1.1
-    },
-    {
-      "tag": "streamlake/fp8",
-      "declared_quant": "fp8",
-      "nights": 36,
-      "blended_price_per_m": 1.1227
     },
     {
       "tag": "deepinfra/fp8/flex",
       "declared_quant": "fp8",
-      "nights": 18,
+      "nights": 19,
       "blended_price_per_m": 1.3
     },
     {
       "tag": "deepinfra/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 1.625
     },
     {
       "tag": "alibaba/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 1.77
     },
     {
       "tag": "alibaba/fp8/us-east-1",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 1.95
     },
     {
       "tag": "venice",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 2.0627
     },
     {
       "tag": "baidu/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 2.1125
     },
     {
       "tag": "azure/us",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 2.39
     },
     {
       "tag": "deepinfra/fp8/priority",
       "declared_quant": "fp8",
-      "nights": 18,
+      "nights": 19,
       "blended_price_per_m": 2.4375
     }
   ],
@@ -113,6 +106,10 @@
     {
       "tag": "novita/fp8",
       "why": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    },
+    {
+      "tag": "streamlake/fp8",
+      "why": "delisted 2026-12-03"
     }
   ],
   "openrouter": {
@@ -120,7 +117,6 @@
       "only": [
         "relace/fp4",
         "siliconflow/fp8",
-        "streamlake/fp8",
         "deepinfra/fp8/flex",
         "deepinfra/fp8",
         "alibaba/fp8",

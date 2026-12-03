@@ -2,9 +2,9 @@
   "schema": "bitdepth.or.v1",
   "model": "google/gemma-4-31b-it",
   "label": "gemma-4-31b-it",
-  "as_of": "2026-12-02",
-  "nights": 36,
-  "endpoint_count": 22,
+  "as_of": "2026-12-03",
+  "nights": 37,
+  "endpoint_count": 24,
   "reference_rule": "plurality among endpoints declaring bf16 or fp16",
   "method_url": "https://bitdepth.dev/method",
   "primary_columns": [
@@ -142,19 +142,19 @@
       "provider_slug": "sambanova",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 94.3,
-      "exact_sd": 6.0,
-      "string": 53.0,
+      "nights": 10,
+      "exact": 93.7,
+      "exact_sd": 5.9,
+      "string": 52.7,
       "self_agree": 100.0,
       "families": {
-        "math": 44.9,
+        "math": 45.2,
         "json": 100.0,
-        "string": 53.0,
+        "string": 52.7,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -5.6,
+      "movement": -9.2,
       "movement_flag": false,
       "price_in_per_m": 0.38,
       "price_out_per_m": 1.15,
@@ -195,6 +195,72 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 89.1
+        }
+      ]
+    },
+    {
+      "tag": "open-inference/bf16",
+      "provider_slug": "open-inference",
+      "declared_quant": "bf16",
+      "declared_changed": false,
+      "nights": 1,
+      "exact": 93.5,
+      "exact_sd": 0.0,
+      "string": 50.0,
+      "self_agree": null,
+      "families": {
+        "math": 37.5,
+        "json": 100.0,
+        "string": 50.0,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.34,
+      "state": "no_data",
+      "nightly_exact": [
+        {
+          "date": "2026-12-03",
+          "exact": 93.5
+        }
+      ]
+    },
+    {
+      "tag": "crusoe",
+      "provider_slug": "crusoe",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 2,
+      "exact": 92.0,
+      "exact_sd": 0.0,
+      "string": 50.0,
+      "self_agree": null,
+      "families": {
+        "math": 45.8,
+        "json": 100.0,
+        "string": 50.0,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.14,
+      "price_out_per_m": 0.4,
+      "state": "no_data",
+      "nightly_exact": [
+        {
+          "date": "2026-11-30",
+          "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 92.0
         }
       ]
     },
@@ -203,19 +269,19 @@
       "provider_slug": "siliconflow",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 90.6,
-      "exact_sd": 4.9,
-      "string": 56.3,
+      "nights": 10,
+      "exact": 90.2,
+      "exact_sd": 4.8,
+      "string": 56.0,
       "self_agree": 92.3,
       "families": {
-        "math": 42.1,
+        "math": 42.0,
         "json": 100.0,
-        "string": 56.3,
+        "string": 56.0,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -3.8,
+      "movement": -5.5,
       "movement_flag": false,
       "price_in_per_m": 0.75,
       "price_out_per_m": 1.0,
@@ -256,6 +322,10 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 86.9
         }
       ]
     },
@@ -278,9 +348,9 @@
       },
       "movement": -2.2,
       "movement_flag": false,
-      "price_in_per_m": 0.14,
-      "price_out_per_m": 0.4,
-      "state": "within",
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -318,26 +388,29 @@
           "date": "2026-11-30",
           "exact": null
         }
-      ]
+      ],
+      "graded_state": "within",
+      "trust_reason": "delisted 2026-12-03",
+      "trust_source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
       "tag": "parasail/fp8",
       "provider_slug": "parasail",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 89.1,
-      "exact_sd": 5.7,
-      "string": 54.2,
+      "nights": 10,
+      "exact": 89.2,
+      "exact_sd": 5.3,
+      "string": 53.7,
       "self_agree": 92.6,
       "families": {
         "math": 42.0,
         "json": 100.0,
-        "string": 54.2,
+        "string": 53.7,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -3.5,
+      "movement": -5.0,
       "movement_flag": false,
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.4,
@@ -378,67 +451,10 @@
         {
           "date": "2026-11-30",
           "exact": null
-        }
-      ]
-    },
-    {
-      "tag": "deepinfra/fp8/priority",
-      "provider_slug": "deepinfra",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 9,
-      "exact": 88.3,
-      "exact_sd": 5.4,
-      "string": 54.8,
-      "self_agree": 92.3,
-      "families": {
-        "math": 40.2,
-        "json": 100.0,
-        "string": 54.8,
-        "needle": 100.0,
-        "echo": 99.4
-      },
-      "movement": -0.3,
-      "movement_flag": false,
-      "price_in_per_m": 0.3,
-      "price_out_per_m": 0.6,
-      "state": "within",
-      "nightly_exact": [
-        {
-          "date": "2026-11-10",
-          "exact": 92.7
         },
         {
-          "date": "2026-11-11",
-          "exact": null
-        },
-        {
-          "date": "2026-11-12",
-          "exact": 90.2
-        },
-        {
-          "date": "2026-11-14",
-          "exact": 88.9
-        },
-        {
-          "date": "2026-11-16",
-          "exact": 75.5
-        },
-        {
-          "date": "2026-11-19",
-          "exact": 88.9
-        },
-        {
-          "date": "2026-11-23",
-          "exact": 91.3
-        },
-        {
-          "date": "2026-11-26",
-          "exact": 90.6
-        },
-        {
-          "date": "2026-11-30",
-          "exact": null
+          "date": "2026-12-03",
+          "exact": 89.9
         }
       ]
     },
@@ -447,19 +463,19 @@
       "provider_slug": "deepinfra",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 88.2,
-      "exact_sd": 6.2,
-      "string": 54.8,
+      "nights": 10,
+      "exact": 88.8,
+      "exact_sd": 6.0,
+      "string": 54.2,
       "self_agree": 92.5,
       "families": {
-        "math": 39.9,
+        "math": 40.6,
         "json": 100.0,
-        "string": 54.8,
+        "string": 54.2,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -0.3,
+      "movement": 1.0,
       "movement_flag": false,
       "price_in_per_m": 0.16,
       "price_out_per_m": 0.32,
@@ -500,27 +516,128 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 92.8
         }
       ]
+    },
+    {
+      "tag": "deepinfra/fp8/priority",
+      "provider_slug": "deepinfra",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 10,
+      "exact": 88.5,
+      "exact_sd": 5.1,
+      "string": 54.2,
+      "self_agree": 92.3,
+      "families": {
+        "math": 40.6,
+        "json": 100.0,
+        "string": 54.2,
+        "needle": 100.0,
+        "echo": 99.5
+      },
+      "movement": 0.0,
+      "movement_flag": false,
+      "price_in_per_m": 0.3,
+      "price_out_per_m": 0.6,
+      "state": "within",
+      "nightly_exact": [
+        {
+          "date": "2026-11-10",
+          "exact": 92.7
+        },
+        {
+          "date": "2026-11-11",
+          "exact": null
+        },
+        {
+          "date": "2026-11-12",
+          "exact": 90.2
+        },
+        {
+          "date": "2026-11-14",
+          "exact": 88.9
+        },
+        {
+          "date": "2026-11-16",
+          "exact": 75.5
+        },
+        {
+          "date": "2026-11-19",
+          "exact": 88.9
+        },
+        {
+          "date": "2026-11-23",
+          "exact": 91.3
+        },
+        {
+          "date": "2026-11-26",
+          "exact": 90.6
+        },
+        {
+          "date": "2026-11-30",
+          "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 89.9
+        }
+      ]
+    },
+    {
+      "tag": "io-net",
+      "provider_slug": "io-net",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 1,
+      "exact": 87.9,
+      "exact_sd": 0.0,
+      "string": 54.2,
+      "self_agree": null,
+      "families": {
+        "math": 41.7,
+        "json": 100.0,
+        "string": 54.2,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
+      "nightly_exact": [
+        {
+          "date": "2026-11-10",
+          "exact": 87.9
+        }
+      ],
+      "graded_state": "no_data",
+      "trust_reason": "delisted 2026-11-11",
+      "trust_source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
       "tag": "deepinfra/fp8",
       "provider_slug": "deepinfra",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 87.9,
-      "exact_sd": 7.7,
-      "string": 54.8,
+      "nights": 10,
+      "exact": 87.6,
+      "exact_sd": 7.2,
+      "string": 54.2,
       "self_agree": 93.0,
       "families": {
-        "math": 40.2,
+        "math": 40.1,
         "json": 100.0,
-        "string": 54.8,
+        "string": 54.2,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": 0.2,
+      "movement": -2.0,
       "movement_flag": false,
       "price_in_per_m": 0.2,
       "price_out_per_m": 0.4,
@@ -561,40 +678,41 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 85.5
         }
       ]
     },
     {
-      "tag": "io-net",
-      "provider_slug": "io-net",
+      "tag": "friendli/zdr",
+      "provider_slug": "friendli",
       "declared_quant": "unknown",
       "declared_changed": false,
       "nights": 1,
-      "exact": 87.9,
+      "exact": 86.2,
       "exact_sd": 0.0,
-      "string": 54.2,
+      "string": 50.0,
       "self_agree": null,
       "families": {
-        "math": 41.7,
+        "math": 39.6,
         "json": 100.0,
-        "string": 54.2,
+        "string": 50.0,
         "needle": 100.0,
         "echo": 100.0
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": null,
-      "price_out_per_m": null,
-      "state": "untrusted",
+      "price_in_per_m": 0.14,
+      "price_out_per_m": 0.4,
+      "state": "no_data",
       "nightly_exact": [
         {
-          "date": "2026-11-10",
-          "exact": 87.9
+          "date": "2026-12-03",
+          "exact": 86.2
         }
-      ],
-      "graded_state": "no_data",
-      "trust_reason": "delisted 2026-11-11",
-      "trust_source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
+      ]
     },
     {
       "tag": "dekallm",
@@ -641,23 +759,72 @@
       "trust_source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
+      "tag": "primeintellect/fp8",
+      "provider_slug": "primeintellect",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 6,
+      "exact": 83.6,
+      "exact_sd": 5.7,
+      "string": 58.3,
+      "self_agree": 94.5,
+      "families": {
+        "math": 43.0,
+        "json": 100.0,
+        "string": 58.3,
+        "needle": 100.0,
+        "echo": 99.2
+      },
+      "movement": 5.6,
+      "movement_flag": false,
+      "price_in_per_m": 0.2,
+      "price_out_per_m": 0.335,
+      "state": "no_data",
+      "nightly_exact": [
+        {
+          "date": "2026-11-16",
+          "exact": 73.5
+        },
+        {
+          "date": "2026-11-19",
+          "exact": 86.6
+        },
+        {
+          "date": "2026-11-23",
+          "exact": 81.2
+        },
+        {
+          "date": "2026-11-26",
+          "exact": 88.5
+        },
+        {
+          "date": "2026-11-30",
+          "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 88.4
+        }
+      ]
+    },
+    {
       "tag": "coreweave/fp4",
       "provider_slug": "coreweave",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 83.1,
-      "exact_sd": 4.6,
-      "string": 53.6,
+      "nights": 10,
+      "exact": 83.0,
+      "exact_sd": 4.3,
+      "string": 52.6,
       "self_agree": 85.3,
       "families": {
-        "math": 40.5,
+        "math": 40.4,
         "json": 100.0,
-        "string": 53.6,
+        "string": 52.6,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -3.6,
+      "movement": -4.6,
       "movement_flag": false,
       "price_in_per_m": 0.1,
       "price_out_per_m": 0.34,
@@ -698,51 +865,10 @@
         {
           "date": "2026-11-30",
           "exact": null
-        }
-      ]
-    },
-    {
-      "tag": "primeintellect/fp8",
-      "provider_slug": "primeintellect",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 5,
-      "exact": 82.5,
-      "exact_sd": 5.8,
-      "string": 59.4,
-      "self_agree": 94.5,
-      "families": {
-        "math": 42.3,
-        "json": 100.0,
-        "string": 59.4,
-        "needle": 100.0,
-        "echo": 99.0
-      },
-      "movement": 5.0,
-      "movement_flag": false,
-      "price_in_per_m": 0.172,
-      "price_out_per_m": 0.288,
-      "state": "no_data",
-      "nightly_exact": [
-        {
-          "date": "2026-11-16",
-          "exact": 73.5
         },
         {
-          "date": "2026-11-19",
-          "exact": 86.6
-        },
-        {
-          "date": "2026-11-23",
-          "exact": 81.2
-        },
-        {
-          "date": "2026-11-26",
-          "exact": 88.5
-        },
-        {
-          "date": "2026-11-30",
-          "exact": null
+          "date": "2026-12-03",
+          "exact": 81.9
         }
       ]
     },
@@ -751,19 +877,19 @@
       "provider_slug": "modal",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 81.8,
-      "exact_sd": 7.1,
-      "string": 55.4,
+      "nights": 10,
+      "exact": 81.7,
+      "exact_sd": 6.7,
+      "string": 55.7,
       "self_agree": 82.7,
       "families": {
-        "math": 39.8,
+        "math": 40.3,
         "json": 100.0,
-        "string": 55.4,
+        "string": 55.7,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -2.8,
+      "movement": -4.5,
       "movement_flag": false,
       "price_in_per_m": 0.34,
       "price_out_per_m": 0.1,
@@ -804,6 +930,10 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 80.7
         }
       ]
     },
@@ -812,22 +942,22 @@
       "provider_slug": "modelrun",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 5,
+      "nights": 6,
       "exact": 81.7,
-      "exact_sd": 2.9,
-      "string": 52.1,
+      "exact_sd": 2.6,
+      "string": 52.5,
       "self_agree": 97.8,
       "families": {
-        "math": 38.0,
+        "math": 38.8,
         "json": 100.0,
-        "string": 52.1,
+        "string": 52.5,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -1.4,
+      "movement": -1.6,
       "movement_flag": false,
-      "price_in_per_m": 0.75,
-      "price_out_per_m": 1.0,
+      "price_in_per_m": 0.125,
+      "price_out_per_m": 0.34,
       "state": "untrusted",
       "nightly_exact": [
         {
@@ -849,10 +979,14 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 81.9
         }
       ],
       "graded_state": "no_data",
-      "trust_reason": "delisted 2026-11-11; listed again 2026-11-19, 4 of 7 fresh nights",
+      "trust_reason": "delisted 2026-11-11; listed again 2026-11-19, 5 of 7 fresh nights",
       "trust_source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
@@ -860,19 +994,19 @@
       "provider_slug": "venice",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 81.7,
-      "exact_sd": 3.2,
-      "string": 51.8,
+      "nights": 10,
+      "exact": 81.5,
+      "exact_sd": 3.1,
+      "string": 52.1,
       "self_agree": 75.9,
       "families": {
-        "math": 37.8,
+        "math": 38.0,
         "json": 100.0,
-        "string": 51.8,
+        "string": 52.1,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -3.3,
+      "movement": -4.0,
       "movement_flag": false,
       "price_in_per_m": 0.12,
       "price_out_per_m": 0.36,
@@ -913,67 +1047,10 @@
         {
           "date": "2026-11-30",
           "exact": null
-        }
-      ]
-    },
-    {
-      "tag": "deepinfra/turbo",
-      "provider_slug": "deepinfra",
-      "declared_quant": "fp4",
-      "declared_changed": false,
-      "nights": 9,
-      "exact": 80.6,
-      "exact_sd": 5.3,
-      "string": 51.2,
-      "self_agree": 73.7,
-      "families": {
-        "math": 35.7,
-        "json": 100.0,
-        "string": 51.2,
-        "needle": 100.0,
-        "echo": 99.4
-      },
-      "movement": -3.8,
-      "movement_flag": false,
-      "price_in_per_m": 0.135,
-      "price_out_per_m": 0.51,
-      "state": "within",
-      "nightly_exact": [
-        {
-          "date": "2026-11-10",
-          "exact": 86.3
         },
         {
-          "date": "2026-11-11",
-          "exact": null
-        },
-        {
-          "date": "2026-11-12",
-          "exact": 81.1
-        },
-        {
-          "date": "2026-11-14",
-          "exact": 85.7
-        },
-        {
-          "date": "2026-11-16",
-          "exact": 69.4
-        },
-        {
-          "date": "2026-11-19",
-          "exact": 78.6
-        },
-        {
-          "date": "2026-11-23",
+          "date": "2026-12-03",
           "exact": 79.7
-        },
-        {
-          "date": "2026-11-26",
-          "exact": 83.5
-        },
-        {
-          "date": "2026-11-30",
-          "exact": null
         }
       ]
     },
@@ -982,19 +1059,19 @@
       "provider_slug": "chutes",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 80.4,
-      "exact_sd": 5.3,
-      "string": 53.6,
+      "nights": 10,
+      "exact": 80.3,
+      "exact_sd": 4.9,
+      "string": 53.1,
       "self_agree": 75.8,
       "families": {
-        "math": 37.5,
+        "math": 37.2,
         "json": 100.0,
-        "string": 53.6,
+        "string": 53.1,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": 0.5,
+      "movement": -1.7,
       "movement_flag": false,
       "price_in_per_m": 0.12,
       "price_out_per_m": 0.37,
@@ -1035,6 +1112,75 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 79.7
+        }
+      ]
+    },
+    {
+      "tag": "deepinfra/turbo",
+      "provider_slug": "deepinfra",
+      "declared_quant": "fp4",
+      "declared_changed": false,
+      "nights": 10,
+      "exact": 80.3,
+      "exact_sd": 5.0,
+      "string": 51.6,
+      "self_agree": 73.7,
+      "families": {
+        "math": 35.2,
+        "json": 100.0,
+        "string": 51.6,
+        "needle": 100.0,
+        "echo": 99.5
+      },
+      "movement": -3.9,
+      "movement_flag": false,
+      "price_in_per_m": 0.135,
+      "price_out_per_m": 0.51,
+      "state": "within",
+      "nightly_exact": [
+        {
+          "date": "2026-11-10",
+          "exact": 86.3
+        },
+        {
+          "date": "2026-11-11",
+          "exact": null
+        },
+        {
+          "date": "2026-11-12",
+          "exact": 81.1
+        },
+        {
+          "date": "2026-11-14",
+          "exact": 85.7
+        },
+        {
+          "date": "2026-11-16",
+          "exact": 69.4
+        },
+        {
+          "date": "2026-11-19",
+          "exact": 78.6
+        },
+        {
+          "date": "2026-11-23",
+          "exact": 79.7
+        },
+        {
+          "date": "2026-11-26",
+          "exact": 83.5
+        },
+        {
+          "date": "2026-11-30",
+          "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 78.3
         }
       ]
     },
@@ -1087,19 +1233,19 @@
       "provider_slug": "kt",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 8,
-      "exact": 75.4,
-      "exact_sd": 8.4,
-      "string": 53.2,
+      "nights": 9,
+      "exact": 75.3,
+      "exact_sd": 7.8,
+      "string": 53.3,
       "self_agree": 86.1,
       "families": {
-        "math": 34.8,
+        "math": 35.5,
         "json": 100.0,
-        "string": 53.2,
+        "string": 53.3,
         "needle": 100.0,
-        "echo": 99.3
+        "echo": 99.4
       },
-      "movement": 2.0,
+      "movement": -0.9,
       "movement_flag": false,
       "price_in_per_m": 0.1,
       "price_out_per_m": 0.34,
@@ -1136,6 +1282,10 @@
         {
           "date": "2026-11-30",
           "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 74.6
         }
       ]
     },
@@ -1144,19 +1294,19 @@
       "provider_slug": "nextbit",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 9,
-      "exact": 73.7,
-      "exact_sd": 6.9,
-      "string": 56.6,
+      "nights": 10,
+      "exact": 73.3,
+      "exact_sd": 6.6,
+      "string": 57.8,
       "self_agree": 73.7,
       "families": {
-        "math": 34.5,
+        "math": 33.8,
         "json": 100.0,
-        "string": 56.6,
+        "string": 57.8,
         "needle": 100.0,
-        "echo": 99.4
+        "echo": 99.5
       },
-      "movement": -3.7,
+      "movement": -5.9,
       "movement_flag": false,
       "price_in_per_m": 0.125,
       "price_out_per_m": 0.34,
@@ -1197,35 +1347,10 @@
         {
           "date": "2026-11-30",
           "exact": null
-        }
-      ]
-    },
-    {
-      "tag": "crusoe",
-      "provider_slug": "crusoe",
-      "declared_quant": "unknown",
-      "declared_changed": false,
-      "nights": 1,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.14,
-      "price_out_per_m": 0.4,
-      "state": "no_data",
-      "nightly_exact": [
+        },
         {
-          "date": "2026-11-30",
-          "exact": null
+          "date": "2026-12-03",
+          "exact": 70.3
         }
       ]
     }
@@ -1243,13 +1368,18 @@
       "source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
+      "tag": "friendli",
+      "reason": "delisted 2026-12-03",
+      "source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
+    },
+    {
       "tag": "io-net",
       "reason": "delisted 2026-11-11",
       "source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
       "tag": "modelrun/fp4",
-      "reason": "delisted 2026-11-11; listed again 2026-11-19, 4 of 7 fresh nights",
+      "reason": "delisted 2026-11-11; listed again 2026-11-19, 5 of 7 fresh nights",
       "source_url": "https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints"
     },
     {
