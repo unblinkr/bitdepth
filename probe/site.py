@@ -1276,6 +1276,24 @@ AGENT_REPLAY = [("Claude Opus 4.6 (the original)", "reference", "about $3,700"),
                 ("gpt-oss-120b", "13 of 20", "about $22"),
                 ("DeepSeek V4 Pro", "12 of 20", "about $650")]
 
+# Same model, different host: the nightly grades as of Dec 6, 2026 (40 nights).
+# Source: data/public/v1/or/<model>.json as emitted for 2026-12-06 (python -m probe.emit --date 2026-12-06).
+HOST_ARTICLE_PATH = "blog/same-model-different-host"
+HOST_ARTICLE_DATE = "Dec 6, 2026"
+HOST_ARTICLE_DATE_ISO = "2026-12-06"
+HOST_ARTICLE_AS_OF = "2026-12-06"
+HOST_ARTICLE_TITLE = "Same model, same price, 96.0 vs 83.8. Check the host before you judge the model."
+# The two gpt-oss-120b hosts at the same output price: (tag, $ per million output, score, state).
+HOST_PAIR = [("near-ai/fp4", 0.15, 96.0, "within"), ("venice/int4", 0.15, 83.8, "outside")]
+# (label, model id, hosts with 7+ nights, low price, high price, cheapest route-list host (tag, price, score), priciest host (tag, price, score))
+HOST_ROWS = [
+    ("GLM 5.3 Flash", "z-ai/glm-5.3-flash", 30, 0.08, 0.75, ("relace/fp4", 0.08, 98.1), ("fireworks/us", 0.75, 95.0)),
+    ("gpt-oss-120b", "openai/gpt-oss-120b", 20, 0.15, 0.95, ("near-ai/fp4", 0.15, 96.0), ("sambanova", 0.95, 96.7)),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", 47, 0.20, 2.40, ("sail-research/fp4/us", 0.20, 85.9), ("baseten/fast", 2.40, 88.9)),
+    ("Gemma 4 31B", "google/gemma-4-31b-it", 13, 0.10, 1.15, ("modal", 0.10, 81.7), ("sambanova", 1.15, 93.7)),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", 10, 0.50, 3.90, ("baidu/fp8", 0.50, 69.5), ("deepinfra/fp8/priority", 3.90, 79.0)),
+]
+
 # Weekly newsletter: the Substack publication (renamed from Paddock.Finance to Bitdepth.dev). Shown on every blog page.
 SUBSTACK_URL = "https://substack.com/@bitdepthdev"
 NEWSLETTER_BOX = (
@@ -1286,6 +1304,8 @@ NEWSLETTER_BOX = (
 
 # Every post on the blog, newest first: (path, date, title, one line).
 BLOG_POSTS = [
+    (HOST_ARTICLE_PATH, HOST_ARTICLE_DATE, HOST_ARTICLE_TITLE,
+     "Two hosts sell gpt-oss-120b at the same price. One matched our reference 96.0% of the time, the other 83.8%."),
     (AGENT_ARTICLE_PATH, AGENT_ARTICLE_DATE, AGENT_ARTICLE_TITLE,
      "We replayed a public OpenClaw agent's busiest scheduled job on cheaper models. Close, but not a pass."),
     (ARTICLE_PATH, ARTICLE_DATE, "Five routine AI jobs: $258 on a top model, $11 on open models",
@@ -1371,6 +1391,70 @@ def page_agent_article(abs_base: str) -> str:
     return "".join(h)
 
 
+def page_host_article(abs_base: str) -> str:
+    """/blog/same-model-different-host: cheapest and priciest host per model, as of one night. A dated result."""
+    title = "Same model, same price, 96.0 vs 83.8 | Bitdepth"
+    desc = ("Two OpenRouter hosts sell gpt-oss-120b at $0.15 per million output tokens. One matched our reference "
+            "96.0% of the time, the other 83.8%. Cheapest and priciest host for five open models, as of Dec 6, 2026.")
+    url = f"{abs_base}/{HOST_ARTICLE_PATH}"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": HOST_ARTICLE_TITLE,
+                     "datePublished": HOST_ARTICLE_DATE_ISO, "author": {"@type": "Organization", "name": "Bitdepth"},
+                     "publisher": {"@type": "Organization", "name": "Bitdepth"}, "mainEntityOfPage": url, "description": desc})
+    (a_tag, a_price, a_score, _), (b_tag, _, b_score, _) = HOST_PAIR
+    table = _table(["Model", "Hosts", "Price range", "Cheapest on route list", "Priciest host"],
+                   [(lbl, str(n), f"{lo:.2f} to {hi:.2f}", f"${c[1]:.2f}, {c[2]:.1f}", f"${p[1]:.2f}, {p[2]:.1f}")
+                    for lbl, _, n, lo, hi, c, p in HOST_ROWS])
+    by = {r[0]: r for r in HOST_ROWS}
+    glm, gem, dsp = by["GLM 5.3 Flash"], by["Gemma 4 31B"], by["DeepSeek V4 Pro"]
+    glm_x = glm[6][1] / glm[5][1]
+    h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
+         '<link rel="stylesheet" href="/assets/home.css">\n'
+         f'<script type="application/ld+json">{ld}</script>\n<div class="home">\n', nav("", "article")]
+    h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
+<h1>{escape(HOST_ARTICLE_TITLE)}</h1>
+<p class="sub">Before you decide an open model is worse, check which host answered.</p></div></div></section>
+<section class="hsec"><div class="wrap narrow"><article class="art">
+<p class="art-by">Bitdepth &middot; {HOST_ARTICLE_DATE} &middot; nightly grades as of {HOST_ARTICLE_DATE}</p>
+<p>Two hosts sell gpt-oss-120b on OpenRouter at the same price, ${a_price:.2f} per million output tokens. One matched our reference answers {a_score:.1f}% of the time. The other matched {b_score:.1f}%.</p>
+<p>There is a long thread on r/LocalLLaMA asking whether even the best open models are behind Haiku. Most replies argue about models. Almost none ask which host served the answer.</p>
+<p>We grade every OpenRouter host of seven open models every night. Same prompts, graded by code, no model grading another model. After 40 nights, the host matters more than most people think.</p>
+
+<h2>Same price, different answers</h2>
+<p>Our reference for each model is the most common answer among hosts that declare full precision (bf16 or fp16). A score is the share of a host's answers that match it, averaged over every night we have.</p>
+<p>The two ${a_price:.2f} gpt-oss-120b hosts are {escape(a_tag)} at {a_score:.1f} and {escape(b_tag)} at {b_score:.1f}. If you sort by price and take the top row, you might get either one. The second sits outside our reference, so our route list leaves it out.</p>
+
+<h2>Paying more buys little, most of the time</h2>
+<p>For five of the seven models, here is the cheapest host on our route list next to the most expensive host we grade.</p>
+</article>
+{table}
+<article class="art">
+<p>Each price cell is dollars per million output tokens, then the score. Hosts are those with 7 or more nights of grades. Prices are OpenRouter list prices on {HOST_ARTICLE_DATE}. Mistral Large and MiMo V2.6 Pro have too few hosts for the comparison.</p>
+<p>On three of the five, the cheapest host on the route list scores within about 3 points of the priciest. On GLM 5.3 Flash you can pay about {glm_x:.0f}x more for a score {glm[5][2] - glm[6][2]:.1f} points lower. On two models the gap is real. On Gemma 4 31B the cheapest host on the route list scores {gem[6][2] - gem[5][2]:.1f} points below the priciest. On DeepSeek V4 Pro, {dsp[6][2] - dsp[5][2]:.1f} points.</p>
+<p>There is no rule of thumb. You have to look.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li><b>Our prompts are short and checkable.</b> Math, JSON, string tasks, finding a code in a long text, repeating a passage. They say nothing about long context, tool calling or speed.</li>
+<li><b>A match is a match with our reference, not the truth.</b> The reference is the full-precision hosts' most common answer.</li>
+<li><b>This is one night's view of a moving set.</b> Prices and scores change. The DeepSeek V4 Pro host at ${dsp[5][1]:.2f} listed at $3.38 on Dec 3.</li>
+<li><b>We don't know why a host scores as it does, and we don't guess.</b> We report numbers against a stated reference.</li>
+<li><b>A host that scores well here can still be wrong for your job.</b> That is what a job-level test is for.</li>
+</ul>
+
+<h2>What to do</h2>
+<p>Before you judge a model, pin the host. The <a href="/leaderboard">leaderboard</a> ranks every host we grade. Each model also has a route list, rebuilt every night: the hosts inside the reference, cheapest first. For gpt-oss-120b it is <a href="/data/v1/routes/openai/gpt-oss-120b.json">/data/v1/routes/openai/gpt-oss-120b.json</a>. Put those hosts in OpenRouter's provider order and you stop getting whichever host comes up.</p>
+<p>If you want us to test your actual jobs on cheaper models, the first report is free. <a href="/sample-report">See a sample report.</a></p>
+<p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1/or">data/public/v1/or</a>, as of {HOST_ARTICLE_DATE} (40 nights from Oct 27, 2026). Numbers against a stated reference. Not a claim about why any host answers as it does.</p>
+</article>
+{NEWSLETTER_BOX}
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+</div></section>
+""")
+    h.append(footer())
+    h.append("</div></body></html>\n")
+    return "".join(h)
+
+
 def page_blog(abs_base: str) -> str:
     """/blog: every post, newest first."""
     title = "Blog | Bitdepth"
@@ -1442,6 +1526,7 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             w("sample-report/index.html", page_sample(abs_base))
             w(f"{ARTICLE_PATH}/index.html", page_article(abs_base))
             w(f"{AGENT_ARTICLE_PATH}/index.html", page_agent_article(abs_base))
+            w(f"{HOST_ARTICLE_PATH}/index.html", page_host_article(abs_base))
             w("blog/index.html", page_blog(abs_base))
             og_home(out / "og" / "home.png")
             written.append(out / "og" / "home.png")
@@ -1475,7 +1560,7 @@ def sitemap(site: Path, data: dict[str, Any]) -> None:
     text = p.read_text() if p.exists() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     as_of = data["index"]["as_of"]
-    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
+    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
     add = "".join(f"  <url><loc>{u}</loc><lastmod>{as_of}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n"
                   for u in urls if f"<loc>{u}</loc>" not in text)
     text = text.replace(f"<loc>{SITE}/</loc><lastmod>", f"<loc>{SITE}/</loc><lastmod>{as_of}</lastmod><x>", 1)

@@ -163,3 +163,42 @@ def test_newsletter_box_on_blog_pages(tmp_path):
         page = (tmp_path / rel / "index.html").read_text()
         assert f'href="{site.SUBSTACK_URL}"' in page and "AI price watch" in page
     assert site.SUBSTACK_URL not in (tmp_path / "sample-report" / "index.html").read_text()
+
+
+def test_host_article_matches_the_nightly_files(tmp_path):
+    """Every number in the Dec 6 host post is rebuilt from the trend and run files for that date."""
+    from probe import emit
+    built = emit.build(ROOT / "data" / "trend", ROOT / "data" / "runs", site.HOST_ARTICLE_AS_OF)
+    assert built["index"]["as_of"] == site.HOST_ARTICLE_AS_OF and built["index"]["nights"] == 40
+    docs = {d["model"]: d for d in built["models"]}
+    routes = {r["model"]: r for r in built["routes"]}
+    oss = {e["tag"]: e for e in docs["openai/gpt-oss-120b"]["endpoints"]}
+    for tag, price, score, state in site.HOST_PAIR:
+        e = oss[tag]
+        assert (round(e["price_out_per_m"], 2), e["exact"], e["state"]) == (price, score, state)
+    for _, model, n, lo, hi, cheap, pricey in site.HOST_ROWS:
+        eps = [e for e in docs[model]["endpoints"]
+               if e["nights"] >= 7 and e.get("price_out_per_m") is not None and e.get("exact") is not None]
+        assert len(eps) == n
+        prices = [e["price_out_per_m"] for e in eps]
+        assert (round(min(prices), 2), round(max(prices), 2)) == (lo, hi)
+        allowed = [e for e in eps if e["tag"] in routes[model]["allow"]]
+        c = min(allowed, key=lambda e: (e["price_out_per_m"], -e["exact"]))
+        p = max(eps, key=lambda e: (e["price_out_per_m"], e["exact"]))
+        assert (c["tag"], round(c["price_out_per_m"], 2), c["exact"]) == cheap
+        assert (p["tag"], round(p["price_out_per_m"], 2), p["exact"]) == pricey
+    data = site.load(DATA)
+    site.build(data, tmp_path, "", False, site.SITE, home=True)
+    page = (tmp_path / site.HOST_ARTICLE_PATH / "index.html").read_text()
+    assert '<link rel="canonical" href="https://bitdepth.dev/blog/same-model-different-host">' in page
+    assert "96.0%" in page and "83.8%" in page and "about 9x" in page and "12.0 points" in page
+    assert "$3.38 on Dec 3" in page
+    assert "—" not in page and site.SUBSTACK_URL in page
+    blog = (tmp_path / "blog" / "index.html").read_text()
+    assert blog.index(site.HOST_ARTICLE_PATH) < blog.index(site.AGENT_ARTICLE_PATH)
+
+
+def test_host_article_dec3_price():
+    snap = json.loads((ROOT / "data" / "runs" / "2026-12-03" / "endpoints.json").read_text())
+    e = [e for e in snap["models"]["deepseek-v4-pro"]["endpoints"] if e["tag"] == "baidu/fp8"][0]
+    assert round(e["price_out"] * 1e6, 2) == 3.38
