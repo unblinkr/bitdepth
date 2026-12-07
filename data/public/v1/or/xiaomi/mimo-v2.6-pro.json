@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "xiaomi/mimo-v2.6-pro",
   "label": "mimo-v2.6-pro",
-  "as_of": "2026-12-06",
-  "nights": 40,
+  "as_of": "2026-12-07",
+  "nights": 41,
   "endpoint_count": 5,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -13,9 +13,9 @@
   ],
   "state_rule": "outside when self-agreement exceeds agreement with the reference by more than 15 points, or when the endpoint's mean on the model's first primary column is more than 8 points below the median of endpoints with 7+ nights; no_data under 7 nights; stale when the data is more than 3 days old.",
   "noise_floor": {
-    "math": 66.5,
+    "math": 67.1,
     "json": 100.0,
-    "string": 82.7,
+    "string": 83.9,
     "needle": 100.0,
     "echo": 100.0
   },
@@ -30,19 +30,19 @@
       "provider_slug": "primalabs",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 10,
-      "exact": 94.6,
-      "exact_sd": 2.1,
-      "string": 64.6,
-      "self_agree": 89.0,
+      "nights": 11,
+      "exact": 94.8,
+      "exact_sd": 2.0,
+      "string": 64.8,
+      "self_agree": 88.8,
       "families": {
-        "math": 75.8,
+        "math": 76.2,
         "json": 100.0,
-        "string": 64.6,
+        "string": 64.8,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": 0.3,
+      "movement": 0.7,
       "movement_flag": false,
       "price_in_per_m": 2.64,
       "price_out_per_m": 5.28,
@@ -87,6 +87,10 @@
         {
           "date": "2026-12-03",
           "exact": 93.5
+        },
+        {
+          "date": "2026-12-07",
+          "exact": 96.4
         }
       ]
     },
@@ -95,19 +99,19 @@
       "provider_slug": "xiaomi",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 10,
-      "exact": 94.1,
-      "exact_sd": 2.7,
-      "string": 68.3,
-      "self_agree": 86.6,
+      "nights": 11,
+      "exact": 94.0,
+      "exact_sd": 2.6,
+      "string": 68.6,
+      "self_agree": 87.0,
       "families": {
-        "math": 73.3,
+        "math": 73.8,
         "json": 100.0,
-        "string": 68.3,
+        "string": 68.6,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -2.8,
+      "movement": -1.4,
       "movement_flag": false,
       "price_in_per_m": 0.435,
       "price_out_per_m": 0.87,
@@ -152,6 +156,10 @@
         {
           "date": "2026-12-03",
           "exact": 95.7
+        },
+        {
+          "date": "2026-12-07",
+          "exact": 93.4
         }
       ]
     },
@@ -216,19 +224,19 @@
       "provider_slug": "deepinfra",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 10,
-      "exact": 92.9,
-      "exact_sd": 2.2,
-      "string": 68.8,
-      "self_agree": 86.2,
+      "nights": 11,
+      "exact": 93.0,
+      "exact_sd": 2.1,
+      "string": 69.0,
+      "self_agree": 86.4,
       "families": {
-        "math": 75.0,
+        "math": 75.2,
         "json": 100.0,
-        "string": 68.8,
+        "string": 69.0,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": 2.0,
+      "movement": 2.7,
       "movement_flag": false,
       "price_in_per_m": 0.387,
       "price_out_per_m": 0.783,
@@ -273,6 +281,10 @@
         {
           "date": "2026-12-03",
           "exact": 96.4
+        },
+        {
+          "date": "2026-12-07",
+          "exact": 93.4
         }
       ]
     },
