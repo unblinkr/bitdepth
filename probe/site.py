@@ -1085,7 +1085,82 @@ ICON = {
 }
 
 
+HOME_TEMPLATE = ROOT / "probe" / "templates" / "home.html"
+HERO_MODEL = "deepseek/deepseek-v4-pro"
+GRADE_FILL = {"A": "#0B1F3A", "B": "#1E4FD8", "C": "#6F8FCF", "D": "#C2410C"}
+
+
+def home_hero(data: dict[str, Any]) -> str:
+    """The ratings monitor: one model's rated endpoints, listed output price against letter."""
+    m = next((x for x in data["models"] if x.get("model") == HERO_MODEL), None)
+    pts = [e for e in (m or {}).get("grade_distribution", [])
+           if e.get("grade") in GRADE_FILL and e.get("price_out_per_m") is not None]
+    if not m or len(pts) < 3:
+        return ""
+    name = nice_name(m)
+    lo = min(e["price_out_per_m"] for e in pts)
+    hi = max(e["price_out_per_m"] for e in pts)
+    x0, x1 = lo * 0.85, hi * 1.05
+
+    def px(v: float) -> float:
+        return round(60 + (v - x0) / (x1 - x0) * 370, 1)
+
+    rows_y = {"A": 40, "B": 90, "C": 140, "D": 190}
+    svg = [f'<svg viewBox="0 0 460 250" width="100%" role="img" aria-label="{name} endpoints: rating against listed output price, '
+           f'${lo:.2f} to ${hi:.2f} per million tokens" style="display: block; padding: 10px 6px 0">']
+    for g, y in rows_y.items():
+        svg.append(f'<line x1="56" y1="{y}" x2="440" y2="{y}" stroke="#E3E8F0"></line>'
+                   f'<text x="30" y="{y + 7}" font-size="20" font-weight="600" fill="{GRADE_FILL[g]}" font-family="Source Serif 4, Georgia, serif">{g}</text>')
+    last: dict[str, tuple[float, int]] = {}
+    for e in sorted(pts, key=lambda e: e["price_out_per_m"]):
+        x = px(e["price_out_per_m"])
+        px_prev, n = last.get(e["grade"], (-99.0, 0))
+        n = n + 1 if x - px_prev < 16 else 0
+        last[e["grade"]] = (x, n)
+        y = rows_y[e["grade"]] + (0 if n == 0 else (10 if n % 2 else -10))
+        svg.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{GRADE_FILL[e["grade"]]}" stroke="#FFFFFF" stroke-width="2"></circle>')
+    svg.append('<line x1="56" y1="214" x2="440" y2="214" stroke="#9AA8BC"></line>')
+    for v in (lo, (lo + hi) / 2, hi):
+        svg.append(f'<text x="{px(v)}" y="232" font-size="11" fill="#5B6B82" text-anchor="middle" font-family="Inter, sans-serif">${v:.2f}</text>')
+    svg.append('<text x="248" y="248" font-size="11" fill="#5B6B82" text-anchor="middle" font-family="Inter, sans-serif">'
+               'Listed output price, $ per million tokens</text></svg>')
+    best = [e for e in pts if e["grade"] == "A"]
+    cheapest_a = min((e["price_out_per_m"] for e in best), default=None)
+    stats = [("Endpoints rated", str(len(pts))), ("Price range", f"${lo:.2f}-{hi:.2f}"),
+             ("Lowest A-rated", f"${cheapest_a:.2f}" if cheapest_a is not None else "none")]
+    cells = "".join(
+        f'<div style="padding: 14px 20px;{" border-right: 1px solid #E3E8F0;" if i < 2 else ""}"><div style="font-size: 12px; color: #5B6B82">{k}</div>'
+        f'<div style="font-family: \'JetBrains Mono\', monospace; font-size: 17px; font-weight: 500; white-space: nowrap">{v}</div></div>'
+        for i, (k, v) in enumerate(stats))
+    return f"""<figure style="margin: 0; background: #FFFFFF; color: #0E1726; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,0.35); overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid #E3E8F0; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5B6B82">Ratings monitor</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; font-weight: 600">{name}</span>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2E7D4F; background: #E8F5EC; padding: 5px 10px; border-radius: 20px">Updated nightly</span>
+</div>
+{"".join(svg)}
+<p style="margin: 0; padding: 4px 22px 14px; font-size: 13px; color: #4A5A70">Price does not predict the rating.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E3E8F0">{cells}</div>
+</figure>"""
+
+
 def page_home(data: dict[str, Any], abs_base: str) -> str:
+    """The ratings homepage, from probe/templates/home.html with live counts and the hero chart."""
+    ms = data["models"]
+    title = "Bitdepth | Ratings for AI inference"
+    desc = ("Bitdepth rates every endpoint that serves an open-weight model, so indexes, exchanges and "
+            "marketplaces can price tokens by what they deliver.")
+    t = HOME_TEMPLATE.read_text()
+    for k, v in {"TITLE": title, "DESC": desc, "URL": abs_base + "/", "OG": abs_base + "/og/ratings.png",
+                 "N_ENDPOINTS": str(sum(len(m["endpoints"]) for m in ms)), "N_MODELS": str(len(ms)),
+                 "HERO": home_hero(data)}.items():
+        t = t.replace("{{" + k + "}}", v)
+    return t
+
+
+def page_home_savings(data: dict[str, Any], abs_base: str) -> str:
     ms = data["models"]
     n_ep = sum(len(m["endpoints"]) for m in ms)
     nights = data["index"].get("nights", max(model_nights(m) for m in ms))
@@ -1502,6 +1577,29 @@ def og_home(path: Path) -> None:
     im.save(path, optimize=True)
 
 
+def og_ratings(path: Path) -> None:
+    """Share card for the ratings homepage: navy ground, the headline, the A to D scale."""
+    from PIL import Image, ImageDraw
+
+    W, H = 1200, 630
+    im = Image.new("RGB", (W, H), "#0B1F3A")
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 22):
+        for y in range(0, H, 22):
+            d.point((x, y), fill="#1A3152")
+    d.text((64, 60), "BITDEPTH", font=_font("Inter-SemiBold.otf", 24), fill="#8FB0FF")
+    d.text((64, 130), "The rating standard", font=_font("DejaVuSerif.ttf", 76), fill="#FFFFFF")
+    d.text((64, 222), "for AI inference.", font=_font("DejaVuSerif.ttf", 76), fill="#FFFFFF")
+    for i, (g, col) in enumerate([("A", "#FFFFFF"), ("B", "#8FB0FF"), ("C", "#6F8FCF"), ("D", "#E07A4A")]):
+        x = 64 + i * 150
+        d.rectangle((x, 380, x + 120, 500), outline=col, width=3)
+        d.text((x + 38, 400), g, font=_font("DejaVuSerif.ttf", 72), fill=col)
+    d.text((64, H - 64), "Every endpoint serving an open-weight model, rated nightly.   bitdepth.dev",
+           font=_font("Inter-Regular.otf", 24), fill="#C8D4E6")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path, optimize=True)
+
+
 # ---------------------------------------------------------------- build
 
 
@@ -1530,6 +1628,8 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             w("blog/index.html", page_blog(abs_base))
             og_home(out / "og" / "home.png")
             written.append(out / "og" / "home.png")
+            og_ratings(out / "og" / "ratings.png")
+            written.append(out / "og" / "ratings.png")
     w("charts/index.html", page_charts(data, base, "/", preview, abs_base))
     for m in data["models"]:
         s = slug_of(m)

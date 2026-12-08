@@ -12,6 +12,22 @@
     "self_agree"
   ],
   "state_rule": "outside when self-agreement exceeds agreement with the reference by more than 15 points, or when the endpoint's mean on the model's first primary column is more than 8 points below the median of endpoints with 7+ nights; no_data under 7 nights; stale when the data is more than 3 days old.",
+  "grade_rule": "Four columns over the last 7 measured nights, lowest wins: M match on stable families within the noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy within 2 points of the best endpoint for A, 5 for B, 10 for C; D declared precision present and unchanged for A, absent for B, changed for C; R errors under 1% for A, 3% for B, 10% for C. U when the window is short.",
+  "grade_status": "provisional",
+  "grade_distribution": [
+    {
+      "grade": "A",
+      "price_out_per_m": 0.783
+    },
+    {
+      "grade": "B",
+      "price_out_per_m": 0.87
+    },
+    {
+      "grade": "A",
+      "price_out_per_m": 5.28
+    }
+  ],
   "noise_floor": {
     "math": 67.1,
     "json": 100.0,
@@ -47,6 +63,13 @@
       "price_in_per_m": 2.64,
       "price_out_per_m": 5.28,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-14",
+        "2026-12-07"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -92,7 +115,8 @@
           "date": "2026-12-07",
           "exact": 96.4
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "xiaomi/fp8",
@@ -116,6 +140,13 @@
       "price_in_per_m": 0.435,
       "price_out_per_m": 0.87,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-14",
+        "2026-12-07"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -161,7 +192,8 @@
           "date": "2026-12-07",
           "exact": 93.4
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "streamlake",
@@ -185,6 +217,13 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-24",
+      "grade_window": [
+        "2026-11-14",
+        "2026-12-07"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -216,6 +255,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-24",
       "trust_source_url": "https://openrouter.ai/api/v1/models/xiaomi/mimo-v2.6-pro/endpoints"
     },
@@ -241,6 +281,13 @@
       "price_in_per_m": 0.387,
       "price_out_per_m": 0.783,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-14",
+        "2026-12-07"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -286,7 +333,8 @@
           "date": "2026-12-07",
           "exact": 93.4
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "gmicloud/bf16",
@@ -310,6 +358,13 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_window": [
+        "2026-11-14",
+        "2026-12-07"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-10",
@@ -337,6 +392,7 @@
         }
       ],
       "graded_state": "no_data",
+      "graded_grade": "U",
       "trust_reason": "open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
       "trust_source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     }

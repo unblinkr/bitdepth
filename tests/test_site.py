@@ -81,22 +81,22 @@ def test_findings_lead_and_delisted_marker():
     assert "—" not in html
 
 
-def test_live_build_puts_savings_page_home_and_board_at_leaderboard(tmp_path):
+def test_live_build_puts_ratings_home_and_board_at_leaderboard(tmp_path):
     data = site.load(DATA)
     site.build(data, tmp_path, "", False, site.SITE, home=True)
     home = (tmp_path / "index.html").read_text()
     board = (tmp_path / "leaderboard" / "index.html").read_text()
-    assert "Cut your AI bill.<br>Keep the quality." in home
-    assert 'id="report-form"' in home and "/api/report-request" not in home  # posted by home.js
+    assert "The rating standard for AI inference." in home
+    assert "{{" not in home
     assert "Who actually serves the model." in board
     assert '<link rel="canonical" href="https://bitdepth.dev/leaderboard">' in board
-    assert 'href="/sample-report"' in home and 'href="/leaderboard"' in home
-    before, after = site.routine_totals()
-    assert (before, after) == (258.53, 11.04)
-    assert "$258.53" in home and "$11.04" in home and "$247.49" in home
+    assert 'href="/leaderboard"' in home and 'href="/method"' in home
+    assert '<link rel="canonical" href="https://bitdepth.dev/">' in home
     assert 'class="subnav"' in board and 'class="subnav"' not in home
     assert "\u2014" not in home
-    assert (tmp_path / "og" / "home.png").exists()
+    assert (tmp_path / "og" / "home.png").exists() and (tmp_path / "og" / "ratings.png").exists()
+    # the savings report still renders for the sample report page
+    assert site.routine_totals() == (258.53, 11.04)
 
 
 def test_sample_report_matches_the_test_and_says_it_is_a_sample(tmp_path):

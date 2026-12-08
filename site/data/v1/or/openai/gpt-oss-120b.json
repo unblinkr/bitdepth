@@ -11,6 +11,90 @@
     "exact"
   ],
   "state_rule": "outside when self-agreement exceeds agreement with the reference by more than 15 points, or when the endpoint's mean on the model's first primary column is more than 8 points below the median of endpoints with 7+ nights; no_data under 7 nights; stale when the data is more than 3 days old.",
+  "grade_rule": "Four columns over the last 7 measured nights, lowest wins: M match on stable families within the noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy within 2 points of the best endpoint for A, 5 for B, 10 for C; D declared precision present and unchanged for A, absent for B, changed for C; R errors under 1% for A, 3% for B, 10% for C. U when the window is short.",
+  "grade_status": "provisional",
+  "grade_distribution": [
+    {
+      "grade": "C",
+      "price_out_per_m": 0.15
+    },
+    {
+      "grade": "D",
+      "price_out_per_m": 0.15
+    },
+    {
+      "grade": "A",
+      "price_out_per_m": 0.17
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.17
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.187
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.225
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.25
+    },
+    {
+      "grade": "D",
+      "price_out_per_m": 0.36
+    },
+    {
+      "grade": "B",
+      "price_out_per_m": 0.42
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.5
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.5
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.6
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.6
+    },
+    {
+      "grade": "D",
+      "price_out_per_m": 0.6
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.7
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.71
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.75
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.75
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.75
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.95
+    }
+  ],
   "noise_floor": {
     "math": 99.8,
     "json": 76.7,
@@ -46,6 +130,13 @@
       "price_in_per_m": 0.35,
       "price_out_per_m": 0.75,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -211,7 +302,8 @@
           "date": "2026-12-08",
           "exact": 97.9
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "baseten/fp4",
@@ -235,6 +327,13 @@
       "price_in_per_m": 0.1,
       "price_out_per_m": 0.5,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -400,7 +499,8 @@
           "date": "2026-12-08",
           "exact": 98.6
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "baseten/fp4/us",
@@ -424,6 +524,13 @@
       "price_in_per_m": 0.1,
       "price_out_per_m": 0.5,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -589,7 +696,8 @@
           "date": "2026-12-08",
           "exact": 97.2
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "deepinfra/fp8",
@@ -613,6 +721,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-16",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-30",
@@ -676,6 +788,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-16",
       "trust_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints"
     },
@@ -701,6 +814,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -804,6 +921,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
       "trust_source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     },
@@ -829,6 +947,13 @@
       "price_in_per_m": 0.05,
       "price_out_per_m": 0.25,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -994,7 +1119,8 @@
           "date": "2026-12-08",
           "exact": 97.9
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "deepinfra/bf16",
@@ -1018,6 +1144,13 @@
       "price_in_per_m": 0.037,
       "price_out_per_m": 0.17,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -1183,7 +1316,8 @@
           "date": "2026-12-08",
           "exact": 97.9
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "io-net/fp4",
@@ -1207,6 +1341,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-16",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-11-12",
@@ -1226,6 +1364,7 @@
         }
       ],
       "graded_state": "no_data",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-16",
       "trust_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints"
     },
@@ -1251,6 +1390,13 @@
       "price_in_per_m": 0.33,
       "price_out_per_m": 0.71,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -1416,7 +1562,8 @@
           "date": "2026-12-08",
           "exact": 96.5
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "mara",
@@ -1440,6 +1587,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-05",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -1479,6 +1630,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-05",
       "trust_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints"
     },
@@ -1504,6 +1656,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-23",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -1607,6 +1763,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-23",
       "trust_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints"
     },
@@ -1632,6 +1789,13 @@
       "price_in_per_m": 0.14,
       "price_out_per_m": 0.95,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -1797,7 +1961,8 @@
           "date": "2026-12-08",
           "exact": 99.3
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "amazon-bedrock",
@@ -1821,6 +1986,13 @@
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.6,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -1986,7 +2158,8 @@
           "date": "2026-12-08",
           "exact": 99.3
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "parasail/fp4",
@@ -2010,6 +2183,13 @@
       "price_in_per_m": 0.1,
       "price_out_per_m": 0.75,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -2175,7 +2355,8 @@
           "date": "2026-12-08",
           "exact": 96.5
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "sail-research/fp4",
@@ -2199,6 +2380,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-21",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -2294,6 +2479,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-21",
       "trust_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints"
     },
@@ -2319,6 +2505,13 @@
       "price_in_per_m": 0.18,
       "price_out_per_m": 0.7,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -2484,7 +2677,8 @@
           "date": "2026-12-08",
           "exact": 95.1
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "nebius/fp4",
@@ -2508,6 +2702,13 @@
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.6,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -2673,7 +2874,8 @@
           "date": "2026-12-08",
           "exact": 96.5
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "near-ai/fp4",
@@ -2697,6 +2899,13 @@
       "price_in_per_m": 0.03,
       "price_out_per_m": 0.15,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -2862,7 +3071,8 @@
           "date": "2026-12-08",
           "exact": 96.8
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "parasail/fast",
@@ -2886,6 +3096,13 @@
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.75,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-05",
@@ -3015,7 +3232,8 @@
           "date": "2026-12-08",
           "exact": 94.4
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "primeintellect/fp4",
@@ -3039,6 +3257,13 @@
       "price_in_per_m": 0.105,
       "price_out_per_m": 0.225,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-01",
@@ -3184,7 +3409,8 @@
           "date": "2026-12-08",
           "exact": 95.8
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "akashml/bf16",
@@ -3208,6 +3434,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-11-04",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -3243,6 +3473,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "delisted 2026-11-04",
       "trust_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints"
     },
@@ -3268,6 +3499,13 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: lost ZDR 2026-12-05",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -3419,6 +3657,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "lost ZDR 2026-12-05",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
@@ -3444,6 +3683,13 @@
       "price_in_per_m": 0.03,
       "price_out_per_m": 0.17,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -3609,7 +3855,8 @@
           "date": "2026-12-08",
           "exact": 95.1
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "akashml/fp4",
@@ -3633,6 +3880,13 @@
       "price_in_per_m": 0.03,
       "price_out_per_m": 0.187,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-04",
@@ -3766,7 +4020,8 @@
           "date": "2026-12-08",
           "exact": 93.7
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "digitalocean",
@@ -3790,6 +4045,13 @@
       "price_in_per_m": 0.06,
       "price_out_per_m": 0.42,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -3955,7 +4217,8 @@
           "date": "2026-12-08",
           "exact": 95.8
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "google-vertex/global",
@@ -3979,6 +4242,13 @@
       "price_in_per_m": 0.09,
       "price_out_per_m": 0.36,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -4144,7 +4414,8 @@
           "date": "2026-12-08",
           "exact": 93.5
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "phala",
@@ -4168,6 +4439,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: open incident: Phala 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -4223,6 +4498,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "open incident: Phala 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
       "trust_source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     },
@@ -4248,6 +4524,10 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_window": null,
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -4279,6 +4559,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
       "trust_source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     },
@@ -4304,6 +4585,13 @@
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.6,
       "state": "outside",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -4469,7 +4757,8 @@
           "date": "2026-12-08",
           "exact": 62.9
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "venice/int4",
@@ -4493,6 +4782,13 @@
       "price_in_per_m": 0.03,
       "price_out_per_m": 0.15,
       "state": "outside",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-10-27",
@@ -4658,7 +4954,8 @@
           "date": "2026-12-08",
           "exact": 93.7
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     },
     {
       "tag": "fireworks",
@@ -4682,6 +4979,13 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: lost ZDR 2026-11-29",
+      "grade_window": [
+        "2026-11-27",
+        "2026-12-08"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-22",
@@ -4713,6 +5017,7 @@
         }
       ],
       "graded_state": "no_data",
+      "graded_grade": "U",
       "trust_reason": "lost ZDR 2026-11-29",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     }
