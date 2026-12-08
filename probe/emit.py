@@ -42,6 +42,7 @@ from pathlib import Path
 from typing import Any
 
 from probe import trust as trust_mod
+from probe.grade import GRADE_RULE
 from probe.packet import load_prices, load_trend
 
 SCHEMA = "bitdepth.or.v1"
@@ -59,6 +60,14 @@ FLOOR_EXEMPT: dict[str, frozenset[str]] = {
     "deepseek/deepseek-v4.1-flash-1017": frozenset({"digitalocean"}),
 }
 STALE_DAYS = 3
+# Letters follow rubric v0 on the method page with method v1 probes. Provisional until the
+# thresholds are calibrated on a full v1 window and the method page says so.
+GRADE_STATUS = "provisional"
+# Publication policy: providers receive their letters five business days before they publish.
+# GRADES_PUBLIC_FROM is five business days after the first notices go out (planned 2026-12-08 or 09);
+# move it if the notices go out later. Until then each endpoint reads "pending" and only an
+# unnamed grade-and-price list is public.
+GRADES_PUBLIC_FROM = "2026-12-15"
 # Calibrated 2026-11-10: 10 was reachable by noise (V4.1 Flash stepfun/fp8 at 10.2, mid-pack).
 # At 15 the four V4 Pro outliers keep a 5-point margin and no mid-pack endpoint reaches it.
 GAP_MAX = 15.0
@@ -140,6 +149,10 @@ def endpoint_row(e: dict[str, Any], prices: dict[str, tuple[float, float]], as_o
         "price_in_per_m": p[0] if p else None,
         "price_out_per_m": p[1] if p else None,
         "state": state_of(e["nights"], e["exact_mean"], self_agree, as_of, today),
+        "grade": (e.get("rating") or {}).get("grade", "U"),
+        "grade_columns": (e.get("rating") or {}).get("columns"),
+        "grade_reason": (e.get("rating") or {}).get("reason", "not rated"),
+        "grade_window": (e.get("rating") or {}).get("window"),
         "nightly_exact": [{"date": d, "exact": v} for d, v in sorted(nightly.items())],
     }
 
@@ -154,6 +167,9 @@ def apply_trust(slug: str, rows: list[dict[str, Any]], data_dir: Path, runs_dir:
         if why:
             r["graded_state"] = r["state"]
             r["state"] = "untrusted"
+            r["graded_grade"] = r.get("grade")
+            r["grade"] = "U"
+            r["grade_reason"] = f"not rated while flagged: {why}"
             r["trust_reason"] = why
             r["trust_source_url"] = trust_mod.source_url(why, slug)
     return [{"tag": t, "reason": why, "source_url": trust_mod.source_url(why, slug)} for t, why in sorted(flags.items())]
@@ -170,7 +186,17 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
         for r in rows:
             if r["state"] in ("within", "outside"):
                 r["state"] = "no_data"
+            r["grade"], r["grade_columns"], r["grade_reason"] = "U", None, "first look: providers notified before rating"
     untrusted = apply_trust(m["slug"], rows, *trust_dirs) if trust_dirs else []
+    # Unnamed letters and prices, sorted by price, for charts that name no endpoint.
+    distribution = sorted(({"grade": r["grade"], "price_out_per_m": r["price_out_per_m"]} for r in rows
+                           if r.get("grade") in ("A", "B", "C", "D") and r.get("price_out_per_m") is not None),
+                          key=lambda x: (x["price_out_per_m"], x["grade"]))
+    if today < GRADES_PUBLIC_FROM:
+        for r in rows:
+            if r.get("grade") in ("A", "B", "C", "D"):
+                r["grade"], r["grade_columns"], r["grade_reason"] = "pending", None, "provider notice period"
+                r["grade_publishes_on"] = GRADES_PUBLIC_FROM
     return {
         "schema": SCHEMA,
         "model": m["slug"],
@@ -182,6 +208,9 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
         "method_url": METHOD_URL,
         "primary_columns": primary_columns(m["slug"], fams),
         "state_rule": STATE_RULE,
+        "grade_rule": GRADE_RULE,
+        "grade_status": GRADE_STATUS,
+        "grade_distribution": distribution,
         "noise_floor": {f: (fams.get(f) or {}).get("noise_floor") for f in FAMILIES},
         "stable_families": [f for f in FAMILIES if (fams.get(f) or {}).get("stable")],
         "endpoints": rows,

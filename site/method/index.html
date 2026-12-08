@@ -161,6 +161,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
     <p>Separately for each model and each probe family, every endpoint's night-to-night disagreement with itself on the fixed prompts is recorded over the window. The noise floor for that model and family is the 75th percentile of those disagreements across endpoints. An endpoint's match is within noise when it is at or above 100 minus that floor.</p>
     <p>The 75th percentile is used rather than the maximum so that one or two highly variable endpoints cannot widen the tolerance for everyone else; an endpoint whose own variation sits above the floor is, by construction, outside noise and reads C or D on M. A family is stable for a model when the median endpoint agrees with itself at or above the stability threshold; M is computed on stable families only, so a family that is noisy for everyone (on night one, arithmetic on one model) does not drag the match column for a model it cannot separate.</p>
     <p>A difference smaller than the floor is not reported as a difference, anywhere.</p>
+    <p>On a single night a family's allowance is the larger of its floor and one prompt, since one prompt is the smallest difference a night can show. A night on which fewer than half of a model's requests came back is not measured and counts for no endpoint. The window is the last seven measured nights.</p>
   </div>
 </section>
 

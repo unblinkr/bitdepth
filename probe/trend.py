@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from probe.generators import FAMILIES, load_jsonl
+from probe import grade as grade_mod
 from probe.score import build_reference, endpoint_metrics, noise_floor, norm
 
 THRESHOLDS = {
@@ -146,14 +147,23 @@ def build(nights: list[dict[str, Any]]) -> dict[str, Any]:
     per_night: dict[str, dict[str, dict[str, dict[str, Any]]]] = {}  # date -> label -> tag -> metrics
     rules: dict[str, set[str]] = defaultdict(set)
     labels: dict[str, str] = {}
+    rubric_in: dict[str, dict[str, Any]] = defaultdict(lambda: {"dates": [], "figures": {}, "declared": {}, "no_ref": {}})
     for n in nights:
         per_night[n["date"]] = {}
         for label, m in n["models"].items():
             labels.setdefault(label, m["slug"])
             mrows = [r for r in n["rows"] if r["model"] == label]
-            reference, rule, _no_ref, _tags = build_reference(m["endpoints"], mrows)
+            reference, rule, no_ref, _tags = build_reference(m["endpoints"], mrows)
             rules[label].add(rule)
             per_night[n["date"]][label] = {e["tag"]: endpoint_metrics(e, mrows, reference, n["prompts"]) for e in m["endpoints"]}
+            # Rubric inputs. A night on which most requests failed (a run-wide failure) is not measured.
+            if grade_mod.measured(mrows):
+                pids = {r["prompt_id"] for r in mrows}
+                rubric_in[label]["dates"].append(n["date"])
+                rubric_in[label]["figures"][n["date"]] = {
+                    e["tag"]: grade_mod.night_figures(e["tag"], mrows, reference, n["prompts"]) for e in m["endpoints"]}
+                rubric_in[label]["declared"][n["date"]] = {e["tag"]: e.get("quantization") for e in m["endpoints"]}
+                rubric_in[label]["no_ref"][n["date"]] = (no_ref / len(pids)) if pids else 0.0
 
     models_out: list[dict[str, Any]] = []
     for label, slug in labels.items():
@@ -189,12 +199,20 @@ def build(nights: list[dict[str, Any]]) -> dict[str, Any]:
                 "selfcheck": {d: sc_by_date[d].get(f"{label}|{tag}") for d in selfcheck_dates},
             })
         rows_out.sort(key=lambda r: (-(r["exact_mean"] if r["exact_mean"] is not None else -1), r["tag"]))
+        fams = family_noise(rows_out)
+        ri = rubric_in[label]
+        window = ri["dates"][-grade_mod.WINDOW:]
+        ratings = grade_mod.rate_model(window, ri["figures"], ri["declared"], fams,
+                                       {d: ri["no_ref"][d] for d in window})
+        for r in rows_out:
+            r["rating"] = ratings.get(r["tag"]) or {"grade": "U", "columns": None,
+                                                     "reason": "not in the window", "window": None}
         models_out.append({
             "label": label,
             "slug": slug,
             "rules": sorted(rules[label]),
             "endpoints": rows_out,
-            "families": family_noise(rows_out),
+            "families": fams,
         })
     return {
         "dates": dates,

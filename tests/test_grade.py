@@ -1,0 +1,71 @@
+from probe.grade import measured, rate_model, within_floor
+
+FAMS = {"math": {"stable": True, "p75_disagree_pct": 0.5}, "json": {"stable": False, "p75_disagree_pct": 20.0},
+        "string": {"stable": False, "p75_disagree_pct": 10.0}, "needle": {"stable": True, "p75_disagree_pct": 0.0},
+        "echo": {"stable": True, "p75_disagree_pct": 0.0}}
+DATES = [f"2026-12-{d:02d}" for d in range(1, 8)]
+
+
+def fig(match=100.0, task=95.0, errors=0, rows=100, ok=100, truncated=0, misrouted=0, n=20):
+    return {"match": {"math": match, "json": 80.0, "string": 80.0, "needle": 100.0, "echo": 100.0},
+            "match_n": {"math": n, "json": n, "string": n, "needle": n, "echo": n},
+            "task": task, "rows": rows, "errors": errors, "misrouted": misrouted, "truncated": truncated, "ok": ok}
+
+
+def run(per_tag, declared=None, dates=DATES, no_ref=0.0):
+    per_night = {d: {t: f(d) for t, f in per_tag.items()} for d in dates}
+    decl = {d: {t: (declared or {}).get(t, "fp8") for t in per_tag} for d in dates}
+    return rate_model(dates, per_night, decl, FAMS, {d: no_ref for d in dates})
+
+
+def test_all_a():
+    r = run({"x": lambda d: fig()})
+    assert r["x"]["grade"] == "A" and r["x"]["reason"] == "all columns A"
+
+
+def test_one_prompt_is_within_noise():
+    assert within_floor(95.0, 20, 0.0)  # one of 20 prompts departs
+    assert not within_floor(90.0, 20, 0.0)  # two of 20
+
+
+def test_match_outside_nights_set_c_and_d():
+    r = run({"x": lambda d: fig(match=80.0 if d <= "2026-12-02" else 100.0),
+             "y": lambda d: fig(match=80.0 if d <= "2026-12-04" else 100.0)})
+    assert r["x"]["grade"] == "C" and r["x"]["columns"]["M"]["nights_outside"] == 2
+    assert r["y"]["grade"] == "D"
+
+
+def test_task_gap_and_declared_and_errors():
+    r = run({"best": lambda d: fig(task=95.0), "gap": lambda d: fig(task=91.0),
+             "anon": lambda d: fig(), "err": lambda d: fig(errors=12)},
+            declared={"anon": "unknown"})
+    assert r["gap"]["grade"] == "B"
+    assert r["anon"]["grade"] == "B"
+    assert r["err"]["grade"] == "D"
+
+
+def test_short_window_or_absent_is_u():
+    assert run({"x": lambda d: fig()}, dates=DATES[:5])["x"]["grade"] == "U"
+    r = run({"x": lambda d: fig(ok=0) if d <= "2026-12-03" else fig()})
+    assert r["x"]["grade"] == "U"
+    assert run({"x": lambda d: fig()}, no_ref=0.3)["x"]["grade"] == "U"
+
+
+def test_failed_night_is_not_measured():
+    ok = [{"status": "ok"}] * 3 + [{"status": "error"}]
+    bad = [{"status": "ok"}] + [{"status": "error"}] * 5
+    assert measured(ok) and not measured(bad) and not measured([])
+
+
+def test_emit_holds_named_letters_until_public_date():
+    from probe import emit
+    m = {"slug": "x/y", "label": "y", "families": {}, "rules": ["r"], "endpoints": [{
+        "tag": "p/fp8", "declared_quant": "fp8", "nights": 9, "exact_mean": 90.0, "exact_sd": 1.0,
+        "families": {"string": 80.0}, "self": {"agree_pct": 95.0}, "movement": 0.0, "movement_flag": False,
+        "exact_by_night": {}, "rating": {"grade": "B", "columns": {}, "reason": "r", "window": ["a", "b"]}}]}
+    prices = {"p/fp8": (1.0, 2.0)}
+    held = emit.model_doc(m, prices, "2026-12-10", 9, "2026-12-10")
+    assert held["endpoints"][0]["grade"] == "pending"
+    assert held["grade_distribution"] == [{"grade": "B", "price_out_per_m": 2.0}]
+    live = emit.model_doc(m, prices, emit.GRADES_PUBLIC_FROM, 9, emit.GRADES_PUBLIC_FROM)
+    assert live["endpoints"][0]["grade"] == "B"
