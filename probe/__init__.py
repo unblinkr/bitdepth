@@ -34,6 +34,40 @@ MODELS = [
     {"label": "mimo-v2.6-pro", "slug": "xiaomi/mimo-v2.6-pro", "from": "2026-11-10", "days": TWICE_WEEKLY},
 ]
 
+# Method v1 from 2026-12-09 (Mancy, 2026-12-08): hold spend near $10 a month.
+# Every model runs every night. Sunday (UTC run date) is the deep night: the whole v1 fixed set
+# plus that night's fresh set. Other nights are a pulse: the first PULSE_FIXED fixed prompts
+# (the same ids every night, so self-agreement still has a night-to-night pair) plus the first
+# PULSE_FRESH fresh prompts. The needle passage is about 600 words instead of 2,500.
+METHOD_V0 = "v0"
+METHOD_V1 = "v1"
+V1_FROM = "2026-12-09"
+V1_BUDGET_USD = 2.00
+MONTHLY_CAP_USD = 12.00
+DEEP_WEEKDAY = 6
+PULSE_FIXED = 10
+PULSE_FRESH = 5
+V1_NEEDLE_WORDS = 600
+
+
+def method_for(date: str | None) -> str:
+    """The method version a run date is probed under."""
+    return METHOD_V1 if date and date >= V1_FROM else METHOD_V0
+
+
+def night_cap(date: str | None) -> float:
+    """The nightly spend cap for a run date."""
+    return V1_BUDGET_USD if method_for(date) == METHOD_V1 else BUDGET_USD
+
+
+def is_deep(date: str) -> bool:
+    """True on a v1 deep night (Sunday, UTC run date). v0 nights were all deep."""
+    from datetime import date as _d
+    if method_for(date) != METHOD_V1:
+        return True
+    return _d.fromisoformat(date).weekday() == DEEP_WEEKDAY
+
+
 # Declared quantizations that count as full precision for the reference rule.
 FULL_PRECISION = {"bf16", "fp16"}
 
@@ -45,7 +79,7 @@ def is_active(m: dict, date: str | None) -> bool:
     if m.get("from") and date < m["from"]:
         return False
     days = m.get("days")
-    if days is None or date in EXTRA_DATES:
+    if days is None or date in EXTRA_DATES or date >= V1_FROM:
         return True
     from datetime import date as _d
     return _d.fromisoformat(date).weekday() in days

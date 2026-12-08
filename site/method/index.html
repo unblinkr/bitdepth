@@ -97,7 +97,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
 
 <section>
   <div class="wrap narrow">
-    <div class="eyebrow">Method v0</div>
+    <div class="eyebrow">Method v1</div>
     <h1>How an endpoint gets a grade</h1>
     <p>This page does not change to sell anything. Every grade on any Bitdepth surface is produced by the procedure below, and the procedure is versioned; the version prints with every grade.</p>
     <div class="toc">
@@ -124,12 +124,13 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
     <div class="eyebrow">Procedure</div>
     <h2>What runs every night</h2>
     <ol>
-      <li><b>Probes.</b> 120 fixed prompts, generated once by seeded code and never changed during an experiment, plus 24 prompts generated that night from the same generators with a recorded seed, so they differ every night and can be reproduced later but not predicted. Five families: arithmetic word problems, structured records to JSON, string puzzles, a planted code inside about 2,500 words, and exact repetition of text with diacritics, CJK characters and emoji. No prompt is copied from a public benchmark.</li>
-      <li><b>Requests.</b> Every prompt goes to every endpoint of the model on the router, pinned to one provider with fallbacks off, at temperature 0, top_p 1, seed 42, max 512 tokens. A response from a provider other than the pinned one is marked misrouted and excluded. Concurrency is capped at 4 and nightly spend is capped in code.</li>
+      <li><b>Probes.</b> Two passes a week. A deep pass every Sunday (UTC): 48 fixed prompts, generated once by seeded code and never changed during an experiment, plus 12 prompts generated that night from the same generators with a recorded seed, so they differ every night and can be reproduced later but not predicted. A pulse pass every other night: the first 10 fixed prompts, the same every night, plus 5 generated that night. Five families: arithmetic word problems, structured records to JSON, string puzzles, a planted code inside about 600 words, and exact repetition of text with diacritics, CJK characters and emoji. No prompt is copied from a public benchmark.</li>
+      <li><b>Requests.</b> Every prompt goes to every endpoint of the model on the router, pinned to one provider with fallbacks off, at temperature 0, top_p 1, seed 42, max 512 tokens. A response from a provider other than the pinned one is marked misrouted and excluded. Concurrency and nightly spend are capped in code.</li>
       <li><b>Reference.</b> For each prompt, the reference output is the one shared by the plurality of endpoints declaring bf16 or fp16. If fewer than two endpoints declare either, the plurality across all endpoints is used and the scorecard says so. A prompt with no plurality is excluded and counted. If the set of reference endpoints changes between nights, the change is dated on the record.</li>
       <li><b>Answer keys.</b> Each family has its own key: the arithmetic result, the JSON values, the string result, the planted code, the exact text. Task accuracy is scored against the key, with no reference to other endpoints.</li>
       <li><b>Self-agreement.</b> Each endpoint is compared with itself on the fixed prompts across consecutive nights (and, on the first night, one hour apart). The share of prompts on which an endpoint disagrees with itself is its noise.</li>
       <li><b>Record.</b> Every raw response, every declared label and every listed price is kept, and each night's folder is hashed and timestamped.</li>
+      <li><b>Versions.</b> Method v1 applies from 2026-12-09. Nights before that date ran under v0 (120 fixed and 24 fresh prompts every night, a needle passage of about 2,500 words) and are kept unchanged. v1 prompts carry new ids, so no v1 answer is compared with a v0 prompt. Every run record names its method and whether the night was deep or pulse.</li>
     </ol>
   </div>
 </section>
@@ -229,7 +230,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
 <footer>
   <div class="wrap">
     <div><span class="fm">Bitdepth</span> · bitdepth.dev · Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-    <div>Method v0 · hello@bitdepth.dev</div>
+    <div>Method v1 · hello@bitdepth.dev</div>
   </div>
 </footer>
 

@@ -18,12 +18,17 @@ from typing import Any
 
 import jsonschema
 
-from probe import FIXED_SEED
+from probe import FIXED_SEED, V1_NEEDLE_WORDS, method_for, METHOD_V1
 
 FAMILIES = ["math", "json", "string", "needle", "echo"]
 FIXED_COUNTS = {"math": 40, "json": 20, "string": 20, "needle": 20, "echo": 20}
 FRESH_COUNTS = {"math": 8, "json": 4, "string": 4, "needle": 4, "echo": 4}
 FIXED_PATH = Path("data/prompts/fixed.jsonl")
+# Method v1 (from 2026-12-09): a smaller fixed set with a short needle, new ids so no v1 prompt
+# is ever compared with a v0 prompt of the same name.
+FIXED_V1_COUNTS = {"math": 16, "json": 8, "string": 8, "needle": 8, "echo": 8}
+FRESH_V1_COUNTS = {"math": 4, "json": 2, "string": 2, "needle": 2, "echo": 2}
+FIXED_V1_PATH = Path("data/prompts/fixed-v1.jsonl")
 
 # Word lists are plain generated vocabulary, used only to build filler and records.
 NOUNS = [
@@ -329,11 +334,19 @@ def grade(family: str, output: str, answer: str, schema: dict[str, Any] | None =
     raise ValueError(f"unknown family {family}")
 
 
-def generate_set(seed: int | str, counts: dict[str, int], prefix: str) -> list[dict[str, Any]]:
+def generate_set(
+    seed: int | str, counts: dict[str, int], prefix: str, needle_words: int = 2500
+) -> list[dict[str, Any]]:
     """Generate prompts in round-robin family order so any leading slice is a mix."""
     per_family: dict[str, list[dict[str, Any]]] = {}
     for fam in FAMILIES:
         rng = _rng(seed, fam)
+        if fam == "needle":
+            per_family[fam] = [
+                gen_needle(rng, f"{prefix}-{fam}-{i + 1:03d}", words=needle_words)
+                for i in range(counts.get(fam, 0))
+            ]
+            continue
         per_family[fam] = [
             GENERATORS[fam](rng, f"{prefix}-{fam}-{i + 1:03d}") for i in range(counts.get(fam, 0))
         ]
@@ -353,9 +366,16 @@ def fixed_set() -> list[dict[str, Any]]:
     return generate_set(FIXED_SEED, FIXED_COUNTS, "fixed")
 
 
+def fixed_v1_set() -> list[dict[str, Any]]:
+    return generate_set(FIXED_SEED, FIXED_V1_COUNTS, "fixed1", needle_words=V1_NEEDLE_WORDS)
+
+
 def fresh_set(date: str) -> list[dict[str, Any]]:
-    """24 prompts for one night, seeded by the date as an integer YYYYMMDD."""
+    """One night's fresh prompts, seeded by the date as an integer YYYYMMDD.
+    v0: 24 prompts. v1: 12 prompts with the short needle."""
     seed = int(date.replace("-", ""))
+    if method_for(date) == METHOD_V1:
+        return generate_set(seed, FRESH_V1_COUNTS, f"fresh1-{date}", needle_words=V1_NEEDLE_WORDS)
     return generate_set(seed, FRESH_COUNTS, f"fresh-{date}")
 
 
@@ -374,7 +394,16 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-fixed", action="store_true", help="write data/prompts/fixed.jsonl once")
+    ap.add_argument("--write-fixed-v1", action="store_true", help="write data/prompts/fixed-v1.jsonl once")
     args = ap.parse_args(argv)
+    if args.write_fixed_v1:
+        if FIXED_V1_PATH.exists():
+            print(f"{FIXED_V1_PATH} exists; not rewriting")
+            return 0
+        rows = fixed_v1_set()
+        write_jsonl(FIXED_V1_PATH, rows)
+        print(f"wrote {len(rows)} prompts to {FIXED_V1_PATH}")
+        return 0
     if args.write_fixed:
         if FIXED_PATH.exists():
             n = len(load_jsonl(FIXED_PATH))

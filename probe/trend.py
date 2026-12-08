@@ -32,7 +32,7 @@ THRESHOLDS = {
 }
 WINDOW = 3  # nights in each end of the movement window
 MIN_NIGHTS_FOR_FLAG = 4
-FIXED_PREFIX = "fixed-"
+FIXED_PREFIX = "fixed"  # "fixed-" (v0) and "fixed1-" (v1)
 FOOTER_LINE = "Numbers against a stated reference. Not a claim about intent."
 
 

@@ -81,8 +81,8 @@ def apply_cap(
     if est["usd"] <= cap:
         return kept, dropped, est, False
 
-    fresh = [p for p in kept if p["id"].startswith("fresh-")]
-    kept = [p for p in kept if not p["id"].startswith("fresh-")]
+    fresh = [p for p in kept if p["id"].startswith("fresh")]
+    kept = [p for p in kept if not p["id"].startswith("fresh")]
     dropped.extend(fresh)
     est = estimate(endpoints_by_model, kept)
     if est["usd"] <= cap:

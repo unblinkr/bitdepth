@@ -30,11 +30,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from probe import BUDGET_USD, CONCURRENCY, MAX_TOKENS, MODELS, SEED, is_active
+from probe import (BUDGET_USD, CONCURRENCY, MAX_TOKENS, METHOD_V1, MODELS, MONTHLY_CAP_USD, PULSE_FIXED,
+                   PULSE_FRESH, SEED, is_active, is_deep, method_for, night_cap)
 from probe import budget as budget_mod
 from probe import openrouter
 from probe import trust as trust_mod
-from probe.generators import FIXED_PATH, fresh_set, load_jsonl, write_jsonl
+from probe.generators import FIXED_PATH, FIXED_V1_PATH, fresh_set, load_jsonl, write_jsonl
 
 MIN_ENDPOINTS = 6
 SELFCHECK_PROMPTS = 12
@@ -284,6 +285,48 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def select_prompts(date: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str]:
+    """The night's fixed and fresh prompts and its shape ("deep" or "pulse").
+    v0: the whole v0 fixed set plus 24 fresh. v1: deep on Sunday (whole v1 fixed set plus 12 fresh),
+    pulse otherwise (the first PULSE_FIXED fixed and the first PULSE_FRESH fresh)."""
+    if method_for(date) != METHOD_V1:
+        return load_jsonl(FIXED_PATH), fresh_set(date), "deep"
+    fixed = load_jsonl(FIXED_V1_PATH)
+    fresh = fresh_set(date)
+    if is_deep(date):
+        return fixed, fresh, "deep"
+    return fixed[:PULSE_FIXED], fresh[:PULSE_FRESH], "pulse"
+
+
+def month_billed(date: str, base: Path | None = None) -> float:
+    """Billed USD of every earlier v1 run record in the same calendar month (UTC run dates).
+    v0 nights do not count, so the month v1 starts in begins with the full monthly cap."""
+    base = base or Path("data/runs")
+    month = date[:7]
+    total = 0.0
+    if not base.exists():
+        return 0.0
+    for d in sorted(base.iterdir()):
+        if not d.is_dir() or not d.name.startswith(month) or d.name >= date or method_for(d.name) != METHOD_V1:
+            continue
+        rj = d / "run.json"
+        if rj.exists():
+            try:
+                total += float(json.loads(rj.read_text(encoding="utf-8")).get("total_billed_usd") or 0.0)
+            except (ValueError, json.JSONDecodeError):
+                continue
+    return round(total, 4)
+
+
+def effective_cap(date: str, base: Path | None = None) -> float:
+    """The night's cap: the method's nightly cap, lowered on v1 nights so the month stays under
+    MONTHLY_CAP_USD. Never negative."""
+    cap = night_cap(date)
+    if method_for(date) == METHOD_V1:
+        cap = min(cap, MONTHLY_CAP_USD - month_billed(date, base))
+    return round(max(cap, 0.0), 4)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
@@ -331,27 +374,29 @@ def main(argv: list[str] | None = None) -> int:
         short = " (fewer than six endpoints)" if m["short"] else ""
         print(f"  {label}: {m['slug']} with {len(m['endpoints'])} endpoints{short}; declared quantization {quants}")
 
-    if not FIXED_PATH.exists():
-        print(f"{FIXED_PATH} is missing; run python -m probe.generators --write-fixed first")
+    fixed_path = FIXED_V1_PATH if method_for(args.date) == METHOD_V1 else FIXED_PATH
+    if not fixed_path.exists():
+        print(f"{fixed_path} is missing; run python -m probe.generators --write-fixed{'-v1' if fixed_path == FIXED_V1_PATH else ''} first")
         return 2
-    fixed = load_jsonl(FIXED_PATH)
-    fresh = fresh_set(args.date)
+    fixed, fresh, shape = select_prompts(args.date)
     prompts = fixed + fresh
+    night = effective_cap(args.date)
+    print(f"method {method_for(args.date)}, {shape} night, cap ${night:.2f}")
     endpoints_by_model = {label: m["endpoints"] for label, m in models.items()}
-    kept, dropped, est, aborted = budget_mod.apply_cap(endpoints_by_model, prompts)
-    cap = BUDGET_USD
+    kept, dropped, est, aborted = budget_mod.apply_cap(endpoints_by_model, prompts, cap=night)
+    cap = night
     if args.model:
         if args.model not in models:
             print(f"model {args.model} is not active on {args.date}")
             return 2
         # The part's share of the night's cap: its estimate over the night's estimate.
         share = (est["per_model"].get(args.model, 0.0) / est["usd"]) if est["usd"] else 1.0 / len(models)
-        cap = round(BUDGET_USD * share, 4)
+        cap = round(night * share, 4)
         models = {args.model: models[args.model]}
-        print(f"part {args.model}: cap ${cap:.4f} of the night's ${BUDGET_USD:.2f}")
+        print(f"part {args.model}: cap ${cap:.4f} of the night's ${night:.2f}")
 
     print(f"prompts: {len(fixed)} fixed + {len(fresh)} fresh = {len(prompts)}; kept {len(kept)}, dropped {len(dropped)}")
-    print(f"estimate: ${est['usd']:.4f} (cap ${BUDGET_USD:.2f}) per model {est['per_model']}; "
+    print(f"estimate: ${est['usd']:.4f} (cap ${night:.2f}) per model {est['per_model']}; "
           f"{est['input_tokens_per_endpoint']} input and {est['output_tokens_per_endpoint']} output tokens per endpoint")
     if dropped:
         fams: dict[str, int] = {}
@@ -378,6 +423,8 @@ def main(argv: list[str] | None = None) -> int:
         "run_id": run_id,
         "date": args.date,
         "source": args.source,
+        "method": method_for(args.date),
+        "shape": shape,
         "started": started,
         "models": {label: {"slug": m["slug"], "endpoints": len(m["endpoints"]), "short": m["short"]} for label, m in models.items()},
         "prompts": {"fixed": len(fixed), "fresh": len(fresh), "kept": len(kept), "dropped": len(dropped)},
@@ -484,7 +531,9 @@ def merge_parts(date: str) -> int:
         "prompts": first.get("prompts", {}),
         "dropped_prompt_ids": dropped_ids,
         "estimate": {"usd": round(sum(per_model.values()), 4), "per_model": per_model},
-        "cap_usd": BUDGET_USD,
+        "cap_usd": night_cap(date),
+        "method": first.get("method", method_for(date)),
+        "shape": first.get("shape", "deep"),
         "aborted_on_estimate": any(r.get("aborted_on_estimate") for _, r in recs),
         "summary": summarise(rows),
         "runtime_budget_stop": any(r.get("runtime_budget_stop") for _, r in recs),
