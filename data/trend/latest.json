@@ -40,7 +40,8 @@
   "2026-12-04",
   "2026-12-05",
   "2026-12-06",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-08"
  ],
  "selfcheck_dates": [
   "2026-10-27",
@@ -64,7 +65,7 @@
      "tag": "cerebras/fp16",
      "declared_quant": "fp16",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 96.5,
       "2026-10-28": 97.2,
@@ -105,7 +106,8 @@
       "2026-12-04": 97.9,
       "2026-12-05": 97.9,
       "2026-12-06": 98.6,
-      "2026-12-07": 97.2
+      "2026-12-07": 97.2,
+      "2026-12-08": 97.9
      },
      "exact_mean": 98.1,
      "exact_sd": 1.2,
@@ -117,32 +119,32 @@
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 87.1,
+      "string": 87.2,
       "needle": 100.0,
       "echo": 99.8
      },
      "self": {
-      "pairs": 3960,
+      "pairs": 4080,
       "agree_pct": 97.9,
       "by_family": {
        "math": {
-        "pairs": 1320,
-        "agree_pct": 99.8
+        "pairs": 1360,
+        "agree_pct": 99.7
        },
        "json": {
-        "pairs": 660,
-        "agree_pct": 97.7
+        "pairs": 680,
+        "agree_pct": 97.8
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 90.6
+        "pairs": 680,
+        "agree_pct": 90.7
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 99.4
        }
       }
@@ -175,7 +177,7 @@
      "tag": "baseten/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 97.2,
       "2026-10-28": 96.5,
@@ -216,44 +218,45 @@
       "2026-12-04": 98.6,
       "2026-12-05": 95.1,
       "2026-12-06": 97.2,
-      "2026-12-07": 97.2
+      "2026-12-07": 97.2,
+      "2026-12-08": 98.6
      },
      "exact_mean": 97.7,
      "exact_sd": 1.2,
      "exact_min": 93.8,
      "exact_max": 100.0,
-     "movement": -0.9,
+     "movement": 0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.6,
       "json": 100.0,
-      "string": 80.6,
+      "string": 80.4,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3960,
+      "pairs": 4080,
       "agree_pct": 97.3,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 99.8
        },
        "json": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 99.7
        },
        "string": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 84.7
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -286,7 +289,7 @@
      "tag": "baseten/fp4/us",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 97.9,
       "2026-10-28": 98.6,
@@ -327,44 +330,45 @@
       "2026-12-04": 97.2,
       "2026-12-05": 96.5,
       "2026-12-06": 96.5,
-      "2026-12-07": 96.5
+      "2026-12-07": 96.5,
+      "2026-12-08": 97.2
      },
      "exact_mean": 97.5,
      "exact_sd": 1.0,
      "exact_min": 95.1,
      "exact_max": 99.3,
-     "movement": -1.6,
+     "movement": -1.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 99.6,
-      "json": 99.6,
-      "string": 80.7,
+      "math": 99.7,
+      "json": 99.7,
+      "string": 80.6,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3958,
-      "agree_pct": 97.2,
+      "pairs": 4078,
+      "agree_pct": 97.1,
       "by_family": {
        "math": {
-        "pairs": 1318,
+        "pairs": 1358,
         "agree_pct": 99.8
        },
        "json": {
-        "pairs": 660,
-        "agree_pct": 98.8
+        "pairs": 680,
+        "agree_pct": 98.7
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 85.0
+        "pairs": 680,
+        "agree_pct": 84.9
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 99.7
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -573,7 +577,7 @@
      "tag": "crusoe/bf16",
      "declared_quant": "bf16",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 97.2,
       "2026-10-28": 97.9,
@@ -614,44 +618,45 @@
       "2026-12-04": 96.5,
       "2026-12-05": 96.5,
       "2026-12-06": 98.6,
-      "2026-12-07": 97.2
+      "2026-12-07": 97.2,
+      "2026-12-08": 97.9
      },
      "exact_mean": 97.4,
-     "exact_sd": 1.5,
+     "exact_sd": 1.4,
      "exact_min": 93.8,
      "exact_max": 100.0,
-     "movement": -0.5,
+     "movement": 0.0,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.8,
       "json": 100.0,
-      "string": 79.4,
+      "string": 79.5,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3958,
+      "pairs": 4078,
       "agree_pct": 95.0,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 99.8
        },
        "json": {
-        "pairs": 658,
-        "agree_pct": 89.5
+        "pairs": 678,
+        "agree_pct": 89.4
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 80.8
+        "pairs": 680,
+        "agree_pct": 80.9
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -684,7 +689,7 @@
      "tag": "deepinfra/bf16",
      "declared_quant": "bf16",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 97.2,
       "2026-10-28": 97.9,
@@ -725,45 +730,46 @@
       "2026-12-04": 97.9,
       "2026-12-05": 99.3,
       "2026-12-06": 99.3,
-      "2026-12-07": 98.6
+      "2026-12-07": 98.6,
+      "2026-12-08": 97.9
      },
      "exact_mean": 97.3,
-     "exact_sd": 4.1,
+     "exact_sd": 4.0,
      "exact_min": 78.0,
      "exact_max": 100.0,
-     "movement": 1.4,
+     "movement": 0.9,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 98.6,
+      "math": 98.7,
       "json": 99.7,
-      "string": 79.2,
+      "string": 78.9,
       "needle": 99.3,
-      "echo": 99.0
+      "echo": 99.1
      },
      "self": {
-      "pairs": 3638,
-      "agree_pct": 95.6,
+      "pairs": 3758,
+      "agree_pct": 95.7,
       "by_family": {
        "math": {
-        "pairs": 1206,
-        "agree_pct": 97.3
+        "pairs": 1246,
+        "agree_pct": 97.4
        },
        "json": {
-        "pairs": 599,
-        "agree_pct": 93.2
+        "pairs": 619,
+        "agree_pct": 93.1
        },
        "string": {
-        "pairs": 612,
+        "pairs": 632,
         "agree_pct": 89.1
        },
        "needle": {
-        "pairs": 607,
+        "pairs": 627,
         "agree_pct": 99.2
        },
        "echo": {
-        "pairs": 614,
-        "agree_pct": 97.7
+        "pairs": 634,
+        "agree_pct": 97.8
        }
       }
      },
@@ -858,7 +864,7 @@
      "tag": "groq",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 97.2,
       "2026-10-28": 96.5,
@@ -899,44 +905,45 @@
       "2026-12-04": 98.6,
       "2026-12-05": 97.9,
       "2026-12-06": 97.2,
-      "2026-12-07": 97.9
+      "2026-12-07": 97.9,
+      "2026-12-08": 96.5
      },
      "exact_mean": 97.1,
      "exact_sd": 0.9,
      "exact_min": 95.0,
      "exact_max": 98.6,
-     "movement": 0.7,
+     "movement": 0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 79.9,
+      "string": 80.0,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3960,
+      "pairs": 4080,
       "agree_pct": 98.4,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 98.2
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 92.0
+        "pairs": 680,
+        "agree_pct": 92.1
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -1139,7 +1146,7 @@
      "tag": "sambanova",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 95.8,
       "2026-10-28": 95.1,
@@ -1180,13 +1187,14 @@
       "2026-12-04": 93.7,
       "2026-12-05": 95.1,
       "2026-12-06": 92.3,
-      "2026-12-07": 95.8
+      "2026-12-07": 95.8,
+      "2026-12-08": 99.3
      },
      "exact_mean": 96.7,
      "exact_sd": 1.7,
      "exact_min": 92.3,
      "exact_max": 99.3,
-     "movement": -1.6,
+     "movement": -0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
@@ -1197,27 +1205,27 @@
       "echo": 100.0
      },
      "self": {
-      "pairs": 3958,
+      "pairs": 4078,
       "agree_pct": 95.6,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 660,
-        "agree_pct": 86.5
+        "pairs": 680,
+        "agree_pct": 86.3
        },
        "string": {
-        "pairs": 658,
-        "agree_pct": 87.1
+        "pairs": 678,
+        "agree_pct": 87.5
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -1247,10 +1255,122 @@
      }
     },
     {
+     "tag": "amazon-bedrock",
+     "declared_quant": "unknown",
+     "declared_changed": false,
+     "nights": 41,
+     "exact_by_night": {
+      "2026-10-27": 95.8,
+      "2026-10-28": 97.9,
+      "2026-10-29": 97.9,
+      "2026-10-30": 96.5,
+      "2026-10-31": 97.9,
+      "2026-11-01": 94.4,
+      "2026-11-02": 98.6,
+      "2026-11-03": 93.8,
+      "2026-11-04": 94.4,
+      "2026-11-05": 95.0,
+      "2026-11-06": 96.5,
+      "2026-11-07": 95.7,
+      "2026-11-08": 97.2,
+      "2026-11-10": 93.7,
+      "2026-11-12": 95.0,
+      "2026-11-13": 95.7,
+      "2026-11-14": 97.9,
+      "2026-11-15": 95.8,
+      "2026-11-16": 97.2,
+      "2026-11-17": 97.2,
+      "2026-11-18": 97.9,
+      "2026-11-19": 97.9,
+      "2026-11-20": 96.5,
+      "2026-11-21": 96.5,
+      "2026-11-22": 95.8,
+      "2026-11-23": 96.5,
+      "2026-11-24": 97.2,
+      "2026-11-25": 95.8,
+      "2026-11-26": 97.2,
+      "2026-11-27": 97.9,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 96.5,
+      "2026-12-04": 95.8,
+      "2026-12-05": 93.0,
+      "2026-12-06": 93.8,
+      "2026-12-07": 93.8,
+      "2026-12-08": 99.3
+     },
+     "exact_mean": 96.3,
+     "exact_sd": 1.5,
+     "exact_min": 93.0,
+     "exact_max": 99.3,
+     "movement": -1.6,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 99.9,
+      "json": 100.0,
+      "string": 77.3,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 4080,
+      "agree_pct": 94.8,
+      "by_family": {
+       "math": {
+        "pairs": 1360,
+        "agree_pct": 99.9
+       },
+       "json": {
+        "pairs": 680,
+        "agree_pct": 80.6
+       },
+       "string": {
+        "pairs": 680,
+        "agree_pct": 88.5
+       },
+       "needle": {
+        "pairs": 680,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 680,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": {
+       "model": "gpt-oss-120b",
+       "tag": "amazon-bedrock",
+       "n": 12,
+       "agree": 12,
+       "agree_pct": 100.0
+      },
+      "2026-11-02": {
+       "model": "gpt-oss-120b",
+       "tag": "amazon-bedrock",
+       "n": 36,
+       "agree": 35,
+       "agree_pct": 97.2
+      },
+      "2026-11-14": {
+       "model": "gpt-oss-120b",
+       "tag": "amazon-bedrock",
+       "n": 36,
+       "agree": 36,
+       "agree_pct": 100.0
+      }
+     }
+    },
+    {
      "tag": "parasail/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 95.1,
       "2026-10-28": 97.9,
@@ -1291,44 +1411,45 @@
       "2026-12-04": 95.1,
       "2026-12-05": 95.1,
       "2026-12-06": 97.2,
-      "2026-12-07": 96.5
+      "2026-12-07": 96.5,
+      "2026-12-08": 96.5
      },
      "exact_mean": 96.3,
      "exact_sd": 1.4,
      "exact_min": 93.7,
      "exact_max": 98.6,
-     "movement": -0.7,
+     "movement": -0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.7,
       "json": 100.0,
-      "string": 81.2,
+      "string": 80.9,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3956,
-      "agree_pct": 94.0,
+      "pairs": 4076,
+      "agree_pct": 94.1,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 99.9
        },
        "json": {
-        "pairs": 660,
-        "agree_pct": 84.2
+        "pairs": 680,
+        "agree_pct": 84.6
        },
        "string": {
-        "pairs": 658,
+        "pairs": 678,
         "agree_pct": 80.1
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 658,
+        "pairs": 678,
         "agree_pct": 100.0
        }
       }
@@ -1452,121 +1573,10 @@
      }
     },
     {
-     "tag": "amazon-bedrock",
-     "declared_quant": "unknown",
-     "declared_changed": false,
-     "nights": 40,
-     "exact_by_night": {
-      "2026-10-27": 95.8,
-      "2026-10-28": 97.9,
-      "2026-10-29": 97.9,
-      "2026-10-30": 96.5,
-      "2026-10-31": 97.9,
-      "2026-11-01": 94.4,
-      "2026-11-02": 98.6,
-      "2026-11-03": 93.8,
-      "2026-11-04": 94.4,
-      "2026-11-05": 95.0,
-      "2026-11-06": 96.5,
-      "2026-11-07": 95.7,
-      "2026-11-08": 97.2,
-      "2026-11-10": 93.7,
-      "2026-11-12": 95.0,
-      "2026-11-13": 95.7,
-      "2026-11-14": 97.9,
-      "2026-11-15": 95.8,
-      "2026-11-16": 97.2,
-      "2026-11-17": 97.2,
-      "2026-11-18": 97.9,
-      "2026-11-19": 97.9,
-      "2026-11-20": 96.5,
-      "2026-11-21": 96.5,
-      "2026-11-22": 95.8,
-      "2026-11-23": 96.5,
-      "2026-11-24": 97.2,
-      "2026-11-25": 95.8,
-      "2026-11-26": 97.2,
-      "2026-11-27": 97.9,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 96.5,
-      "2026-12-04": 95.8,
-      "2026-12-05": 93.0,
-      "2026-12-06": 93.8,
-      "2026-12-07": 93.8
-     },
-     "exact_mean": 96.2,
-     "exact_sd": 1.5,
-     "exact_min": 93.0,
-     "exact_max": 98.6,
-     "movement": -3.7,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 99.9,
-      "json": 100.0,
-      "string": 77.3,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 3960,
-      "agree_pct": 94.8,
-      "by_family": {
-       "math": {
-        "pairs": 1320,
-        "agree_pct": 99.8
-       },
-       "json": {
-        "pairs": 660,
-        "agree_pct": 80.3
-       },
-       "string": {
-        "pairs": 660,
-        "agree_pct": 88.6
-       },
-       "needle": {
-        "pairs": 660,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 660,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": {
-       "model": "gpt-oss-120b",
-       "tag": "amazon-bedrock",
-       "n": 12,
-       "agree": 12,
-       "agree_pct": 100.0
-      },
-      "2026-11-02": {
-       "model": "gpt-oss-120b",
-       "tag": "amazon-bedrock",
-       "n": 36,
-       "agree": 35,
-       "agree_pct": 97.2
-      },
-      "2026-11-14": {
-       "model": "gpt-oss-120b",
-       "tag": "amazon-bedrock",
-       "n": 36,
-       "agree": 36,
-       "agree_pct": 100.0
-      }
-     }
-    },
-    {
      "tag": "amazon-bedrock/eu-west-1",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 92.4,
       "2026-10-28": 95.8,
@@ -1607,44 +1617,45 @@
       "2026-12-04": 97.9,
       "2026-12-05": 93.7,
       "2026-12-06": 95.1,
-      "2026-12-07": 95.1
+      "2026-12-07": 95.1,
+      "2026-12-08": 95.1
      },
      "exact_mean": 96.2,
      "exact_sd": 1.5,
      "exact_min": 92.4,
      "exact_max": 98.6,
-     "movement": -0.3,
+     "movement": 0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 77.2,
+      "string": 77.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3960,
+      "pairs": 4080,
       "agree_pct": 95.0,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 81.5
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 88.3
+        "pairs": 680,
+        "agree_pct": 88.2
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -1677,7 +1688,7 @@
      "tag": "nebius/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 93.8,
       "2026-10-28": 97.2,
@@ -1718,13 +1729,14 @@
       "2026-12-04": 97.9,
       "2026-12-05": 93.0,
       "2026-12-06": 95.8,
-      "2026-12-07": 97.9
+      "2026-12-07": 97.9,
+      "2026-12-08": 96.5
      },
      "exact_mean": 96.1,
      "exact_sd": 1.5,
      "exact_min": 92.3,
      "exact_max": 98.6,
-     "movement": -0.0,
+     "movement": 1.1,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
@@ -1735,27 +1747,27 @@
       "echo": 100.0
      },
      "self": {
-      "pairs": 3958,
-      "agree_pct": 95.5,
+      "pairs": 4078,
+      "agree_pct": 95.4,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 660,
-        "agree_pct": 82.7
+        "pairs": 680,
+        "agree_pct": 82.8
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 90.6
+        "pairs": 680,
+        "agree_pct": 90.4
        },
        "needle": {
-        "pairs": 658,
+        "pairs": 678,
         "agree_pct": 99.4
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -1788,7 +1800,7 @@
      "tag": "near-ai/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 97.2,
       "2026-10-28": 95.1,
@@ -1829,44 +1841,45 @@
       "2026-12-04": 97.2,
       "2026-12-05": 93.7,
       "2026-12-06": 98.6,
-      "2026-12-07": 96.5
+      "2026-12-07": 96.5,
+      "2026-12-08": 96.8
      },
      "exact_mean": 96.0,
      "exact_sd": 2.2,
      "exact_min": 87.5,
      "exact_max": 100.0,
-     "movement": 0.2,
+     "movement": 1.3,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.7,
       "json": 100.0,
-      "string": 78.0,
+      "string": 78.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3972,
-      "agree_pct": 94.6,
+      "pairs": 4076,
+      "agree_pct": 94.7,
       "by_family": {
        "math": {
-        "pairs": 1324,
-        "agree_pct": 99.8
+        "pairs": 1353,
+        "agree_pct": 99.9
        },
        "json": {
-        "pairs": 663,
-        "agree_pct": 85.2
+        "pairs": 682,
+        "agree_pct": 85.5
        },
        "string": {
-        "pairs": 661,
+        "pairs": 680,
         "agree_pct": 82.9
        },
        "needle": {
-        "pairs": 662,
+        "pairs": 681,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 662,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -1899,7 +1912,7 @@
      "tag": "parasail/fast",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 31,
+     "nights": 32,
      "exact_by_night": {
       "2026-11-05": 97.1,
       "2026-11-06": 93.8,
@@ -1931,44 +1944,45 @@
       "2026-12-04": 95.1,
       "2026-12-05": 92.3,
       "2026-12-06": 97.9,
-      "2026-12-07": 96.5
+      "2026-12-07": 96.5,
+      "2026-12-08": 94.4
      },
      "exact_mean": 96.0,
-     "exact_sd": 2.3,
+     "exact_sd": 2.2,
      "exact_min": 90.9,
      "exact_max": 100.0,
-     "movement": -0.9,
+     "movement": -0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.8,
       "json": 100.0,
-      "string": 79.8,
+      "string": 79.6,
       "needle": 99.8,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2880,
+      "pairs": 3000,
       "agree_pct": 93.6,
       "by_family": {
        "math": {
-        "pairs": 960,
+        "pairs": 1000,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 480,
+        "pairs": 500,
         "agree_pct": 80.2
        },
        "string": {
-        "pairs": 480,
-        "agree_pct": 81.5
+        "pairs": 500,
+        "agree_pct": 81.4
        },
        "needle": {
-        "pairs": 480,
+        "pairs": 500,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 480,
+        "pairs": 500,
         "agree_pct": 100.0
        }
       }
@@ -1989,7 +2003,7 @@
      "tag": "primeintellect/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 35,
+     "nights": 36,
      "exact_by_night": {
       "2026-11-01": 93.1,
       "2026-11-02": 96.4,
@@ -2025,7 +2039,8 @@
       "2026-12-04": 95.8,
       "2026-12-05": 95.8,
       "2026-12-06": 94.4,
-      "2026-12-07": 96.5
+      "2026-12-07": 96.5,
+      "2026-12-08": 95.8
      },
      "exact_mean": 96.0,
      "exact_sd": 1.3,
@@ -2037,32 +2052,32 @@
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 76.7,
+      "string": 76.8,
       "needle": 99.9,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3352,
+      "pairs": 3472,
       "agree_pct": 95.0,
       "by_family": {
        "math": {
-        "pairs": 1118,
+        "pairs": 1158,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 560,
-        "agree_pct": 82.1
+        "pairs": 580,
+        "agree_pct": 81.9
        },
        "string": {
-        "pairs": 558,
-        "agree_pct": 87.8
+        "pairs": 578,
+        "agree_pct": 87.9
        },
        "needle": {
-        "pairs": 558,
+        "pairs": 578,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 558,
+        "pairs": 578,
         "agree_pct": 100.0
        }
       }
@@ -2270,7 +2285,7 @@
      "tag": "coreweave/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 93.8,
       "2026-10-28": 95.8,
@@ -2311,44 +2326,45 @@
       "2026-12-04": 93.7,
       "2026-12-05": 93.0,
       "2026-12-06": 96.5,
-      "2026-12-07": 93.1
+      "2026-12-07": 93.1,
+      "2026-12-08": 95.1
      },
      "exact_mean": 95.1,
-     "exact_sd": 2.5,
+     "exact_sd": 2.4,
      "exact_min": 85.7,
      "exact_max": 98.6,
-     "movement": -0.9,
+     "movement": -0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.7,
       "json": 100.0,
-      "string": 78.9,
+      "string": 78.8,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3958,
-      "agree_pct": 94.2,
+      "pairs": 4078,
+      "agree_pct": 94.3,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 661,
-        "agree_pct": 76.4
+        "pairs": 681,
+        "agree_pct": 76.7
        },
        "string": {
-        "pairs": 663,
-        "agree_pct": 89.1
+        "pairs": 683,
+        "agree_pct": 89.2
        },
        "needle": {
-        "pairs": 654,
+        "pairs": 674,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        }
       }
@@ -2381,7 +2397,7 @@
      "tag": "akashml/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 32,
+     "nights": 33,
      "exact_by_night": {
       "2026-11-04": 94.4,
       "2026-11-05": 94.2,
@@ -2414,44 +2430,45 @@
       "2026-12-04": 95.7,
       "2026-12-05": 93.0,
       "2026-12-06": 91.7,
-      "2026-12-07": 93.8
+      "2026-12-07": 93.8,
+      "2026-12-08": 93.7
      },
-     "exact_mean": 94.6,
+     "exact_mean": 94.5,
      "exact_sd": 4.0,
      "exact_min": 75.0,
      "exact_max": 97.9,
-     "movement": -1.3,
+     "movement": -1.1,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 76.3,
+      "string": 76.2,
       "needle": 99.9,
       "echo": 100.0
      },
      "self": {
-      "pairs": 3011,
+      "pairs": 3131,
       "agree_pct": 94.1,
       "by_family": {
        "math": {
-        "pairs": 1004,
+        "pairs": 1044,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 504,
-        "agree_pct": 74.6
+        "pairs": 524,
+        "agree_pct": 75.0
        },
        "string": {
-        "pairs": 503,
-        "agree_pct": 90.1
+        "pairs": 523,
+        "agree_pct": 89.7
        },
        "needle": {
-        "pairs": 499,
+        "pairs": 519,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 501,
+        "pairs": 521,
         "agree_pct": 100.0
        }
       }
@@ -2472,7 +2489,7 @@
      "tag": "digitalocean",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 94.4,
       "2026-10-28": 91.0,
@@ -2513,44 +2530,45 @@
       "2026-12-04": 95.1,
       "2026-12-05": 97.2,
       "2026-12-06": 95.1,
-      "2026-12-07": 95.1
+      "2026-12-07": 95.1,
+      "2026-12-08": 95.8
      },
-     "exact_mean": 93.7,
+     "exact_mean": 93.8,
      "exact_sd": 2.3,
      "exact_min": 88.9,
      "exact_max": 98.6,
-     "movement": 3.9,
+     "movement": 3.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 83.7,
+      "string": 83.4,
       "needle": 99.9,
       "echo": 99.9
      },
      "self": {
-      "pairs": 3960,
-      "agree_pct": 91.6,
+      "pairs": 4080,
+      "agree_pct": 91.7,
       "by_family": {
        "math": {
-        "pairs": 1320,
+        "pairs": 1360,
         "agree_pct": 100.0
        },
        "json": {
-        "pairs": 660,
-        "agree_pct": 63.3
+        "pairs": 680,
+        "agree_pct": 63.8
        },
        "string": {
-        "pairs": 660,
-        "agree_pct": 86.8
+        "pairs": 680,
+        "agree_pct": 86.5
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 99.7
        }
       }
@@ -2583,7 +2601,7 @@
      "tag": "google-vertex/global",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 94.4,
       "2026-10-28": 95.1,
@@ -2624,44 +2642,45 @@
       "2026-12-04": 95.1,
       "2026-12-05": 92.3,
       "2026-12-06": 91.7,
-      "2026-12-07": 88.2
+      "2026-12-07": 88.2,
+      "2026-12-08": 93.5
      },
      "exact_mean": 93.7,
-     "exact_sd": 2.2,
+     "exact_sd": 2.1,
      "exact_min": 88.2,
      "exact_max": 97.8,
-     "movement": -2.8,
+     "movement": -2.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 94.4,
-      "json": 99.6,
-      "string": 73.9,
+      "json": 99.7,
+      "string": 74.1,
       "needle": 100.0,
       "echo": 99.5
      },
      "self": {
-      "pairs": 3920,
+      "pairs": 4037,
       "agree_pct": 93.3,
       "by_family": {
        "math": {
-        "pairs": 1293,
+        "pairs": 1333,
         "agree_pct": 97.5
        },
        "json": {
-        "pairs": 658,
-        "agree_pct": 82.1
+        "pairs": 678,
+        "agree_pct": 81.9
        },
        "string": {
-        "pairs": 651,
-        "agree_pct": 84.2
+        "pairs": 671,
+        "agree_pct": 83.9
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 658,
+        "pairs": 675,
         "agree_pct": 98.8
        }
       }
@@ -2844,7 +2863,7 @@
      "tag": "siliconflow/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 93.1,
       "2026-10-28": 93.1,
@@ -2885,44 +2904,45 @@
       "2026-12-04": 65.0,
       "2026-12-05": 69.2,
       "2026-12-06": 70.8,
-      "2026-12-07": 72.9
+      "2026-12-07": 72.9,
+      "2026-12-08": 62.9
      },
-     "exact_mean": 85.4,
-     "exact_sd": 13.9,
+     "exact_mean": 84.7,
+     "exact_sd": 14.2,
      "exact_min": 62.4,
      "exact_max": 98.6,
-     "movement": -22.8,
+     "movement": -24.9,
      "movement_overlap": false,
      "movement_flag": true,
      "families": {
-      "math": 91.9,
-      "json": 68.3,
-      "string": 79.2,
+      "math": 91.5,
+      "json": 66.6,
+      "string": 78.8,
       "needle": 99.8,
-      "echo": 94.6
+      "echo": 94.2
      },
      "self": {
-      "pairs": 3934,
-      "agree_pct": 84.8,
+      "pairs": 4054,
+      "agree_pct": 84.4,
       "by_family": {
        "math": {
-        "pairs": 1314,
-        "agree_pct": 90.9
+        "pairs": 1354,
+        "agree_pct": 90.6
        },
        "json": {
-        "pairs": 652,
-        "agree_pct": 59.8
+        "pairs": 672,
+        "agree_pct": 58.5
        },
        "string": {
-        "pairs": 654,
-        "agree_pct": 80.9
+        "pairs": 674,
+        "agree_pct": 80.6
        },
        "needle": {
-        "pairs": 658,
-        "agree_pct": 93.8
+        "pairs": 678,
+        "agree_pct": 93.7
        },
        "echo": {
-        "pairs": 656,
+        "pairs": 676,
         "agree_pct": 92.2
        }
       }
@@ -2955,7 +2975,7 @@
      "tag": "venice/int4",
      "declared_quant": "int4",
      "declared_changed": false,
-     "nights": 40,
+     "nights": 41,
      "exact_by_night": {
       "2026-10-27": 91.0,
       "2026-10-28": 95.8,
@@ -2996,45 +3016,46 @@
       "2026-12-04": 90.9,
       "2026-12-05": 92.3,
       "2026-12-06": 90.3,
-      "2026-12-07": 91.0
+      "2026-12-07": 91.0,
+      "2026-12-08": 93.7
      },
-     "exact_mean": 84.0,
-     "exact_sd": 6.6,
+     "exact_mean": 84.3,
+     "exact_sd": 6.7,
      "exact_min": 66.7,
      "exact_max": 97.2,
-     "movement": -3.5,
+     "movement": -3.0,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 81.7,
+      "math": 82.1,
       "json": 100.0,
-      "string": 75.7,
+      "string": 75.6,
       "needle": 99.9,
-      "echo": 89.1
+      "echo": 89.3
      },
      "self": {
-      "pairs": 3969,
-      "agree_pct": 78.2,
+      "pairs": 4089,
+      "agree_pct": 78.5,
       "by_family": {
        "math": {
-        "pairs": 1322,
-        "agree_pct": 67.9
+        "pairs": 1362,
+        "agree_pct": 68.7
        },
        "json": {
-        "pairs": 661,
-        "agree_pct": 70.7
+        "pairs": 681,
+        "agree_pct": 70.6
        },
        "string": {
-        "pairs": 663,
-        "agree_pct": 77.8
+        "pairs": 683,
+        "agree_pct": 77.6
        },
        "needle": {
-        "pairs": 660,
+        "pairs": 680,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 663,
-        "agree_pct": 85.2
+        "pairs": 683,
+        "agree_pct": 85.5
        }
       }
      },
@@ -3133,14 +3154,14 @@
     },
     "json": {
      "endpoints": 30,
-     "median_agree_pct": 82.1,
-     "p75_disagree_pct": 23.5,
-     "noise_floor": 76.5,
+     "median_agree_pct": 81.9,
+     "p75_disagree_pct": 23.3,
+     "noise_floor": 76.7,
      "stable": false
     },
     "string": {
      "endpoints": 30,
-     "median_agree_pct": 86.8,
+     "median_agree_pct": 86.6,
      "p75_disagree_pct": 17.0,
      "noise_floor": 83.0,
      "stable": false
@@ -3172,7 +3193,7 @@
      "tag": "alibaba/fp8/us-east-1",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 80.3,
       "2026-10-28": 80.3,
@@ -3214,45 +3235,46 @@
       "2026-12-04": 82.6,
       "2026-12-05": 84.7,
       "2026-12-06": 81.1,
-      "2026-12-07": 77.6
+      "2026-12-07": 77.6,
+      "2026-12-08": 82.9
      },
      "exact_mean": 83.2,
-     "exact_sd": 4.2,
+     "exact_sd": 4.1,
      "exact_min": 73.1,
      "exact_max": 92.5,
-     "movement": 1.8,
+     "movement": 1.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.8,
       "json": 100.0,
-      "string": 59.1,
+      "string": 59.3,
       "needle": 100.0,
       "echo": 95.2
      },
      "self": {
-      "pairs": 4066,
-      "agree_pct": 75.4,
+      "pairs": 4186,
+      "agree_pct": 75.1,
       "by_family": {
        "math": {
-        "pairs": 1356,
-        "agree_pct": 48.1
+        "pairs": 1396,
+        "agree_pct": 47.4
        },
        "json": {
-        "pairs": 678,
-        "agree_pct": 78.9
+        "pairs": 698,
+        "agree_pct": 78.7
        },
        "string": {
-        "pairs": 678,
-        "agree_pct": 77.4
+        "pairs": 698,
+        "agree_pct": 77.5
        },
        "needle": {
-        "pairs": 675,
+        "pairs": 695,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 679,
-        "agree_pct": 99.9
+        "pairs": 699,
+        "agree_pct": 99.7
        }
       }
      },
@@ -3284,7 +3306,7 @@
      "tag": "alibaba/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 82.3,
       "2026-10-28": 75.0,
@@ -3326,44 +3348,45 @@
       "2026-12-04": 79.5,
       "2026-12-05": 81.7,
       "2026-12-06": 77.2,
-      "2026-12-07": 73.9
+      "2026-12-07": 73.9,
+      "2026-12-08": 81.4
      },
      "exact_mean": 82.8,
-     "exact_sd": 4.3,
+     "exact_sd": 4.2,
      "exact_min": 73.9,
      "exact_max": 91.7,
-     "movement": -0.8,
+     "movement": -0.9,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.8,
       "json": 100.0,
-      "string": 59.5,
+      "string": 59.4,
       "needle": 100.0,
       "echo": 95.2
      },
      "self": {
-      "pairs": 4072,
-      "agree_pct": 75.6,
+      "pairs": 4192,
+      "agree_pct": 75.5,
       "by_family": {
        "math": {
-        "pairs": 1358,
-        "agree_pct": 49.4
+        "pairs": 1398,
+        "agree_pct": 48.9
        },
        "json": {
-        "pairs": 678,
-        "agree_pct": 76.1
+        "pairs": 698,
+        "agree_pct": 76.2
        },
        "string": {
-        "pairs": 678,
+        "pairs": 698,
         "agree_pct": 79.2
        },
        "needle": {
-        "pairs": 678,
+        "pairs": 698,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 680,
+        "pairs": 700,
         "agree_pct": 99.7
        }
       }
@@ -3396,7 +3419,7 @@
      "tag": "deepinfra/fp8/priority",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 23,
+     "nights": 24,
      "exact_by_night": {
       "2026-11-15": 78.4,
       "2026-11-16": 76.8,
@@ -3420,45 +3443,46 @@
       "2026-12-04": 84.8,
       "2026-12-05": 78.6,
       "2026-12-06": 87.4,
-      "2026-12-07": 84.3
+      "2026-12-07": 84.3,
+      "2026-12-08": 73.6
      },
-     "exact_mean": 79.3,
-     "exact_sd": 3.8,
-     "exact_min": 75.6,
+     "exact_mean": 79.0,
+     "exact_sd": 3.9,
+     "exact_min": 73.6,
      "exact_max": 87.4,
-     "movement": 6.5,
+     "movement": 4.8,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.7,
       "json": 100.0,
-      "string": 61.1,
+      "string": 60.7,
       "needle": 100.0,
       "echo": 96.0
      },
      "self": {
-      "pairs": 1920,
-      "agree_pct": 63.9,
+      "pairs": 2040,
+      "agree_pct": 63.7,
       "by_family": {
        "math": {
-        "pairs": 640,
-        "agree_pct": 28.3
+        "pairs": 680,
+        "agree_pct": 27.5
        },
        "json": {
-        "pairs": 320,
-        "agree_pct": 61.6
+        "pairs": 340,
+        "agree_pct": 62.4
        },
        "string": {
-        "pairs": 320,
-        "agree_pct": 68.4
+        "pairs": 340,
+        "agree_pct": 68.2
        },
        "needle": {
-        "pairs": 320,
-        "agree_pct": 99.4
+        "pairs": 340,
+        "agree_pct": 99.1
        },
        "echo": {
-        "pairs": 320,
-        "agree_pct": 97.5
+        "pairs": 340,
+        "agree_pct": 97.6
        }
       }
      },
@@ -3579,7 +3603,7 @@
      "tag": "deepinfra/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 71.5,
       "2026-10-28": 76.5,
@@ -3621,45 +3645,46 @@
       "2026-12-04": 78.8,
       "2026-12-05": 79.4,
       "2026-12-06": 85.8,
-      "2026-12-07": 85.8
+      "2026-12-07": 85.8,
+      "2026-12-08": 77.5
      },
      "exact_mean": 78.0,
-     "exact_sd": 4.1,
+     "exact_sd": 4.0,
      "exact_min": 70.1,
      "exact_max": 86.8,
-     "movement": 10.1,
+     "movement": 9.5,
      "movement_overlap": false,
-     "movement_flag": true,
+     "movement_flag": false,
      "families": {
-      "math": 99.8,
-      "json": 100.0,
-      "string": 62.4,
+      "math": 99.7,
+      "json": 99.9,
+      "string": 62.6,
       "needle": 99.9,
       "echo": 96.1
      },
      "self": {
-      "pairs": 3976,
+      "pairs": 4096,
       "agree_pct": 65.3,
       "by_family": {
        "math": {
-        "pairs": 1302,
-        "agree_pct": 27.1
+        "pairs": 1342,
+        "agree_pct": 27.2
        },
        "json": {
-        "pairs": 670,
-        "agree_pct": 67.6
+        "pairs": 690,
+        "agree_pct": 67.4
        },
        "string": {
-        "pairs": 668,
+        "pairs": 688,
         "agree_pct": 70.8
        },
        "needle": {
-        "pairs": 668,
+        "pairs": 688,
         "agree_pct": 99.4
        },
        "echo": {
-        "pairs": 668,
-        "agree_pct": 97.9
+        "pairs": 688,
+        "agree_pct": 98.0
        }
       }
      },
@@ -3691,7 +3716,7 @@
      "tag": "deepinfra/fp8/flex",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 23,
+     "nights": 24,
      "exact_by_night": {
       "2026-11-15": 85.8,
       "2026-11-16": 76.1,
@@ -3715,45 +3740,46 @@
       "2026-12-04": 81.1,
       "2026-12-05": 79.4,
       "2026-12-06": 88.2,
-      "2026-12-07": 85.8
+      "2026-12-07": 85.8,
+      "2026-12-08": 76.7
      },
      "exact_mean": 77.7,
-     "exact_sd": 5.9,
+     "exact_sd": 5.7,
      "exact_min": 67.3,
      "exact_max": 88.2,
-     "movement": 4.5,
+     "movement": 3.6,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.7,
       "json": 100.0,
-      "string": 63.0,
+      "string": 62.7,
       "needle": 100.0,
-      "echo": 95.1
+      "echo": 94.9
      },
      "self": {
-      "pairs": 1594,
-      "agree_pct": 63.5,
+      "pairs": 1714,
+      "agree_pct": 63.8,
       "by_family": {
        "math": {
-        "pairs": 559,
-        "agree_pct": 28.3
+        "pairs": 599,
+        "agree_pct": 28.7
        },
        "json": {
-        "pairs": 262,
-        "agree_pct": 64.9
+        "pairs": 282,
+        "agree_pct": 65.6
        },
        "string": {
-        "pairs": 260,
-        "agree_pct": 67.7
+        "pairs": 280,
+        "agree_pct": 67.9
        },
        "needle": {
-        "pairs": 254,
-        "agree_pct": 99.2
+        "pairs": 274,
+        "agree_pct": 99.3
        },
        "echo": {
-        "pairs": 259,
-        "agree_pct": 98.8
+        "pairs": 279,
+        "agree_pct": 98.6
        }
       }
      },
@@ -3973,7 +3999,7 @@
      "tag": "relace/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 78.5,
       "2026-10-28": 78.6,
@@ -4015,13 +4041,14 @@
       "2026-12-04": 82.6,
       "2026-12-05": 82.4,
       "2026-12-06": 84.3,
-      "2026-12-07": 78.4
+      "2026-12-07": 78.4,
+      "2026-12-08": 80.6
      },
-     "exact_mean": 76.0,
+     "exact_mean": 76.1,
      "exact_sd": 3.8,
      "exact_min": 68.7,
      "exact_max": 84.3,
-     "movement": 4.7,
+     "movement": 4.1,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
@@ -4032,28 +4059,28 @@
       "echo": 96.0
      },
      "self": {
-      "pairs": 4054,
-      "agree_pct": 68.5,
+      "pairs": 4174,
+      "agree_pct": 68.6,
       "by_family": {
        "math": {
-        "pairs": 1352,
-        "agree_pct": 31.8
+        "pairs": 1392,
+        "agree_pct": 32.0
        },
        "json": {
-        "pairs": 678,
-        "agree_pct": 71.2
+        "pairs": 698,
+        "agree_pct": 71.6
        },
        "string": {
-        "pairs": 672,
+        "pairs": 692,
         "agree_pct": 77.7
        },
        "needle": {
-        "pairs": 676,
+        "pairs": 696,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 676,
-        "agree_pct": 98.5
+        "pairs": 696,
+        "agree_pct": 98.4
        }
       }
      },
@@ -4143,7 +4170,7 @@
      "tag": "siliconflow/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 73.0,
       "2026-10-28": 71.2,
@@ -4185,45 +4212,46 @@
       "2026-12-04": 67.4,
       "2026-12-05": 68.7,
       "2026-12-06": 66.1,
-      "2026-12-07": 65.7
+      "2026-12-07": 65.7,
+      "2026-12-08": 68.2
      },
      "exact_mean": 70.2,
-     "exact_sd": 4.8,
+     "exact_sd": 4.7,
      "exact_min": 63.0,
      "exact_max": 85.8,
-     "movement": -4.5,
+     "movement": -4.6,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.9,
       "json": 100.0,
-      "string": 59.8,
+      "string": 59.6,
       "needle": 100.0,
       "echo": 96.7
      },
      "self": {
-      "pairs": 4077,
-      "agree_pct": 67.3,
+      "pairs": 4197,
+      "agree_pct": 67.4,
       "by_family": {
        "math": {
-        "pairs": 1359,
-        "agree_pct": 31.2
+        "pairs": 1399,
+        "agree_pct": 31.4
        },
        "json": {
-        "pairs": 680,
-        "agree_pct": 68.5
+        "pairs": 700,
+        "agree_pct": 68.6
        },
        "string": {
-        "pairs": 680,
-        "agree_pct": 75.7
+        "pairs": 700,
+        "agree_pct": 75.9
        },
        "needle": {
-        "pairs": 679,
+        "pairs": 699,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 679,
-        "agree_pct": 96.9
+        "pairs": 699,
+        "agree_pct": 97.0
        }
       }
      },
@@ -4255,7 +4283,7 @@
      "tag": "baidu/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 75.4,
       "2026-10-28": 68.9,
@@ -4297,45 +4325,46 @@
       "2026-12-04": 75.8,
       "2026-12-05": 78.6,
       "2026-12-06": 75.6,
-      "2026-12-07": 77.6
+      "2026-12-07": 77.6,
+      "2026-12-08": 46.8
      },
-     "exact_mean": 69.7,
-     "exact_sd": 13.5,
+     "exact_mean": 69.1,
+     "exact_sd": 13.8,
      "exact_min": 40.8,
      "exact_max": 86.5,
-     "movement": 4.2,
+     "movement": -6.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 99.3,
       "json": 100.0,
-      "string": 53.0,
+      "string": 52.3,
       "needle": 100.0,
       "echo": 96.6
      },
      "self": {
-      "pairs": 3946,
-      "agree_pct": 61.2,
+      "pairs": 4052,
+      "agree_pct": 60.7,
       "by_family": {
        "math": {
-        "pairs": 1308,
-        "agree_pct": 27.8
+        "pairs": 1344,
+        "agree_pct": 27.2
        },
        "json": {
-        "pairs": 657,
-        "agree_pct": 49.8
+        "pairs": 674,
+        "agree_pct": 48.7
        },
        "string": {
-        "pairs": 666,
-        "agree_pct": 63.4
+        "pairs": 684,
+        "agree_pct": 62.7
        },
        "needle": {
-        "pairs": 657,
+        "pairs": 674,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 658,
-        "agree_pct": 98.0
+        "pairs": 676,
+        "agree_pct": 97.9
        }
       }
      },
@@ -4465,7 +4494,7 @@
      "tag": "azure/us",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 41,
+     "nights": 42,
      "exact_by_night": {
       "2026-10-27": 53.9,
       "2026-10-28": 59.5,
@@ -4507,44 +4536,45 @@
       "2026-12-04": 57.6,
       "2026-12-05": 60.3,
       "2026-12-06": 59.8,
-      "2026-12-07": 59.7
+      "2026-12-07": 59.7,
+      "2026-12-08": 59.7
      },
-     "exact_mean": 57.9,
+     "exact_mean": 58.0,
      "exact_sd": 2.5,
      "exact_min": 53.0,
      "exact_max": 62.8,
-     "movement": 2.9,
+     "movement": 2.7,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 99.2,
+      "math": 99.3,
       "json": 99.9,
-      "string": 54.3,
+      "string": 54.4,
       "needle": 100.0,
-      "echo": 95.3
+      "echo": 95.2
      },
      "self": {
-      "pairs": 4040,
+      "pairs": 4160,
       "agree_pct": 51.1,
       "by_family": {
        "math": {
-        "pairs": 1347,
+        "pairs": 1387,
         "agree_pct": 0.1
        },
        "json": {
-        "pairs": 674,
-        "agree_pct": 56.1
+        "pairs": 694,
+        "agree_pct": 56.3
        },
        "string": {
-        "pairs": 676,
-        "agree_pct": 55.5
+        "pairs": 696,
+        "agree_pct": 55.3
        },
        "needle": {
-        "pairs": 671,
+        "pairs": 691,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 672,
+        "pairs": 692,
         "agree_pct": 94.9
        }
       }
@@ -4915,16 +4945,16 @@
    "families": {
     "math": {
      "endpoints": 18,
-     "median_agree_pct": 31.4,
-     "p75_disagree_pct": 71.7,
-     "noise_floor": 28.3,
+     "median_agree_pct": 31.5,
+     "p75_disagree_pct": 72.2,
+     "noise_floor": 27.8,
      "stable": false
     },
     "json": {
      "endpoints": 18,
-     "median_agree_pct": 69.8,
-     "p75_disagree_pct": 35.8,
-     "noise_floor": 64.2,
+     "median_agree_pct": 69.9,
+     "p75_disagree_pct": 35.6,
+     "noise_floor": 64.4,
      "stable": false
     },
     "string": {
@@ -4961,7 +4991,7 @@
      "tag": "baseten/fast",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 32,
+     "nights": 33,
      "exact_by_night": {
       "2026-11-05": 85.3,
       "2026-11-06": 88.2,
@@ -4994,44 +5024,45 @@
       "2026-12-04": 89.8,
       "2026-12-05": 87.3,
       "2026-12-06": 92.8,
-      "2026-12-07": 89.9
+      "2026-12-07": 89.9,
+      "2026-12-08": 89.0
      },
      "exact_mean": 88.9,
-     "exact_sd": 3.1,
+     "exact_sd": 3.0,
      "exact_min": 81.9,
      "exact_max": 95.8,
-     "movement": 4.4,
+     "movement": 5.0,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 69.3,
+      "math": 69.4,
       "json": 100.0,
-      "string": 46.5,
+      "string": 46.3,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2065,
-      "agree_pct": 98.6,
+      "pairs": 2174,
+      "agree_pct": 98.7,
       "by_family": {
        "math": {
-        "pairs": 660,
-        "agree_pct": 96.8
+        "pairs": 697,
+        "agree_pct": 97.0
        },
        "json": {
-        "pairs": 358,
+        "pairs": 377,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 337,
-        "agree_pct": 97.9
+        "pairs": 354,
+        "agree_pct": 98.0
        },
        "needle": {
-        "pairs": 350,
+        "pairs": 368,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 360,
+        "pairs": 378,
         "agree_pct": 100.0
        }
       }
@@ -5052,7 +5083,7 @@
      "tag": "fireworks/flex",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 12,
+     "nights": 13,
      "exact_by_night": {
       "2026-11-26": 88.7,
       "2026-11-27": 91.4,
@@ -5065,99 +5096,45 @@
       "2026-12-04": 88.9,
       "2026-12-05": 88.7,
       "2026-12-06": 86.8,
-      "2026-12-07": 86.7
+      "2026-12-07": 86.7,
+      "2026-12-08": 86.7
      },
-     "exact_mean": 88.5,
+     "exact_mean": 88.2,
      "exact_sd": 1.5,
      "exact_min": 86.7,
      "exact_max": 91.4,
-     "movement": -2.0,
+     "movement": -2.7,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 76.4,
+      "math": 76.5,
       "json": 100.0,
-      "string": 50.6,
+      "string": 49.5,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 548,
-      "agree_pct": 87.6,
+      "pairs": 668,
+      "agree_pct": 87.7,
       "by_family": {
        "math": {
-        "pairs": 174,
-        "agree_pct": 67.2
+        "pairs": 214,
+        "agree_pct": 67.8
        },
        "json": {
-        "pairs": 94,
+        "pairs": 114,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 94,
-        "agree_pct": 88.3
+        "pairs": 114,
+        "agree_pct": 88.6
        },
        "needle": {
-        "pairs": 93,
+        "pairs": 113,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 93,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": null
-     }
-    },
-    {
-     "tag": "fireworks/ultrafast",
-     "declared_quant": "unknown",
-     "declared_changed": false,
-     "nights": 2,
-     "exact_by_night": {
-      "2026-11-08": 89.4,
-      "2026-12-07": 86.7
-     },
-     "exact_mean": 88.1,
-     "exact_sd": 1.4,
-     "exact_min": 86.7,
-     "exact_max": 89.4,
-     "movement": 0.0,
-     "movement_overlap": true,
-     "movement_flag": false,
-     "families": {
-      "math": 71.8,
-      "json": 100.0,
-      "string": 52.1,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 120,
-      "agree_pct": 81.7,
-      "by_family": {
-       "math": {
-        "pairs": 40,
-        "agree_pct": 60.0
-       },
-       "json": {
-        "pairs": 20,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 20,
-        "agree_pct": 70.0
-       },
-       "needle": {
-        "pairs": 20,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 20,
+        "pairs": 113,
         "agree_pct": 100.0
        }
       }
@@ -5172,7 +5149,7 @@
      "tag": "ambient/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 21,
+     "nights": 22,
      "exact_by_night": {
       "2026-11-17": 94.0,
       "2026-11-18": 88.1,
@@ -5194,44 +5171,45 @@
       "2026-12-04": 85.4,
       "2026-12-05": 88.0,
       "2026-12-06": 83.3,
-      "2026-12-07": 87.4
+      "2026-12-07": 87.4,
+      "2026-12-08": 89.5
      },
-     "exact_mean": 87.9,
+     "exact_mean": 88.0,
      "exact_sd": 3.0,
      "exact_min": 81.9,
      "exact_max": 94.0,
-     "movement": -3.4,
+     "movement": -2.9,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 75.6,
+      "math": 75.2,
       "json": 100.0,
-      "string": 50.3,
+      "string": 49.8,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 1616,
-      "agree_pct": 83.9,
+      "pairs": 1736,
+      "agree_pct": 84.0,
       "by_family": {
        "math": {
-        "pairs": 516,
-        "agree_pct": 60.9
+        "pairs": 556,
+        "agree_pct": 61.0
        },
        "json": {
-        "pairs": 276,
+        "pairs": 296,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 275,
-        "agree_pct": 78.9
+        "pairs": 295,
+        "agree_pct": 79.3
        },
        "needle": {
-        "pairs": 274,
+        "pairs": 294,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 275,
+        "pairs": 295,
         "agree_pct": 100.0
        }
       }
@@ -5246,7 +5224,7 @@
      "tag": "cloudflare",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 85.0,
       "2026-11-05": 88.7,
@@ -5280,9 +5258,10 @@
       "2026-12-04": 88.2,
       "2026-12-05": 90.1,
       "2026-12-06": 88.2,
-      "2026-12-07": 84.4
+      "2026-12-07": 84.4,
+      "2026-12-08": 90.2
      },
-     "exact_mean": 87.8,
+     "exact_mean": 87.9,
      "exact_sd": 2.5,
      "exact_min": 82.6,
      "exact_max": 93.7,
@@ -5292,32 +5271,32 @@
      "families": {
       "math": 72.2,
       "json": 100.0,
-      "string": 51.6,
+      "string": 51.5,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2891,
-      "agree_pct": 84.0,
+      "pairs": 3009,
+      "agree_pct": 84.1,
       "by_family": {
        "math": {
-        "pairs": 933,
-        "agree_pct": 62.0
+        "pairs": 973,
+        "agree_pct": 62.4
        },
        "json": {
-        "pairs": 487,
+        "pairs": 506,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 493,
-        "agree_pct": 78.3
+        "pairs": 513,
+        "agree_pct": 78.0
        },
        "needle": {
-        "pairs": 490,
+        "pairs": 510,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 488,
+        "pairs": 507,
         "agree_pct": 100.0
        }
       }
@@ -5373,6 +5352,62 @@
        "string": {
         "pairs": 40,
         "agree_pct": 80.0
+       },
+       "needle": {
+        "pairs": 40,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 40,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": null
+     }
+    },
+    {
+     "tag": "fireworks/ultrafast",
+     "declared_quant": "unknown",
+     "declared_changed": false,
+     "nights": 3,
+     "exact_by_night": {
+      "2026-11-08": 89.4,
+      "2026-12-07": 86.7,
+      "2026-12-08": 85.3
+     },
+     "exact_mean": 87.1,
+     "exact_sd": 1.7,
+     "exact_min": 85.3,
+     "exact_max": 89.4,
+     "movement": 0.0,
+     "movement_overlap": true,
+     "movement_flag": false,
+     "families": {
+      "math": 71.5,
+      "json": 100.0,
+      "string": 48.6,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 240,
+      "agree_pct": 82.5,
+      "by_family": {
+       "math": {
+        "pairs": 80,
+        "agree_pct": 62.5
+       },
+       "json": {
+        "pairs": 40,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 40,
+        "agree_pct": 70.0
        },
        "needle": {
         "pairs": 40,
@@ -5448,7 +5483,7 @@
      "tag": "modal",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 84.0,
       "2026-11-05": 84.4,
@@ -5482,44 +5517,45 @@
       "2026-12-04": 86.1,
       "2026-12-05": 86.6,
       "2026-12-06": 85.4,
-      "2026-12-07": 84.6
+      "2026-12-07": 84.6,
+      "2026-12-08": 88.8
      },
-     "exact_mean": 86.7,
+     "exact_mean": 86.8,
      "exact_sd": 2.8,
      "exact_min": 82.4,
      "exact_max": 95.0,
-     "movement": 0.6,
+     "movement": 1.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 76.9,
       "json": 100.0,
-      "string": 49.9,
+      "string": 49.6,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2926,
+      "pairs": 3046,
       "agree_pct": 86.1,
       "by_family": {
        "math": {
-        "pairs": 956,
-        "agree_pct": 68.0
+        "pairs": 996,
+        "agree_pct": 67.8
        },
        "json": {
-        "pairs": 494,
+        "pairs": 514,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 496,
-        "agree_pct": 79.8
+        "pairs": 516,
+        "agree_pct": 80.2
        },
        "needle": {
-        "pairs": 487,
+        "pairs": 507,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 493,
+        "pairs": 513,
         "agree_pct": 100.0
        }
       }
@@ -5537,52 +5573,63 @@
      }
     },
     {
-     "tag": "particle-ai/us/fast",
-     "declared_quant": "unknown",
+     "tag": "pareto-inference/fp8",
+     "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 4,
+     "nights": 15,
      "exact_by_night": {
-      "2026-12-04": 86.1,
-      "2026-12-05": 85.9,
-      "2026-12-06": 86.8,
-      "2026-12-07": 88.1
+      "2026-11-24": 83.9,
+      "2026-11-25": 85.8,
+      "2026-11-26": 86.8,
+      "2026-11-27": 83.3,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 84.6,
+      "2026-12-04": 88.2,
+      "2026-12-05": 83.8,
+      "2026-12-06": 84.7,
+      "2026-12-07": 86.0,
+      "2026-12-08": 100.0
      },
      "exact_mean": 86.7,
-     "exact_sd": 0.9,
-     "exact_min": 85.9,
-     "exact_max": 88.1,
-     "movement": 0.7,
-     "movement_overlap": true,
+     "exact_sd": 4.7,
+     "exact_min": 83.3,
+     "exact_max": 100.0,
+     "movement": 4.7,
+     "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 74.5,
+      "math": 74.4,
       "json": 100.0,
-      "string": 53.1,
+      "string": 52.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 360,
-      "agree_pct": 81.4,
+      "pairs": 800,
+      "agree_pct": 82.0,
       "by_family": {
        "math": {
-        "pairs": 120,
-        "agree_pct": 56.7
+        "pairs": 258,
+        "agree_pct": 57.8
        },
        "json": {
-        "pairs": 60,
+        "pairs": 135,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 60,
-        "agree_pct": 75.0
+        "pairs": 136,
+        "agree_pct": 74.3
        },
        "needle": {
-        "pairs": 60,
+        "pairs": 135,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 60,
+        "pairs": 136,
         "agree_pct": 100.0
        }
       }
@@ -5597,7 +5644,7 @@
      "tag": "primeintellect",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 86.8,
       "2026-11-05": 90.1,
@@ -5631,44 +5678,45 @@
       "2026-12-04": 84.7,
       "2026-12-05": 87.3,
       "2026-12-06": 88.9,
-      "2026-12-07": 83.2
+      "2026-12-07": 83.2,
+      "2026-12-08": 89.5
      },
-     "exact_mean": 86.6,
+     "exact_mean": 86.7,
      "exact_sd": 2.8,
      "exact_min": 80.7,
      "exact_max": 92.9,
-     "movement": -1.5,
+     "movement": -0.8,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 75.7,
+      "math": 75.6,
       "json": 100.0,
-      "string": 50.3,
+      "string": 50.0,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2960,
-      "agree_pct": 90.6,
+      "pairs": 3080,
+      "agree_pct": 90.5,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 76.9
+        "pairs": 1000,
+        "agree_pct": 76.4
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 88.8
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -5686,10 +5734,130 @@
      }
     },
     {
+     "tag": "doubleword/fp8",
+     "declared_quant": "fp8",
+     "declared_changed": false,
+     "nights": 9,
+     "exact_by_night": {
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 88.8,
+      "2026-12-04": 83.3,
+      "2026-12-05": 85.2,
+      "2026-12-06": 85.4,
+      "2026-12-07": 87.4,
+      "2026-12-08": 89.5
+     },
+     "exact_mean": 86.6,
+     "exact_sd": 2.2,
+     "exact_min": 83.3,
+     "exact_max": 89.5,
+     "movement": 1.7,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 74.0,
+      "json": 100.0,
+      "string": 50.7,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 600,
+      "agree_pct": 83.2,
+      "by_family": {
+       "math": {
+        "pairs": 200,
+        "agree_pct": 57.5
+       },
+       "json": {
+        "pairs": 100,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 100,
+        "agree_pct": 84.0
+       },
+       "needle": {
+        "pairs": 100,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 100,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": null
+     }
+    },
+    {
+     "tag": "particle-ai/us/fast",
+     "declared_quant": "unknown",
+     "declared_changed": false,
+     "nights": 5,
+     "exact_by_night": {
+      "2026-12-04": 86.1,
+      "2026-12-05": 85.9,
+      "2026-12-06": 86.8,
+      "2026-12-07": 88.1,
+      "2026-12-08": 85.3
+     },
+     "exact_mean": 86.4,
+     "exact_sd": 1.0,
+     "exact_min": 85.3,
+     "exact_max": 88.1,
+     "movement": 0.5,
+     "movement_overlap": true,
+     "movement_flag": false,
+     "families": {
+      "math": 73.8,
+      "json": 100.0,
+      "string": 50.8,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 480,
+      "agree_pct": 81.9,
+      "by_family": {
+       "math": {
+        "pairs": 160,
+        "agree_pct": 57.5
+       },
+       "json": {
+        "pairs": 80,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 80,
+        "agree_pct": 76.2
+       },
+       "needle": {
+        "pairs": 80,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 80,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": null
+     }
+    },
+    {
      "tag": "venice/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 87.5,
       "2026-11-05": 85.2,
@@ -5723,13 +5891,14 @@
       "2026-12-04": 88.2,
       "2026-12-05": 83.1,
       "2026-12-06": 85.4,
-      "2026-12-07": 85.3
+      "2026-12-07": 85.3,
+      "2026-12-08": 81.1
      },
-     "exact_mean": 86.6,
-     "exact_sd": 2.4,
-     "exact_min": 82.5,
+     "exact_mean": 86.4,
+     "exact_sd": 2.6,
+     "exact_min": 81.1,
      "exact_max": 93.2,
-     "movement": -2.0,
+     "movement": -2.7,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
@@ -5740,27 +5909,27 @@
       "echo": 100.0
      },
      "self": {
-      "pairs": 2950,
-      "agree_pct": 87.1,
+      "pairs": 3070,
+      "agree_pct": 86.9,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 68.0
+        "pairs": 1000,
+        "agree_pct": 67.4
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 85.4
        },
        "needle": {
-        "pairs": 493,
+        "pairs": 513,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
+        "pairs": 517,
         "agree_pct": 100.0
        }
       }
@@ -5778,99 +5947,10 @@
      }
     },
     {
-     "tag": "cohere/fp8",
-     "declared_quant": "fp8",
-     "declared_changed": false,
-     "nights": 30,
-     "exact_by_night": {
-      "2026-11-07": 87.3,
-      "2026-11-08": 88.0,
-      "2026-11-10": 89.6,
-      "2026-11-11": 95.2,
-      "2026-11-12": 84.3,
-      "2026-11-13": 86.5,
-      "2026-11-14": 86.6,
-      "2026-11-15": 88.7,
-      "2026-11-16": 88.1,
-      "2026-11-17": 87.4,
-      "2026-11-18": 85.3,
-      "2026-11-19": 86.0,
-      "2026-11-20": 84.0,
-      "2026-11-21": 86.6,
-      "2026-11-22": 84.6,
-      "2026-11-23": 83.6,
-      "2026-11-24": 85.3,
-      "2026-11-25": 85.1,
-      "2026-11-26": 84.7,
-      "2026-11-27": 85.9,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 81.8,
-      "2026-12-04": 82.6,
-      "2026-12-05": 87.3,
-      "2026-12-06": 84.0,
-      "2026-12-07": 88.8
-     },
-     "exact_mean": 86.3,
-     "exact_sd": 2.7,
-     "exact_min": 81.8,
-     "exact_max": 95.2,
-     "movement": -1.6,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 71.4,
-      "json": 100.0,
-      "string": 49.1,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2601,
-      "agree_pct": 88.8,
-      "by_family": {
-       "math": {
-        "pairs": 841,
-        "agree_pct": 72.4
-       },
-       "json": {
-        "pairs": 440,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 440,
-        "agree_pct": 86.4
-       },
-       "needle": {
-        "pairs": 440,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 440,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "cohere/fp8",
-       "n": 36,
-       "agree": 34,
-       "agree_pct": 94.4
-      }
-     }
-    },
-    {
      "tag": "sail-research/fp4/us",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 31,
+     "nights": 32,
      "exact_by_night": {
       "2026-11-04": 79.7,
       "2026-11-05": null,
@@ -5902,44 +5982,45 @@
       "2026-12-04": 85.9,
       "2026-12-05": null,
       "2026-12-06": null,
-      "2026-12-07": 89.3
+      "2026-12-07": 89.3,
+      "2026-12-08": 88.8
      },
-     "exact_mean": 86.2,
+     "exact_mean": 86.3,
      "exact_sd": 2.5,
      "exact_min": 79.7,
      "exact_max": 90.6,
-     "movement": 2.7,
+     "movement": 2.9,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 72.3,
+      "math": 72.5,
       "json": 100.0,
-      "string": 48.6,
+      "string": 48.2,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 1146,
-      "agree_pct": 84.4,
+      "pairs": 1263,
+      "agree_pct": 84.8,
       "by_family": {
        "math": {
-        "pairs": 374,
-        "agree_pct": 62.3
+        "pairs": 413,
+        "agree_pct": 63.7
        },
        "json": {
-        "pairs": 193,
+        "pairs": 212,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 193,
-        "agree_pct": 80.3
+        "pairs": 212,
+        "agree_pct": 80.2
        },
        "needle": {
-        "pairs": 193,
+        "pairs": 213,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 193,
+        "pairs": 213,
         "agree_pct": 100.0
        }
       }
@@ -5957,56 +6038,141 @@
      }
     },
     {
-     "tag": "doubleword/fp8",
+     "tag": "cohere/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 8,
+     "nights": 31,
      "exact_by_night": {
+      "2026-11-07": 87.3,
+      "2026-11-08": 88.0,
+      "2026-11-10": 89.6,
+      "2026-11-11": 95.2,
+      "2026-11-12": 84.3,
+      "2026-11-13": 86.5,
+      "2026-11-14": 86.6,
+      "2026-11-15": 88.7,
+      "2026-11-16": 88.1,
+      "2026-11-17": 87.4,
+      "2026-11-18": 85.3,
+      "2026-11-19": 86.0,
+      "2026-11-20": 84.0,
+      "2026-11-21": 86.6,
+      "2026-11-22": 84.6,
+      "2026-11-23": 83.6,
+      "2026-11-24": 85.3,
+      "2026-11-25": 85.1,
+      "2026-11-26": 84.7,
+      "2026-11-27": 85.9,
+      "2026-11-28": null,
+      "2026-11-29": null,
       "2026-11-30": null,
       "2026-12-01": null,
       "2026-12-02": null,
-      "2026-12-03": 88.8,
-      "2026-12-04": 83.3,
-      "2026-12-05": 85.2,
-      "2026-12-06": 85.4,
-      "2026-12-07": 87.4
+      "2026-12-03": 81.8,
+      "2026-12-04": 82.6,
+      "2026-12-05": 87.3,
+      "2026-12-06": 84.0,
+      "2026-12-07": 88.8,
+      "2026-12-08": 84.6
      },
-     "exact_mean": 86.0,
-     "exact_sd": 1.9,
-     "exact_min": 83.3,
-     "exact_max": 88.8,
-     "movement": 0.2,
-     "movement_overlap": true,
+     "exact_mean": 86.2,
+     "exact_sd": 2.6,
+     "exact_min": 81.8,
+     "exact_max": 95.2,
+     "movement": -2.5,
+     "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.3,
+      "math": 71.4,
       "json": 100.0,
-      "string": 52.5,
+      "string": 49.2,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 480,
-      "agree_pct": 82.7,
+      "pairs": 2721,
+      "agree_pct": 88.6,
       "by_family": {
        "math": {
-        "pairs": 160,
-        "agree_pct": 56.2
+        "pairs": 881,
+        "agree_pct": 72.0
        },
        "json": {
-        "pairs": 80,
+        "pairs": 460,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 80,
-        "agree_pct": 83.8
+        "pairs": 460,
+        "agree_pct": 86.1
        },
        "needle": {
-        "pairs": 80,
+        "pairs": 460,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 80,
+        "pairs": 460,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "cohere/fp8",
+       "n": 36,
+       "agree": 34,
+       "agree_pct": 94.4
+      }
+     }
+    },
+    {
+     "tag": "crusoe/fp8/fast",
+     "declared_quant": "fp8",
+     "declared_changed": false,
+     "nights": 3,
+     "exact_by_night": {
+      "2026-12-06": 87.4,
+      "2026-12-07": 83.2,
+      "2026-12-08": 87.4
+     },
+     "exact_mean": 86.0,
+     "exact_sd": 2.0,
+     "exact_min": 83.2,
+     "exact_max": 87.4,
+     "movement": 0.0,
+     "movement_overlap": true,
+     "movement_flag": false,
+     "families": {
+      "math": 75.5,
+      "json": 100.0,
+      "string": 48.6,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 239,
+      "agree_pct": 79.9,
+      "by_family": {
+       "math": {
+        "pairs": 79,
+        "agree_pct": 53.2
+       },
+       "json": {
+        "pairs": 40,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 40,
+        "agree_pct": 72.5
+       },
+       "needle": {
+        "pairs": 40,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 40,
         "agree_pct": 100.0
        }
       }
@@ -6152,7 +6318,7 @@
      "tag": "parasail/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 84.7,
       "2026-11-05": 87.3,
@@ -6186,7 +6352,8 @@
       "2026-12-04": 84.0,
       "2026-12-05": 87.3,
       "2026-12-06": 84.0,
-      "2026-12-07": 86.7
+      "2026-12-07": 86.7,
+      "2026-12-08": 87.4
      },
      "exact_mean": 86.0,
      "exact_sd": 2.5,
@@ -6196,34 +6363,34 @@
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.7,
+      "math": 73.9,
       "json": 100.0,
-      "string": 52.6,
+      "string": 52.2,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2950,
-      "agree_pct": 86.8,
+      "pairs": 3070,
+      "agree_pct": 86.9,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 68.3
+        "pairs": 1000,
+        "agree_pct": 68.7
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 83.0
+        "pairs": 520,
+        "agree_pct": 82.9
        },
        "needle": {
-        "pairs": 493,
+        "pairs": 513,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
+        "pairs": 517,
         "agree_pct": 100.0
        }
       }
@@ -6307,285 +6474,10 @@
      }
     },
     {
-     "tag": "morph/fp8",
-     "declared_quant": "fp8",
-     "declared_changed": false,
-     "nights": 33,
-     "exact_by_night": {
-      "2026-11-04": 86.8,
-      "2026-11-05": 88.7,
-      "2026-11-06": 87.8,
-      "2026-11-07": 85.9,
-      "2026-11-08": 85.9,
-      "2026-11-10": 88.9,
-      "2026-11-11": 90.6,
-      "2026-11-12": 87.1,
-      "2026-11-13": 88.7,
-      "2026-11-14": 85.9,
-      "2026-11-15": 87.2,
-      "2026-11-16": 83.2,
-      "2026-11-17": 81.8,
-      "2026-11-18": 83.9,
-      "2026-11-19": 85.3,
-      "2026-11-20": 84.7,
-      "2026-11-21": 85.9,
-      "2026-11-22": 85.3,
-      "2026-11-23": 87.1,
-      "2026-11-24": 82.5,
-      "2026-11-25": 87.9,
-      "2026-11-26": 83.3,
-      "2026-11-27": 87.3,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 86.0,
-      "2026-12-04": 83.3,
-      "2026-12-05": 84.5,
-      "2026-12-06": 84.7,
-      "2026-12-07": 84.6
-     },
-     "exact_mean": 85.9,
-     "exact_sd": 2.1,
-     "exact_min": 81.8,
-     "exact_max": 90.6,
-     "movement": -3.2,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 73.6,
-      "json": 100.0,
-      "string": 50.9,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2961,
-      "agree_pct": 86.2,
-      "by_family": {
-       "math": {
-        "pairs": 963,
-        "agree_pct": 69.0
-       },
-       "json": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 500,
-        "agree_pct": 77.8
-       },
-       "needle": {
-        "pairs": 498,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "morph/fp8",
-       "n": 36,
-       "agree": 32,
-       "agree_pct": 88.9
-      }
-     }
-    },
-    {
-     "tag": "wafer/us",
-     "declared_quant": "mxfp4",
-     "declared_changed": false,
-     "nights": 33,
-     "exact_by_night": {
-      "2026-11-04": 87.5,
-      "2026-11-05": 87.3,
-      "2026-11-06": 89.9,
-      "2026-11-07": 84.5,
-      "2026-11-08": 81.0,
-      "2026-11-10": 85.4,
-      "2026-11-11": 92.2,
-      "2026-11-12": 87.9,
-      "2026-11-13": 86.5,
-      "2026-11-14": 86.6,
-      "2026-11-15": 87.2,
-      "2026-11-16": 84.6,
-      "2026-11-17": 83.9,
-      "2026-11-18": 88.1,
-      "2026-11-19": 86.7,
-      "2026-11-20": 84.0,
-      "2026-11-21": 84.5,
-      "2026-11-22": 83.9,
-      "2026-11-23": 85.7,
-      "2026-11-24": 82.5,
-      "2026-11-25": 84.4,
-      "2026-11-26": 84.0,
-      "2026-11-27": 87.5,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 86.7,
-      "2026-12-04": 88.9,
-      "2026-12-05": 85.9,
-      "2026-12-06": 84.0,
-      "2026-12-07": 83.9
-     },
-     "exact_mean": 85.9,
-     "exact_sd": 2.3,
-     "exact_min": 81.0,
-     "exact_max": 92.2,
-     "movement": -3.6,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 75.8,
-      "json": 100.0,
-      "string": 50.9,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2964,
-      "agree_pct": 80.9,
-      "by_family": {
-       "math": {
-        "pairs": 963,
-        "agree_pct": 53.1
-       },
-       "json": {
-        "pairs": 501,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 500,
-        "agree_pct": 77.4
-       },
-       "needle": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "wafer/us",
-       "n": 36,
-       "agree": 30,
-       "agree_pct": 83.3
-      }
-     }
-    },
-    {
-     "tag": "coreweave/fp8",
-     "declared_quant": "fp8",
-     "declared_changed": false,
-     "nights": 32,
-     "exact_by_night": {
-      "2026-11-05": 89.4,
-      "2026-11-06": 86.3,
-      "2026-11-07": 85.2,
-      "2026-11-08": 83.8,
-      "2026-11-10": 85.4,
-      "2026-11-11": 91.7,
-      "2026-11-12": 82.9,
-      "2026-11-13": 87.2,
-      "2026-11-14": 85.9,
-      "2026-11-15": 83.7,
-      "2026-11-16": 86.0,
-      "2026-11-17": 86.0,
-      "2026-11-18": 86.7,
-      "2026-11-19": 85.3,
-      "2026-11-20": 84.0,
-      "2026-11-21": 85.9,
-      "2026-11-22": 86.0,
-      "2026-11-23": 87.9,
-      "2026-11-24": 87.4,
-      "2026-11-25": 87.2,
-      "2026-11-26": 84.7,
-      "2026-11-27": 85.3,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 86.0,
-      "2026-12-04": 84.7,
-      "2026-12-05": 85.2,
-      "2026-12-06": 82.6,
-      "2026-12-07": 83.9
-     },
-     "exact_mean": 85.8,
-     "exact_sd": 1.9,
-     "exact_min": 82.6,
-     "exact_max": 91.7,
-     "movement": -3.1,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 72.3,
-      "json": 100.0,
-      "string": 48.3,
-      "needle": 100.0,
-      "echo": 99.5
-     },
-     "self": {
-      "pairs": 2832,
-      "agree_pct": 89.8,
-      "by_family": {
-       "math": {
-        "pairs": 920,
-        "agree_pct": 74.6
-       },
-       "json": {
-        "pairs": 480,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 480,
-        "agree_pct": 89.8
-       },
-       "needle": {
-        "pairs": 475,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 477,
-        "agree_pct": 98.7
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "coreweave/fp8",
-       "n": 36,
-       "agree": 34,
-       "agree_pct": 94.4
-      }
-     }
-    },
-    {
      "tag": "fireworks",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 81.9,
       "2026-11-05": 86.6,
@@ -6619,44 +6511,45 @@
       "2026-12-04": 85.4,
       "2026-12-05": 82.4,
       "2026-12-06": 86.1,
-      "2026-12-07": 87.4
+      "2026-12-07": 87.4,
+      "2026-12-08": 88.1
      },
-     "exact_mean": 85.8,
+     "exact_mean": 85.9,
      "exact_sd": 2.5,
      "exact_min": 81.7,
      "exact_max": 91.5,
-     "movement": 0.4,
+     "movement": 2.3,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 75.1,
+      "math": 75.0,
       "json": 100.0,
-      "string": 52.3,
+      "string": 51.9,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2949,
-      "agree_pct": 83.5,
+      "pairs": 3069,
+      "agree_pct": 83.7,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 60.3
+        "pairs": 1000,
+        "agree_pct": 60.8
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 79.0
        },
        "needle": {
-        "pairs": 492,
+        "pairs": 512,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
+        "pairs": 517,
         "agree_pct": 100.0
        }
       }
@@ -6674,10 +6567,103 @@
      }
     },
     {
+     "tag": "morph/fp8",
+     "declared_quant": "fp8",
+     "declared_changed": false,
+     "nights": 34,
+     "exact_by_night": {
+      "2026-11-04": 86.8,
+      "2026-11-05": 88.7,
+      "2026-11-06": 87.8,
+      "2026-11-07": 85.9,
+      "2026-11-08": 85.9,
+      "2026-11-10": 88.9,
+      "2026-11-11": 90.6,
+      "2026-11-12": 87.1,
+      "2026-11-13": 88.7,
+      "2026-11-14": 85.9,
+      "2026-11-15": 87.2,
+      "2026-11-16": 83.2,
+      "2026-11-17": 81.8,
+      "2026-11-18": 83.9,
+      "2026-11-19": 85.3,
+      "2026-11-20": 84.7,
+      "2026-11-21": 85.9,
+      "2026-11-22": 85.3,
+      "2026-11-23": 87.1,
+      "2026-11-24": 82.5,
+      "2026-11-25": 87.9,
+      "2026-11-26": 83.3,
+      "2026-11-27": 87.3,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 86.0,
+      "2026-12-04": 83.3,
+      "2026-12-05": 84.5,
+      "2026-12-06": 84.7,
+      "2026-12-07": 84.6,
+      "2026-12-08": 85.3
+     },
+     "exact_mean": 85.9,
+     "exact_sd": 2.1,
+     "exact_min": 81.8,
+     "exact_max": 90.6,
+     "movement": -2.9,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 73.5,
+      "json": 100.0,
+      "string": 50.6,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 3081,
+      "agree_pct": 86.3,
+      "by_family": {
+       "math": {
+        "pairs": 1003,
+        "agree_pct": 69.4
+       },
+       "json": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 520,
+        "agree_pct": 77.9
+       },
+       "needle": {
+        "pairs": 518,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "morph/fp8",
+       "n": 36,
+       "agree": 32,
+       "agree_pct": 88.9
+      }
+     }
+    },
+    {
      "tag": "morph/fast",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 23,
+     "nights": 24,
      "exact_by_night": {
       "2026-11-14": 85.2,
       "2026-11-16": 87.1,
@@ -6701,44 +6687,45 @@
       "2026-12-04": 86.8,
       "2026-12-05": 85.2,
       "2026-12-06": 85.4,
-      "2026-12-07": 82.5
+      "2026-12-07": 82.5,
+      "2026-12-08": 84.6
      },
      "exact_mean": 85.8,
-     "exact_sd": 2.5,
+     "exact_sd": 2.4,
      "exact_min": 82.5,
      "exact_max": 93.8,
-     "movement": -1.5,
+     "movement": -1.7,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.3,
+      "math": 73.5,
       "json": 100.0,
-      "string": 51.4,
+      "string": 51.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 1777,
-      "agree_pct": 86.7,
+      "pairs": 1897,
+      "agree_pct": 86.8,
       "by_family": {
        "math": {
-        "pairs": 577,
-        "agree_pct": 67.4
+        "pairs": 617,
+        "agree_pct": 68.1
        },
        "json": {
-        "pairs": 298,
+        "pairs": 318,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 300,
-        "agree_pct": 84.0
+        "pairs": 320,
+        "agree_pct": 83.1
        },
        "needle": {
-        "pairs": 301,
+        "pairs": 321,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 301,
+        "pairs": 321,
         "agree_pct": 100.0
        }
       }
@@ -6756,102 +6743,10 @@
      }
     },
     {
-     "tag": "baseten",
-     "declared_quant": "unknown",
-     "declared_changed": false,
-     "nights": 33,
-     "exact_by_night": {
-      "2026-11-04": 86.1,
-      "2026-11-05": 84.5,
-      "2026-11-06": 85.6,
-      "2026-11-07": 82.4,
-      "2026-11-08": 84.5,
-      "2026-11-10": 81.2,
-      "2026-11-11": 93.2,
-      "2026-11-12": 85.7,
-      "2026-11-13": 87.2,
-      "2026-11-14": 88.0,
-      "2026-11-15": 87.2,
-      "2026-11-16": 85.3,
-      "2026-11-17": 86.7,
-      "2026-11-18": 87.4,
-      "2026-11-19": 83.9,
-      "2026-11-20": 85.4,
-      "2026-11-21": 85.2,
-      "2026-11-22": 82.5,
-      "2026-11-23": 85.0,
-      "2026-11-24": 86.7,
-      "2026-11-25": 86.5,
-      "2026-11-26": 86.1,
-      "2026-11-27": 89.7,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 87.4,
-      "2026-12-04": 84.0,
-      "2026-12-05": 82.4,
-      "2026-12-06": 84.0,
-      "2026-12-07": 85.3
-     },
-     "exact_mean": 85.7,
-     "exact_sd": 2.4,
-     "exact_min": 81.2,
-     "exact_max": 93.2,
-     "movement": -1.5,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 72.4,
-      "json": 100.0,
-      "string": 51.1,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2950,
-      "agree_pct": 88.7,
-      "by_family": {
-       "math": {
-        "pairs": 960,
-        "agree_pct": 75.3
-       },
-       "json": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 500,
-        "agree_pct": 81.0
-       },
-       "needle": {
-        "pairs": 493,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 497,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "baseten",
-       "n": 36,
-       "agree": 35,
-       "agree_pct": 97.2
-      }
-     }
-    },
-    {
      "tag": "particle-ai/us",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 87.5,
       "2026-11-05": 86.6,
@@ -6885,44 +6780,45 @@
       "2026-12-04": 81.9,
       "2026-12-05": 84.5,
       "2026-12-06": 88.2,
-      "2026-12-07": 81.1
+      "2026-12-07": 81.1,
+      "2026-12-08": 86.7
      },
-     "exact_mean": 85.7,
+     "exact_mean": 85.8,
      "exact_sd": 2.5,
      "exact_min": 81.1,
      "exact_max": 90.6,
-     "movement": -1.5,
+     "movement": -0.8,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 71.6,
+      "math": 71.8,
       "json": 100.0,
-      "string": 51.8,
+      "string": 51.7,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2962,
-      "agree_pct": 85.9,
+      "pairs": 3082,
+      "agree_pct": 85.6,
       "by_family": {
        "math": {
-        "pairs": 962,
-        "agree_pct": 65.3
+        "pairs": 1002,
+        "agree_pct": 64.7
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 83.2
+        "pairs": 520,
+        "agree_pct": 82.7
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -6940,10 +6836,288 @@
      }
     },
     {
-     "tag": "inference-net/fp8",
+     "tag": "wafer/us",
+     "declared_quant": "mxfp4",
+     "declared_changed": false,
+     "nights": 34,
+     "exact_by_night": {
+      "2026-11-04": 87.5,
+      "2026-11-05": 87.3,
+      "2026-11-06": 89.9,
+      "2026-11-07": 84.5,
+      "2026-11-08": 81.0,
+      "2026-11-10": 85.4,
+      "2026-11-11": 92.2,
+      "2026-11-12": 87.9,
+      "2026-11-13": 86.5,
+      "2026-11-14": 86.6,
+      "2026-11-15": 87.2,
+      "2026-11-16": 84.6,
+      "2026-11-17": 83.9,
+      "2026-11-18": 88.1,
+      "2026-11-19": 86.7,
+      "2026-11-20": 84.0,
+      "2026-11-21": 84.5,
+      "2026-11-22": 83.9,
+      "2026-11-23": 85.7,
+      "2026-11-24": 82.5,
+      "2026-11-25": 84.4,
+      "2026-11-26": 84.0,
+      "2026-11-27": 87.5,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 86.7,
+      "2026-12-04": 88.9,
+      "2026-12-05": 85.9,
+      "2026-12-06": 84.0,
+      "2026-12-07": 83.9,
+      "2026-12-08": 83.9
+     },
+     "exact_mean": 85.8,
+     "exact_sd": 2.3,
+     "exact_min": 81.0,
+     "exact_max": 92.2,
+     "movement": -4.3,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 75.8,
+      "json": 100.0,
+      "string": 50.7,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 3084,
+      "agree_pct": 80.8,
+      "by_family": {
+       "math": {
+        "pairs": 1003,
+        "agree_pct": 52.8
+       },
+       "json": {
+        "pairs": 521,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 520,
+        "agree_pct": 77.1
+       },
+       "needle": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "wafer/us",
+       "n": 36,
+       "agree": 30,
+       "agree_pct": 83.3
+      }
+     }
+    },
+    {
+     "tag": "baseten",
+     "declared_quant": "unknown",
+     "declared_changed": false,
+     "nights": 34,
+     "exact_by_night": {
+      "2026-11-04": 86.1,
+      "2026-11-05": 84.5,
+      "2026-11-06": 85.6,
+      "2026-11-07": 82.4,
+      "2026-11-08": 84.5,
+      "2026-11-10": 81.2,
+      "2026-11-11": 93.2,
+      "2026-11-12": 85.7,
+      "2026-11-13": 87.2,
+      "2026-11-14": 88.0,
+      "2026-11-15": 87.2,
+      "2026-11-16": 85.3,
+      "2026-11-17": 86.7,
+      "2026-11-18": 87.4,
+      "2026-11-19": 83.9,
+      "2026-11-20": 85.4,
+      "2026-11-21": 85.2,
+      "2026-11-22": 82.5,
+      "2026-11-23": 85.0,
+      "2026-11-24": 86.7,
+      "2026-11-25": 86.5,
+      "2026-11-26": 86.1,
+      "2026-11-27": 89.7,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 87.4,
+      "2026-12-04": 84.0,
+      "2026-12-05": 82.4,
+      "2026-12-06": 84.0,
+      "2026-12-07": 85.3,
+      "2026-12-08": 85.3
+     },
+     "exact_mean": 85.7,
+     "exact_sd": 2.3,
+     "exact_min": 81.2,
+     "exact_max": 93.2,
+     "movement": -0.5,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 72.4,
+      "json": 100.0,
+      "string": 50.9,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 3070,
+      "agree_pct": 88.7,
+      "by_family": {
+       "math": {
+        "pairs": 1000,
+        "agree_pct": 75.4
+       },
+       "json": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 520,
+        "agree_pct": 80.8
+       },
+       "needle": {
+        "pairs": 513,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 517,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "baseten",
+       "n": 36,
+       "agree": 35,
+       "agree_pct": 97.2
+      }
+     }
+    },
+    {
+     "tag": "coreweave/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
      "nights": 33,
+     "exact_by_night": {
+      "2026-11-05": 89.4,
+      "2026-11-06": 86.3,
+      "2026-11-07": 85.2,
+      "2026-11-08": 83.8,
+      "2026-11-10": 85.4,
+      "2026-11-11": 91.7,
+      "2026-11-12": 82.9,
+      "2026-11-13": 87.2,
+      "2026-11-14": 85.9,
+      "2026-11-15": 83.7,
+      "2026-11-16": 86.0,
+      "2026-11-17": 86.0,
+      "2026-11-18": 86.7,
+      "2026-11-19": 85.3,
+      "2026-11-20": 84.0,
+      "2026-11-21": 85.9,
+      "2026-11-22": 86.0,
+      "2026-11-23": 87.9,
+      "2026-11-24": 87.4,
+      "2026-11-25": 87.2,
+      "2026-11-26": 84.7,
+      "2026-11-27": 85.3,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 86.0,
+      "2026-12-04": 84.7,
+      "2026-12-05": 85.2,
+      "2026-12-06": 82.6,
+      "2026-12-07": 83.9,
+      "2026-12-08": 84.6
+     },
+     "exact_mean": 85.7,
+     "exact_sd": 1.9,
+     "exact_min": 82.6,
+     "exact_max": 91.7,
+     "movement": -3.3,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 72.1,
+      "json": 100.0,
+      "string": 48.2,
+      "needle": 100.0,
+      "echo": 99.5
+     },
+     "self": {
+      "pairs": 2952,
+      "agree_pct": 90.0,
+      "by_family": {
+       "math": {
+        "pairs": 960,
+        "agree_pct": 75.4
+       },
+       "json": {
+        "pairs": 500,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 500,
+        "agree_pct": 89.6
+       },
+       "needle": {
+        "pairs": 495,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 497,
+        "agree_pct": 98.8
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "coreweave/fp8",
+       "n": 36,
+       "agree": 34,
+       "agree_pct": 94.4
+      }
+     }
+    },
+    {
+     "tag": "inference-net/fp8",
+     "declared_quant": "fp8",
+     "declared_changed": false,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 87.5,
       "2026-11-05": 83.8,
@@ -6977,44 +7151,45 @@
       "2026-12-04": 86.8,
       "2026-12-05": 83.8,
       "2026-12-06": 86.1,
-      "2026-12-07": 86.0
+      "2026-12-07": 86.0,
+      "2026-12-08": 86.7
      },
      "exact_mean": 85.6,
      "exact_sd": 2.1,
      "exact_min": 81.8,
      "exact_max": 88.8,
-     "movement": 0.6,
+     "movement": 1.6,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.8,
+      "math": 73.9,
       "json": 100.0,
-      "string": 51.5,
+      "string": 51.4,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2962,
-      "agree_pct": 82.8,
+      "pairs": 3082,
+      "agree_pct": 83.0,
       "by_family": {
        "math": {
-        "pairs": 962,
-        "agree_pct": 58.4
+        "pairs": 1002,
+        "agree_pct": 59.0
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 78.2
+        "pairs": 520,
+        "agree_pct": 78.5
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -7035,7 +7210,7 @@
      "tag": "inference-net/us",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 85.4,
       "2026-11-05": 84.5,
@@ -7069,44 +7244,45 @@
       "2026-12-04": 86.1,
       "2026-12-05": 87.3,
       "2026-12-06": 86.1,
-      "2026-12-07": 86.0
+      "2026-12-07": 86.0,
+      "2026-12-08": 86.0
      },
      "exact_mean": 85.6,
      "exact_sd": 2.3,
      "exact_min": 79.1,
      "exact_max": 89.5,
-     "movement": 3.5,
+     "movement": 3.0,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 72.2,
+      "math": 72.3,
       "json": 100.0,
-      "string": 50.9,
+      "string": 50.6,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2962,
-      "agree_pct": 83.0,
+      "pairs": 3082,
+      "agree_pct": 83.1,
       "by_family": {
        "math": {
-        "pairs": 962,
-        "agree_pct": 57.9
+        "pairs": 1002,
+        "agree_pct": 58.2
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 80.2
+        "pairs": 520,
+        "agree_pct": 80.4
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -7259,102 +7435,10 @@
      }
     },
     {
-     "tag": "wafer/mxfp4",
-     "declared_quant": "mxfp4",
-     "declared_changed": false,
-     "nights": 33,
-     "exact_by_night": {
-      "2026-11-04": 84.7,
-      "2026-11-05": 86.6,
-      "2026-11-06": 88.5,
-      "2026-11-07": 83.8,
-      "2026-11-08": 86.6,
-      "2026-11-10": 86.8,
-      "2026-11-11": 92.2,
-      "2026-11-12": 82.9,
-      "2026-11-13": 83.0,
-      "2026-11-14": 87.3,
-      "2026-11-15": 84.4,
-      "2026-11-16": 85.3,
-      "2026-11-17": 84.6,
-      "2026-11-18": 83.2,
-      "2026-11-19": 83.2,
-      "2026-11-20": 81.9,
-      "2026-11-21": 88.0,
-      "2026-11-22": 81.1,
-      "2026-11-23": 85.0,
-      "2026-11-24": 86.0,
-      "2026-11-25": 85.1,
-      "2026-11-26": 88.2,
-      "2026-11-27": 88.7,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 83.9,
-      "2026-12-04": 86.8,
-      "2026-12-05": 85.2,
-      "2026-12-06": 85.4,
-      "2026-12-07": 86.0
-     },
-     "exact_mean": 85.5,
-     "exact_sd": 2.3,
-     "exact_min": 81.1,
-     "exact_max": 92.2,
-     "movement": -1.1,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 75.2,
-      "json": 100.0,
-      "string": 50.8,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2963,
-      "agree_pct": 80.9,
-      "by_family": {
-       "math": {
-        "pairs": 963,
-        "agree_pct": 51.9
-       },
-       "json": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 500,
-        "agree_pct": 79.4
-       },
-       "needle": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 500,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "wafer/mxfp4",
-       "n": 36,
-       "agree": 30,
-       "agree_pct": 83.3
-      }
-     }
-    },
-    {
      "tag": "makora/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 84.0,
       "2026-11-05": 88.7,
@@ -7388,45 +7472,46 @@
       "2026-12-04": 84.7,
       "2026-12-05": 84.5,
       "2026-12-06": 81.2,
-      "2026-12-07": 86.0
+      "2026-12-07": 86.0,
+      "2026-12-08": 84.6
      },
      "exact_mean": 85.4,
      "exact_sd": 2.7,
      "exact_min": 80.4,
      "exact_max": 91.7,
-     "movement": -3.2,
+     "movement": -3.1,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 74.9,
+      "math": 75.1,
       "json": 99.0,
       "string": 51.2,
       "needle": 100.0,
-      "echo": 98.5
+      "echo": 98.6
      },
      "self": {
-      "pairs": 2949,
+      "pairs": 3069,
       "agree_pct": 82.7,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 60.5
+        "pairs": 1000,
+        "agree_pct": 60.2
        },
        "json": {
-        "pairs": 500,
-        "agree_pct": 97.8
+        "pairs": 520,
+        "agree_pct": 97.9
        },
        "string": {
-        "pairs": 498,
-        "agree_pct": 78.1
+        "pairs": 518,
+        "agree_pct": 78.4
        },
        "needle": {
-        "pairs": 494,
+        "pairs": 514,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
-        "agree_pct": 98.0
+        "pairs": 517,
+        "agree_pct": 98.1
        }
       }
      },
@@ -7515,173 +7600,82 @@
      }
     },
     {
-     "tag": "particle-ai/us/flex",
-     "declared_quant": "unknown",
+     "tag": "wafer/mxfp4",
+     "declared_quant": "mxfp4",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 84.7,
       "2026-11-05": 86.6,
-      "2026-11-06": 87.1,
-      "2026-11-07": 83.1,
-      "2026-11-08": 87.3,
+      "2026-11-06": 88.5,
+      "2026-11-07": 83.8,
+      "2026-11-08": 86.6,
       "2026-11-10": 86.8,
-      "2026-11-11": 90.6,
-      "2026-11-12": 86.4,
-      "2026-11-13": 85.8,
-      "2026-11-14": 83.8,
-      "2026-11-15": 86.5,
-      "2026-11-16": 86.0,
-      "2026-11-17": 87.4,
-      "2026-11-18": 85.3,
-      "2026-11-19": 86.7,
-      "2026-11-20": 80.6,
-      "2026-11-21": 90.8,
-      "2026-11-22": 84.6,
-      "2026-11-23": 87.1,
-      "2026-11-24": 81.8,
-      "2026-11-25": 87.2,
-      "2026-11-26": 86.1,
-      "2026-11-27": 88.6,
+      "2026-11-11": 92.2,
+      "2026-11-12": 82.9,
+      "2026-11-13": 83.0,
+      "2026-11-14": 87.3,
+      "2026-11-15": 84.4,
+      "2026-11-16": 85.3,
+      "2026-11-17": 84.6,
+      "2026-11-18": 83.2,
+      "2026-11-19": 83.2,
+      "2026-11-20": 81.9,
+      "2026-11-21": 88.0,
+      "2026-11-22": 81.1,
+      "2026-11-23": 85.0,
+      "2026-11-24": 86.0,
+      "2026-11-25": 85.1,
+      "2026-11-26": 88.2,
+      "2026-11-27": 88.7,
       "2026-11-28": null,
       "2026-11-29": null,
       "2026-11-30": null,
       "2026-12-01": null,
       "2026-12-02": null,
-      "2026-12-03": 85.3,
-      "2026-12-04": 79.2,
-      "2026-12-05": 84.5,
-      "2026-12-06": 79.9,
-      "2026-12-07": 81.1
+      "2026-12-03": 83.9,
+      "2026-12-04": 86.8,
+      "2026-12-05": 85.2,
+      "2026-12-06": 85.4,
+      "2026-12-07": 86.0,
+      "2026-12-08": 81.8
      },
      "exact_mean": 85.4,
-     "exact_sd": 2.8,
-     "exact_min": 79.2,
-     "exact_max": 90.8,
-     "movement": -4.3,
+     "exact_sd": 2.4,
+     "exact_min": 81.1,
+     "exact_max": 92.2,
+     "movement": -2.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 71.7,
-      "json": 99.3,
-      "string": 52.5,
+      "math": 75.5,
+      "json": 100.0,
+      "string": 50.7,
       "needle": 100.0,
-      "echo": 99.7
+      "echo": 100.0
      },
      "self": {
-      "pairs": 2962,
-      "agree_pct": 83.6,
+      "pairs": 3083,
+      "agree_pct": 80.7,
       "by_family": {
        "math": {
-        "pairs": 962,
-        "agree_pct": 61.4
+        "pairs": 1003,
+        "agree_pct": 51.5
        },
        "json": {
-        "pairs": 500,
-        "agree_pct": 98.8
+        "pairs": 520,
+        "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 79.0
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
-        "agree_pct": 99.4
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "particle-ai/us/flex",
-       "n": 36,
-       "agree": 32,
-       "agree_pct": 88.9
-      }
-     }
-    },
-    {
-     "tag": "relace/fp4",
-     "declared_quant": "fp4",
-     "declared_changed": false,
-     "nights": 33,
-     "exact_by_night": {
-      "2026-11-04": 86.1,
-      "2026-11-05": 83.8,
-      "2026-11-06": 87.1,
-      "2026-11-07": 84.5,
-      "2026-11-08": 86.6,
-      "2026-11-10": 84.0,
-      "2026-11-11": 89.1,
-      "2026-11-12": 87.1,
-      "2026-11-13": 87.2,
-      "2026-11-14": 85.2,
-      "2026-11-15": 84.4,
-      "2026-11-16": 85.3,
-      "2026-11-17": 86.7,
-      "2026-11-18": 83.2,
-      "2026-11-19": 86.7,
-      "2026-11-20": 82.6,
-      "2026-11-21": 89.4,
-      "2026-11-22": 88.1,
-      "2026-11-23": 85.7,
-      "2026-11-24": 88.1,
-      "2026-11-25": 85.1,
-      "2026-11-26": 85.4,
-      "2026-11-27": 87.3,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 88.8,
-      "2026-12-04": 84.7,
-      "2026-12-05": 86.6,
-      "2026-12-06": 72.9,
-      "2026-12-07": 79.0
-     },
-     "exact_mean": 85.4,
-     "exact_sd": 3.2,
-     "exact_min": 72.9,
-     "exact_max": 89.4,
-     "movement": -6.2,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 71.3,
-      "json": 100.0,
-      "string": 47.8,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2870,
-      "agree_pct": 89.6,
-      "by_family": {
-       "math": {
-        "pairs": 944,
-        "agree_pct": 75.8
-       },
-       "json": {
-        "pairs": 482,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 477,
-        "agree_pct": 85.1
-       },
-       "needle": {
-        "pairs": 482,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 485,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -7691,66 +7685,11 @@
       "2026-11-02": null,
       "2026-11-14": {
        "model": "deepseek-v4.1-flash-1017",
-       "tag": "relace/fp4",
+       "tag": "wafer/mxfp4",
        "n": 36,
-       "agree": 36,
-       "agree_pct": 100.0
+       "agree": 30,
+       "agree_pct": 83.3
       }
-     }
-    },
-    {
-     "tag": "crusoe/fp8/fast",
-     "declared_quant": "fp8",
-     "declared_changed": false,
-     "nights": 2,
-     "exact_by_night": {
-      "2026-12-06": 87.4,
-      "2026-12-07": 83.2
-     },
-     "exact_mean": 85.3,
-     "exact_sd": 2.1,
-     "exact_min": 83.2,
-     "exact_max": 87.4,
-     "movement": 0.0,
-     "movement_overlap": true,
-     "movement_flag": false,
-     "families": {
-      "math": 74.7,
-      "json": 100.0,
-      "string": 52.1,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 119,
-      "agree_pct": 79.0,
-      "by_family": {
-       "math": {
-        "pairs": 39,
-        "agree_pct": 53.8
-       },
-       "json": {
-        "pairs": 20,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 20,
-        "agree_pct": 65.0
-       },
-       "needle": {
-        "pairs": 20,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 20,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": null
      }
     },
     {
@@ -7833,98 +7772,6 @@
        "n": 36,
        "agree": 28,
        "agree_pct": 77.8
-      }
-     }
-    },
-    {
-     "tag": "fireworks/us",
-     "declared_quant": "unknown",
-     "declared_changed": false,
-     "nights": 33,
-     "exact_by_night": {
-      "2026-11-04": 81.2,
-      "2026-11-05": 87.3,
-      "2026-11-06": 84.2,
-      "2026-11-07": 83.1,
-      "2026-11-08": 83.1,
-      "2026-11-10": 84.0,
-      "2026-11-11": 91.5,
-      "2026-11-12": 85.7,
-      "2026-11-13": 90.8,
-      "2026-11-14": 87.3,
-      "2026-11-15": 83.0,
-      "2026-11-16": 86.0,
-      "2026-11-17": 81.8,
-      "2026-11-18": 84.6,
-      "2026-11-19": 83.2,
-      "2026-11-20": 82.6,
-      "2026-11-21": 85.2,
-      "2026-11-22": 85.3,
-      "2026-11-23": 85.0,
-      "2026-11-24": 84.6,
-      "2026-11-25": 87.4,
-      "2026-11-26": 84.7,
-      "2026-11-27": 85.3,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 85.3,
-      "2026-12-04": 84.7,
-      "2026-12-05": 88.0,
-      "2026-12-06": 88.2,
-      "2026-12-07": 85.3
-     },
-     "exact_mean": 85.3,
-     "exact_sd": 2.4,
-     "exact_min": 81.2,
-     "exact_max": 91.5,
-     "movement": 2.9,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 70.1,
-      "json": 100.0,
-      "string": 52.2,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2942,
-      "agree_pct": 88.9,
-      "by_family": {
-       "math": {
-        "pairs": 954,
-        "agree_pct": 74.6
-       },
-       "json": {
-        "pairs": 498,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 500,
-        "agree_pct": 83.2
-       },
-       "needle": {
-        "pairs": 493,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 497,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "fireworks/us",
-       "n": 36,
-       "agree": 34,
-       "agree_pct": 94.4
       }
      }
     },
@@ -8139,62 +7986,82 @@
      }
     },
     {
-     "tag": "pareto-inference/fp8",
-     "declared_quant": "fp8",
+     "tag": "fireworks/us",
+     "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 14,
+     "nights": 34,
      "exact_by_night": {
-      "2026-11-24": 83.9,
-      "2026-11-25": 85.8,
-      "2026-11-26": 86.8,
-      "2026-11-27": 83.3,
+      "2026-11-04": 81.2,
+      "2026-11-05": 87.3,
+      "2026-11-06": 84.2,
+      "2026-11-07": 83.1,
+      "2026-11-08": 83.1,
+      "2026-11-10": 84.0,
+      "2026-11-11": 91.5,
+      "2026-11-12": 85.7,
+      "2026-11-13": 90.8,
+      "2026-11-14": 87.3,
+      "2026-11-15": 83.0,
+      "2026-11-16": 86.0,
+      "2026-11-17": 81.8,
+      "2026-11-18": 84.6,
+      "2026-11-19": 83.2,
+      "2026-11-20": 82.6,
+      "2026-11-21": 85.2,
+      "2026-11-22": 85.3,
+      "2026-11-23": 85.0,
+      "2026-11-24": 84.6,
+      "2026-11-25": 87.4,
+      "2026-11-26": 84.7,
+      "2026-11-27": 85.3,
       "2026-11-28": null,
       "2026-11-29": null,
       "2026-11-30": null,
       "2026-12-01": null,
       "2026-12-02": null,
-      "2026-12-03": 84.6,
-      "2026-12-04": 88.2,
-      "2026-12-05": 83.8,
-      "2026-12-06": 84.7,
-      "2026-12-07": 86.0
+      "2026-12-03": 85.3,
+      "2026-12-04": 84.7,
+      "2026-12-05": 88.0,
+      "2026-12-06": 88.2,
+      "2026-12-07": 85.3,
+      "2026-12-08": 83.2
      },
      "exact_mean": 85.2,
-     "exact_sd": 1.5,
-     "exact_min": 83.3,
-     "exact_max": 88.2,
-     "movement": -0.7,
+     "exact_sd": 2.4,
+     "exact_min": 81.2,
+     "exact_max": 91.5,
+     "movement": 1.3,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.8,
+      "math": 70.1,
       "json": 100.0,
-      "string": 50.5,
+      "string": 52.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 792,
-      "agree_pct": 81.9,
+      "pairs": 3062,
+      "agree_pct": 88.5,
       "by_family": {
        "math": {
-        "pairs": 255,
-        "agree_pct": 57.6
+        "pairs": 994,
+        "agree_pct": 73.3
        },
        "json": {
-        "pairs": 135,
+        "pairs": 518,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 134,
-        "agree_pct": 73.9
+        "pairs": 520,
+        "agree_pct": 83.1
        },
        "needle": {
-        "pairs": 134,
+        "pairs": 513,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 134,
+        "pairs": 517,
         "agree_pct": 100.0
        }
       }
@@ -8202,7 +8069,106 @@
      "selfcheck": {
       "2026-10-27": null,
       "2026-11-02": null,
-      "2026-11-14": null
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "fireworks/us",
+       "n": 36,
+       "agree": 34,
+       "agree_pct": 94.4
+      }
+     }
+    },
+    {
+     "tag": "alibaba",
+     "declared_quant": "unknown",
+     "declared_changed": false,
+     "nights": 34,
+     "exact_by_night": {
+      "2026-11-04": 83.3,
+      "2026-11-05": 84.5,
+      "2026-11-06": 83.5,
+      "2026-11-07": 86.6,
+      "2026-11-08": 85.2,
+      "2026-11-10": 85.4,
+      "2026-11-11": 88.9,
+      "2026-11-12": 86.4,
+      "2026-11-13": 88.7,
+      "2026-11-14": 86.6,
+      "2026-11-15": 83.7,
+      "2026-11-16": 83.9,
+      "2026-11-17": 88.8,
+      "2026-11-18": 86.7,
+      "2026-11-19": 83.2,
+      "2026-11-20": 82.6,
+      "2026-11-21": 84.5,
+      "2026-11-22": 81.8,
+      "2026-11-23": 82.1,
+      "2026-11-24": 82.5,
+      "2026-11-25": 84.4,
+      "2026-11-26": 88.2,
+      "2026-11-27": 84.7,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 86.0,
+      "2026-12-04": 84.7,
+      "2026-12-05": 87.3,
+      "2026-12-06": 83.3,
+      "2026-12-07": 83.2,
+      "2026-12-08": 86.0
+     },
+     "exact_mean": 85.1,
+     "exact_sd": 2.0,
+     "exact_min": 81.8,
+     "exact_max": 88.9,
+     "movement": 0.4,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 72.7,
+      "json": 100.0,
+      "string": 50.8,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 3082,
+      "agree_pct": 81.8,
+      "by_family": {
+       "math": {
+        "pairs": 1001,
+        "agree_pct": 55.9
+       },
+       "json": {
+        "pairs": 521,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 520,
+        "agree_pct": 76.7
+       },
+       "needle": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "alibaba",
+       "n": 36,
+       "agree": 32,
+       "agree_pct": 88.9
+      }
      }
     },
     {
@@ -8283,82 +8249,83 @@
      }
     },
     {
-     "tag": "alibaba",
+     "tag": "particle-ai/us/flex",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
-      "2026-11-04": 83.3,
-      "2026-11-05": 84.5,
-      "2026-11-06": 83.5,
-      "2026-11-07": 86.6,
-      "2026-11-08": 85.2,
-      "2026-11-10": 85.4,
-      "2026-11-11": 88.9,
+      "2026-11-04": 84.7,
+      "2026-11-05": 86.6,
+      "2026-11-06": 87.1,
+      "2026-11-07": 83.1,
+      "2026-11-08": 87.3,
+      "2026-11-10": 86.8,
+      "2026-11-11": 90.6,
       "2026-11-12": 86.4,
-      "2026-11-13": 88.7,
-      "2026-11-14": 86.6,
-      "2026-11-15": 83.7,
-      "2026-11-16": 83.9,
-      "2026-11-17": 88.8,
-      "2026-11-18": 86.7,
-      "2026-11-19": 83.2,
-      "2026-11-20": 82.6,
-      "2026-11-21": 84.5,
-      "2026-11-22": 81.8,
-      "2026-11-23": 82.1,
-      "2026-11-24": 82.5,
-      "2026-11-25": 84.4,
-      "2026-11-26": 88.2,
-      "2026-11-27": 84.7,
+      "2026-11-13": 85.8,
+      "2026-11-14": 83.8,
+      "2026-11-15": 86.5,
+      "2026-11-16": 86.0,
+      "2026-11-17": 87.4,
+      "2026-11-18": 85.3,
+      "2026-11-19": 86.7,
+      "2026-11-20": 80.6,
+      "2026-11-21": 90.8,
+      "2026-11-22": 84.6,
+      "2026-11-23": 87.1,
+      "2026-11-24": 81.8,
+      "2026-11-25": 87.2,
+      "2026-11-26": 86.1,
+      "2026-11-27": 88.6,
       "2026-11-28": null,
       "2026-11-29": null,
       "2026-11-30": null,
       "2026-12-01": null,
       "2026-12-02": null,
-      "2026-12-03": 86.0,
-      "2026-12-04": 84.7,
-      "2026-12-05": 87.3,
-      "2026-12-06": 83.3,
-      "2026-12-07": 83.2
+      "2026-12-03": 85.3,
+      "2026-12-04": 79.2,
+      "2026-12-05": 84.5,
+      "2026-12-06": 79.9,
+      "2026-12-07": 81.1,
+      "2026-12-08": 78.3
      },
-     "exact_mean": 85.0,
-     "exact_sd": 2.1,
-     "exact_min": 81.8,
-     "exact_max": 88.9,
-     "movement": 0.8,
+     "exact_mean": 85.1,
+     "exact_sd": 3.1,
+     "exact_min": 78.3,
+     "exact_max": 90.8,
+     "movement": -6.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 72.6,
-      "json": 100.0,
-      "string": 51.0,
+      "math": 71.8,
+      "json": 98.4,
+      "string": 52.2,
       "needle": 100.0,
-      "echo": 100.0
+      "echo": 99.4
      },
      "self": {
-      "pairs": 2962,
-      "agree_pct": 81.8,
+      "pairs": 3082,
+      "agree_pct": 83.1,
       "by_family": {
        "math": {
-        "pairs": 961,
-        "agree_pct": 55.8
+        "pairs": 1002,
+        "agree_pct": 61.0
        },
        "json": {
-        "pairs": 501,
-        "agree_pct": 100.0
+        "pairs": 520,
+        "agree_pct": 97.5
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 77.4
+        "pairs": 520,
+        "agree_pct": 78.7
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
-        "agree_pct": 100.0
+        "pairs": 520,
+        "agree_pct": 98.8
        }
       }
      },
@@ -8367,7 +8334,7 @@
       "2026-11-02": null,
       "2026-11-14": {
        "model": "deepseek-v4.1-flash-1017",
-       "tag": "alibaba",
+       "tag": "particle-ai/us/flex",
        "n": 36,
        "agree": 32,
        "agree_pct": 88.9
@@ -8378,7 +8345,7 @@
      "tag": "siliconflow/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 82.5,
       "2026-11-05": 86.6,
@@ -8412,44 +8379,45 @@
       "2026-12-04": 83.3,
       "2026-12-05": 80.3,
       "2026-12-06": 81.2,
-      "2026-12-07": 84.6
+      "2026-12-07": 84.6,
+      "2026-12-08": 87.4
      },
-     "exact_mean": 85.0,
+     "exact_mean": 85.1,
      "exact_sd": 2.1,
      "exact_min": 80.3,
      "exact_max": 88.6,
-     "movement": -2.2,
+     "movement": 0.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 72.2,
+      "math": 72.4,
       "json": 100.0,
-      "string": 50.3,
+      "string": 50.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2953,
-      "agree_pct": 89.9,
+      "pairs": 3073,
+      "agree_pct": 89.7,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 76.7
+        "pairs": 1000,
+        "agree_pct": 76.6
        },
        "json": {
-        "pairs": 499,
+        "pairs": 519,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 85.0
+        "pairs": 520,
+        "agree_pct": 84.0
        },
        "needle": {
-        "pairs": 494,
+        "pairs": 514,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -8470,7 +8438,7 @@
      "tag": "deepinfra/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 86.1,
       "2026-11-05": 88.0,
@@ -8504,44 +8472,45 @@
       "2026-12-04": 84.0,
       "2026-12-05": 86.6,
       "2026-12-06": 84.7,
-      "2026-12-07": 82.5
+      "2026-12-07": 82.5,
+      "2026-12-08": 86.0
      },
-     "exact_mean": 84.9,
+     "exact_mean": 85.0,
      "exact_sd": 2.5,
      "exact_min": 79.7,
      "exact_max": 90.6,
-     "movement": -1.5,
+     "movement": -1.7,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 70.3,
       "json": 100.0,
-      "string": 49.8,
+      "string": 49.6,
       "needle": 100.0,
       "echo": 99.6
      },
      "self": {
-      "pairs": 2964,
-      "agree_pct": 81.9,
+      "pairs": 3084,
+      "agree_pct": 82.0,
       "by_family": {
        "math": {
-        "pairs": 963,
-        "agree_pct": 56.6
+        "pairs": 1003,
+        "agree_pct": 56.9
        },
        "json": {
-        "pairs": 501,
+        "pairs": 521,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 77.0
+        "pairs": 520,
+        "agree_pct": 77.1
        },
        "needle": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 99.2
        }
       }
@@ -8559,10 +8528,194 @@
      }
     },
     {
+     "tag": "sail-research/fp4",
+     "declared_quant": "fp4",
+     "declared_changed": false,
+     "nights": 32,
+     "exact_by_night": {
+      "2026-11-04": 79.5,
+      "2026-11-05": null,
+      "2026-11-06": null,
+      "2026-11-07": null,
+      "2026-11-08": null,
+      "2026-11-10": null,
+      "2026-11-11": 87.5,
+      "2026-11-12": 85.0,
+      "2026-11-13": 85.1,
+      "2026-11-14": 86.6,
+      "2026-11-15": 88.7,
+      "2026-11-16": 76.9,
+      "2026-11-17": 84.6,
+      "2026-11-18": 83.2,
+      "2026-11-21": 88.0,
+      "2026-11-22": 85.3,
+      "2026-11-23": 81.4,
+      "2026-11-24": 86.7,
+      "2026-11-25": null,
+      "2026-11-26": null,
+      "2026-11-27": null,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 85.3,
+      "2026-12-04": 84.0,
+      "2026-12-05": null,
+      "2026-12-06": null,
+      "2026-12-07": 88.7,
+      "2026-12-08": 88.1
+     },
+     "exact_mean": 85.0,
+     "exact_sd": 3.2,
+     "exact_min": 76.9,
+     "exact_max": 88.7,
+     "movement": 2.9,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 73.0,
+      "json": 100.0,
+      "string": 49.0,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 1264,
+      "agree_pct": 84.4,
+      "by_family": {
+       "math": {
+        "pairs": 413,
+        "agree_pct": 63.7
+       },
+       "json": {
+        "pairs": 212,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 213,
+        "agree_pct": 77.9
+       },
+       "needle": {
+        "pairs": 213,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 213,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "sail-research/fp4",
+       "n": 36,
+       "agree": 34,
+       "agree_pct": 94.4
+      }
+     }
+    },
+    {
+     "tag": "crusoe/fp8",
+     "declared_quant": "fp8",
+     "declared_changed": false,
+     "nights": 34,
+     "exact_by_night": {
+      "2026-11-04": 86.8,
+      "2026-11-05": 82.4,
+      "2026-11-06": 83.5,
+      "2026-11-07": 84.5,
+      "2026-11-08": 81.0,
+      "2026-11-10": 85.4,
+      "2026-11-11": 85.0,
+      "2026-11-12": 86.4,
+      "2026-11-13": 83.0,
+      "2026-11-14": 84.5,
+      "2026-11-15": 85.8,
+      "2026-11-16": 83.9,
+      "2026-11-17": 83.9,
+      "2026-11-18": 84.6,
+      "2026-11-19": 82.5,
+      "2026-11-20": 82.6,
+      "2026-11-21": 86.6,
+      "2026-11-22": 83.2,
+      "2026-11-23": 88.6,
+      "2026-11-24": 83.9,
+      "2026-11-25": 83.7,
+      "2026-11-26": 85.4,
+      "2026-11-27": 91.3,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 83.9,
+      "2026-12-04": 84.7,
+      "2026-12-05": 86.6,
+      "2026-12-06": 87.5,
+      "2026-12-07": 83.2,
+      "2026-12-08": 87.4
+     },
+     "exact_mean": 84.9,
+     "exact_sd": 2.1,
+     "exact_min": 81.0,
+     "exact_max": 91.3,
+     "movement": 1.8,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 72.2,
+      "json": 100.0,
+      "string": 49.9,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 3073,
+      "agree_pct": 82.6,
+      "by_family": {
+       "math": {
+        "pairs": 1000,
+        "agree_pct": 56.7
+       },
+       "json": {
+        "pairs": 520,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 520,
+        "agree_pct": 80.6
+       },
+       "needle": {
+        "pairs": 516,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 517,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "crusoe/fp8",
+       "n": 36,
+       "agree": 31,
+       "agree_pct": 86.1
+      }
+     }
+    },
+    {
      "tag": "deepinfra/fp8/flex",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 85.4,
       "2026-11-05": 85.9,
@@ -8596,45 +8749,46 @@
       "2026-12-04": 87.5,
       "2026-12-05": 83.8,
       "2026-12-06": 83.3,
-      "2026-12-07": 85.3
+      "2026-12-07": 85.3,
+      "2026-12-08": 85.3
      },
      "exact_mean": 84.9,
      "exact_sd": 2.0,
      "exact_min": 81.1,
      "exact_max": 89.1,
-     "movement": -1.7,
+     "movement": -1.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 70.7,
       "json": 99.7,
-      "string": 50.1,
+      "string": 49.8,
       "needle": 100.0,
-      "echo": 99.2
+      "echo": 99.3
      },
      "self": {
-      "pairs": 2725,
-      "agree_pct": 81.4,
+      "pairs": 2845,
+      "agree_pct": 81.3,
       "by_family": {
        "math": {
-        "pairs": 884,
-        "agree_pct": 55.0
+        "pairs": 924,
+        "agree_pct": 54.7
        },
        "json": {
-        "pairs": 462,
+        "pairs": 482,
         "agree_pct": 99.6
        },
        "string": {
-        "pairs": 460,
-        "agree_pct": 78.7
+        "pairs": 480,
+        "agree_pct": 79.0
        },
        "needle": {
-        "pairs": 459,
+        "pairs": 479,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 460,
-        "agree_pct": 97.8
+        "pairs": 480,
+        "agree_pct": 97.9
        }
       }
      },
@@ -8647,6 +8801,99 @@
        "n": 36,
        "agree": 30,
        "agree_pct": 83.3
+      }
+     }
+    },
+    {
+     "tag": "relace/fp4",
+     "declared_quant": "fp4",
+     "declared_changed": false,
+     "nights": 34,
+     "exact_by_night": {
+      "2026-11-04": 86.1,
+      "2026-11-05": 83.8,
+      "2026-11-06": 87.1,
+      "2026-11-07": 84.5,
+      "2026-11-08": 86.6,
+      "2026-11-10": 84.0,
+      "2026-11-11": 89.1,
+      "2026-11-12": 87.1,
+      "2026-11-13": 87.2,
+      "2026-11-14": 85.2,
+      "2026-11-15": 84.4,
+      "2026-11-16": 85.3,
+      "2026-11-17": 86.7,
+      "2026-11-18": 83.2,
+      "2026-11-19": 86.7,
+      "2026-11-20": 82.6,
+      "2026-11-21": 89.4,
+      "2026-11-22": 88.1,
+      "2026-11-23": 85.7,
+      "2026-11-24": 88.1,
+      "2026-11-25": 85.1,
+      "2026-11-26": 85.4,
+      "2026-11-27": 87.3,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 88.8,
+      "2026-12-04": 84.7,
+      "2026-12-05": 86.6,
+      "2026-12-06": 72.9,
+      "2026-12-07": 79.0,
+      "2026-12-08": 72.7
+     },
+     "exact_mean": 84.9,
+     "exact_sd": 3.9,
+     "exact_min": 72.7,
+     "exact_max": 89.4,
+     "movement": -10.8,
+     "movement_overlap": false,
+     "movement_flag": true,
+     "families": {
+      "math": 71.2,
+      "json": 100.0,
+      "string": 47.8,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 2990,
+      "agree_pct": 89.1,
+      "by_family": {
+       "math": {
+        "pairs": 984,
+        "agree_pct": 74.8
+       },
+       "json": {
+        "pairs": 502,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 497,
+        "agree_pct": 84.5
+       },
+       "needle": {
+        "pairs": 502,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 505,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": {
+       "model": "deepseek-v4.1-flash-1017",
+       "tag": "relace/fp4",
+       "n": 36,
+       "agree": 36,
+       "agree_pct": 100.0
       }
      }
     },
@@ -8713,81 +8960,81 @@
      }
     },
     {
-     "tag": "crusoe/fp8",
-     "declared_quant": "fp8",
+     "tag": "primalabs",
+     "declared_quant": "unknown",
      "declared_changed": false,
      "nights": 33,
      "exact_by_night": {
-      "2026-11-04": 86.8,
-      "2026-11-05": 82.4,
-      "2026-11-06": 83.5,
-      "2026-11-07": 84.5,
-      "2026-11-08": 81.0,
-      "2026-11-10": 85.4,
-      "2026-11-11": 85.0,
-      "2026-11-12": 86.4,
-      "2026-11-13": 83.0,
-      "2026-11-14": 84.5,
-      "2026-11-15": 85.8,
-      "2026-11-16": 83.9,
-      "2026-11-17": 83.9,
-      "2026-11-18": 84.6,
-      "2026-11-19": 82.5,
-      "2026-11-20": 82.6,
-      "2026-11-21": 86.6,
-      "2026-11-22": 83.2,
-      "2026-11-23": 88.6,
-      "2026-11-24": 83.9,
-      "2026-11-25": 83.7,
+      "2026-11-05": 85.6,
+      "2026-11-06": 84.7,
+      "2026-11-07": 85.8,
+      "2026-11-08": 85.9,
+      "2026-11-10": 86.7,
+      "2026-11-11": 90.0,
+      "2026-11-12": 83.1,
+      "2026-11-13": 83.7,
+      "2026-11-14": 83.8,
+      "2026-11-15": 85.0,
+      "2026-11-16": 85.7,
+      "2026-11-17": 83.2,
+      "2026-11-18": 86.0,
+      "2026-11-19": 85.3,
+      "2026-11-20": 84.7,
+      "2026-11-21": 83.1,
+      "2026-11-22": 84.6,
+      "2026-11-23": 83.6,
+      "2026-11-24": 81.1,
+      "2026-11-25": 87.2,
       "2026-11-26": 85.4,
-      "2026-11-27": 91.3,
+      "2026-11-27": 86.6,
       "2026-11-28": null,
       "2026-11-29": null,
       "2026-11-30": null,
       "2026-12-01": null,
       "2026-12-02": null,
-      "2026-12-03": 83.9,
-      "2026-12-04": 84.7,
-      "2026-12-05": 86.6,
-      "2026-12-06": 87.5,
-      "2026-12-07": 83.2
+      "2026-12-03": 86.7,
+      "2026-12-04": 83.7,
+      "2026-12-05": 83.7,
+      "2026-12-06": 81.2,
+      "2026-12-07": 81.1,
+      "2026-12-08": 86.0
      },
      "exact_mean": 84.8,
-     "exact_sd": 2.1,
-     "exact_min": 81.0,
-     "exact_max": 91.3,
-     "movement": 1.5,
+     "exact_sd": 1.9,
+     "exact_min": 81.1,
+     "exact_max": 90.0,
+     "movement": -2.6,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 72.4,
+      "math": 71.9,
       "json": 100.0,
-      "string": 50.0,
+      "string": 49.5,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2953,
-      "agree_pct": 82.7,
+      "pairs": 2852,
+      "agree_pct": 89.2,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 56.8
+        "pairs": 924,
+        "agree_pct": 74.7
        },
        "json": {
-        "pairs": 500,
+        "pairs": 484,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 80.8
+        "pairs": 487,
+        "agree_pct": 84.6
        },
        "needle": {
-        "pairs": 496,
+        "pairs": 477,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
+        "pairs": 480,
         "agree_pct": 100.0
        }
       }
@@ -8797,100 +9044,10 @@
       "2026-11-02": null,
       "2026-11-14": {
        "model": "deepseek-v4.1-flash-1017",
-       "tag": "crusoe/fp8",
+       "tag": "primalabs",
        "n": 36,
-       "agree": 31,
-       "agree_pct": 86.1
-      }
-     }
-    },
-    {
-     "tag": "sail-research/fp4",
-     "declared_quant": "fp4",
-     "declared_changed": false,
-     "nights": 31,
-     "exact_by_night": {
-      "2026-11-04": 79.5,
-      "2026-11-05": null,
-      "2026-11-06": null,
-      "2026-11-07": null,
-      "2026-11-08": null,
-      "2026-11-10": null,
-      "2026-11-11": 87.5,
-      "2026-11-12": 85.0,
-      "2026-11-13": 85.1,
-      "2026-11-14": 86.6,
-      "2026-11-15": 88.7,
-      "2026-11-16": 76.9,
-      "2026-11-17": 84.6,
-      "2026-11-18": 83.2,
-      "2026-11-21": 88.0,
-      "2026-11-22": 85.3,
-      "2026-11-23": 81.4,
-      "2026-11-24": 86.7,
-      "2026-11-25": null,
-      "2026-11-26": null,
-      "2026-11-27": null,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 85.3,
-      "2026-12-04": 84.0,
-      "2026-12-05": null,
-      "2026-12-06": null,
-      "2026-12-07": 88.7
-     },
-     "exact_mean": 84.8,
-     "exact_sd": 3.2,
-     "exact_min": 76.9,
-     "exact_max": 88.7,
-     "movement": 2.0,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 72.9,
-      "json": 100.0,
-      "string": 49.2,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 1146,
-      "agree_pct": 84.2,
-      "by_family": {
-       "math": {
-        "pairs": 374,
-        "agree_pct": 62.6
-       },
-       "json": {
-        "pairs": 193,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 193,
-        "agree_pct": 78.8
-       },
-       "needle": {
-        "pairs": 193,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 193,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "sail-research/fp4",
-       "n": 36,
-       "agree": 34,
-       "agree_pct": 94.4
+       "agree": 35,
+       "agree_pct": 97.2
       }
      }
     },
@@ -8898,7 +9055,7 @@
      "tag": "mistral/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 86.1,
       "2026-11-05": 89.4,
@@ -8932,44 +9089,45 @@
       "2026-12-04": 84.0,
       "2026-12-05": 83.8,
       "2026-12-06": 82.6,
-      "2026-12-07": 85.3
+      "2026-12-07": 85.3,
+      "2026-12-08": 83.2
      },
-     "exact_mean": 84.7,
+     "exact_mean": 84.6,
      "exact_sd": 2.5,
      "exact_min": 80.4,
      "exact_max": 89.7,
-     "movement": -2.7,
+     "movement": -2.9,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 70.7,
       "json": 100.0,
-      "string": 49.8,
+      "string": 49.7,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2950,
+      "pairs": 3070,
       "agree_pct": 88.8,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 75.9
+        "pairs": 1000,
+        "agree_pct": 75.8
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 80.2
+        "pairs": 520,
+        "agree_pct": 80.4
        },
        "needle": {
-        "pairs": 493,
+        "pairs": 513,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
+        "pairs": 517,
         "agree_pct": 100.0
        }
       }
@@ -8987,101 +9145,10 @@
      }
     },
     {
-     "tag": "primalabs",
-     "declared_quant": "unknown",
-     "declared_changed": false,
-     "nights": 32,
-     "exact_by_night": {
-      "2026-11-05": 85.6,
-      "2026-11-06": 84.7,
-      "2026-11-07": 85.8,
-      "2026-11-08": 85.9,
-      "2026-11-10": 86.7,
-      "2026-11-11": 90.0,
-      "2026-11-12": 83.1,
-      "2026-11-13": 83.7,
-      "2026-11-14": 83.8,
-      "2026-11-15": 85.0,
-      "2026-11-16": 85.7,
-      "2026-11-17": 83.2,
-      "2026-11-18": 86.0,
-      "2026-11-19": 85.3,
-      "2026-11-20": 84.7,
-      "2026-11-21": 83.1,
-      "2026-11-22": 84.6,
-      "2026-11-23": 83.6,
-      "2026-11-24": 81.1,
-      "2026-11-25": 87.2,
-      "2026-11-26": 85.4,
-      "2026-11-27": 86.6,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 86.7,
-      "2026-12-04": 83.7,
-      "2026-12-05": 83.7,
-      "2026-12-06": 81.2,
-      "2026-12-07": 81.1
-     },
-     "exact_mean": 84.7,
-     "exact_sd": 2.0,
-     "exact_min": 81.1,
-     "exact_max": 90.0,
-     "movement": -3.4,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 71.7,
-      "json": 100.0,
-      "string": 49.8,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 2732,
-      "agree_pct": 89.3,
-      "by_family": {
-       "math": {
-        "pairs": 884,
-        "agree_pct": 75.1
-       },
-       "json": {
-        "pairs": 464,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 467,
-        "agree_pct": 84.6
-       },
-       "needle": {
-        "pairs": 457,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 460,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": {
-       "model": "deepseek-v4.1-flash-1017",
-       "tag": "primalabs",
-       "n": 36,
-       "agree": 35,
-       "agree_pct": 97.2
-      }
-     }
-    },
-    {
      "tag": "inceptron/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 20,
+     "nights": 21,
      "exact_by_night": {
       "2026-11-18": 84.6,
       "2026-11-19": 84.6,
@@ -9102,44 +9169,45 @@
       "2026-12-04": 81.2,
       "2026-12-05": 86.5,
       "2026-12-06": 87.5,
-      "2026-12-07": 86.0
+      "2026-12-07": 86.0,
+      "2026-12-08": 81.1
      },
-     "exact_mean": 84.6,
-     "exact_sd": 1.7,
-     "exact_min": 81.2,
+     "exact_mean": 84.4,
+     "exact_sd": 1.9,
+     "exact_min": 81.1,
      "exact_max": 87.5,
-     "movement": 3.0,
+     "movement": 1.2,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.2,
+      "math": 72.9,
       "json": 100.0,
       "string": 50.7,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 1508,
-      "agree_pct": 82.9,
+      "pairs": 1628,
+      "agree_pct": 83.3,
       "by_family": {
        "math": {
-        "pairs": 494,
-        "agree_pct": 58.7
+        "pairs": 534,
+        "agree_pct": 59.9
        },
        "json": {
-        "pairs": 254,
+        "pairs": 274,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 252,
-        "agree_pct": 78.6
+        "pairs": 272,
+        "agree_pct": 78.7
        },
        "needle": {
-        "pairs": 254,
+        "pairs": 274,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 254,
+        "pairs": 274,
         "agree_pct": 100.0
        }
       }
@@ -9213,7 +9281,7 @@
      "tag": "fireworks/spot",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": null,
       "2026-11-05": null,
@@ -9247,44 +9315,45 @@
       "2026-12-04": 80.7,
       "2026-12-05": 79.9,
       "2026-12-06": 86.7,
-      "2026-12-07": 85.1
+      "2026-12-07": 85.1,
+      "2026-12-08": 83.9
      },
      "exact_mean": 84.2,
      "exact_sd": 3.2,
      "exact_min": 75.8,
      "exact_max": 88.7,
-     "movement": -1.8,
+     "movement": -0.5,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.7,
+      "math": 73.6,
       "json": 100.0,
-      "string": 53.2,
+      "string": 53.1,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 1782,
-      "agree_pct": 80.6,
+      "pairs": 1853,
+      "agree_pct": 80.7,
       "by_family": {
        "math": {
-        "pairs": 623,
-        "agree_pct": 55.9
+        "pairs": 653,
+        "agree_pct": 56.0
        },
        "json": {
-        "pairs": 290,
+        "pairs": 301,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 289,
-        "agree_pct": 75.8
+        "pairs": 299,
+        "agree_pct": 76.6
        },
        "needle": {
-        "pairs": 287,
+        "pairs": 297,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 293,
+        "pairs": 303,
         "agree_pct": 100.0
        }
       }
@@ -9305,7 +9374,7 @@
      "tag": "google-vertex/global",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 15,
+     "nights": 16,
      "exact_by_night": {
       "2026-11-23": 85.0,
       "2026-11-24": 88.1,
@@ -9321,44 +9390,45 @@
       "2026-12-04": 88.2,
       "2026-12-05": 78.9,
       "2026-12-06": 84.7,
-      "2026-12-07": 78.3
+      "2026-12-07": 78.3,
+      "2026-12-08": 83.2
      },
      "exact_mean": 84.2,
-     "exact_sd": 3.5,
+     "exact_sd": 3.4,
      "exact_min": 78.3,
      "exact_max": 89.4,
-     "movement": -6.9,
+     "movement": -5.4,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 76.2,
+      "math": 75.3,
       "json": 100.0,
-      "string": 50.4,
+      "string": 49.6,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 909,
-      "agree_pct": 80.3,
+      "pairs": 1029,
+      "agree_pct": 79.8,
       "by_family": {
        "math": {
-        "pairs": 294,
-        "agree_pct": 51.4
+        "pairs": 334,
+        "agree_pct": 50.3
        },
        "json": {
-        "pairs": 154,
+        "pairs": 174,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 154,
-        "agree_pct": 76.6
+        "pairs": 174,
+        "agree_pct": 75.9
        },
        "needle": {
-        "pairs": 154,
+        "pairs": 174,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 153,
+        "pairs": 173,
         "agree_pct": 100.0
        }
       }
@@ -9373,50 +9443,51 @@
      "tag": "modal/fast",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 5,
+     "nights": 6,
      "exact_by_night": {
       "2026-12-03": 82.5,
       "2026-12-04": 86.1,
       "2026-12-05": 84.5,
       "2026-12-06": 81.2,
-      "2026-12-07": 85.3
+      "2026-12-07": 85.3,
+      "2026-12-08": 83.9
      },
      "exact_mean": 83.9,
-     "exact_sd": 1.8,
+     "exact_sd": 1.7,
      "exact_min": 81.2,
      "exact_max": 86.1,
-     "movement": -0.7,
-     "movement_overlap": true,
+     "movement": -0.9,
+     "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 72.9,
+      "math": 72.2,
       "json": 100.0,
-      "string": 53.4,
+      "string": 51.4,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 480,
-      "agree_pct": 81.5,
+      "pairs": 600,
+      "agree_pct": 81.2,
       "by_family": {
        "math": {
-        "pairs": 160,
-        "agree_pct": 58.1
+        "pairs": 200,
+        "agree_pct": 57.0
        },
        "json": {
-        "pairs": 80,
+        "pairs": 100,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 80,
-        "agree_pct": 72.5
+        "pairs": 100,
+        "agree_pct": 73.0
        },
        "needle": {
-        "pairs": 80,
+        "pairs": 100,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 80,
+        "pairs": 100,
         "agree_pct": 100.0
        }
       }
@@ -9583,7 +9654,7 @@
      "tag": "digitalocean",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 75.7,
       "2026-11-05": 78.2,
@@ -9617,44 +9688,45 @@
       "2026-12-04": 84.7,
       "2026-12-05": 86.6,
       "2026-12-06": 86.8,
-      "2026-12-07": 83.9
+      "2026-12-07": 83.9,
+      "2026-12-08": 85.3
      },
-     "exact_mean": 82.4,
+     "exact_mean": 82.5,
      "exact_sd": 5.4,
      "exact_min": 71.8,
      "exact_max": 90.1,
-     "movement": 10.0,
+     "movement": 9.6,
      "movement_overlap": false,
-     "movement_flag": true,
+     "movement_flag": false,
      "families": {
-      "math": 70.8,
+      "math": 70.9,
       "json": 100.0,
-      "string": 54.1,
+      "string": 53.7,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2948,
-      "agree_pct": 81.3,
+      "pairs": 3068,
+      "agree_pct": 81.2,
       "by_family": {
        "math": {
-        "pairs": 958,
-        "agree_pct": 56.1
+        "pairs": 998,
+        "agree_pct": 55.7
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 99.2
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 74.6
+        "pairs": 520,
+        "agree_pct": 75.0
        },
        "needle": {
-        "pairs": 495,
+        "pairs": 515,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 495,
+        "pairs": 515,
         "agree_pct": 100.0
        }
       }
@@ -9675,7 +9747,7 @@
      "tag": "tenstorrent/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 15,
+     "nights": 16,
      "exact_by_night": {
       "2026-11-23": 79.2,
       "2026-11-24": 84.5,
@@ -9691,44 +9763,45 @@
       "2026-12-04": 79.0,
       "2026-12-05": 78.9,
       "2026-12-06": 76.4,
-      "2026-12-07": 79.7
+      "2026-12-07": 79.7,
+      "2026-12-08": 79.7
      },
-     "exact_mean": 82.0,
-     "exact_sd": 3.9,
+     "exact_mean": 81.8,
+     "exact_sd": 3.8,
      "exact_min": 76.4,
      "exact_max": 90.3,
-     "movement": -4.6,
+     "movement": -4.3,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 69.4,
+      "math": 69.9,
       "json": 100.0,
       "string": 50.2,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 890,
-      "agree_pct": 97.6,
+      "pairs": 1010,
+      "agree_pct": 97.9,
       "by_family": {
        "math": {
-        "pairs": 288,
-        "agree_pct": 94.1
+        "pairs": 328,
+        "agree_pct": 94.8
        },
        "json": {
-        "pairs": 147,
+        "pairs": 167,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 150,
-        "agree_pct": 97.3
+        "pairs": 170,
+        "agree_pct": 97.6
        },
        "needle": {
-        "pairs": 153,
+        "pairs": 173,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 152,
+        "pairs": 172,
         "agree_pct": 100.0
        }
       }
@@ -9743,7 +9816,7 @@
      "tag": "reka",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 29,
+     "nights": 30,
      "exact_by_night": {
       "2026-11-04": 73.6,
       "2026-11-05": 72.3,
@@ -9773,44 +9846,45 @@
       "2026-12-04": 84.0,
       "2026-12-05": 84.5,
       "2026-12-06": 84.7,
-      "2026-12-07": 83.9
+      "2026-12-07": 83.9,
+      "2026-12-08": 84.6
      },
-     "exact_mean": 80.6,
-     "exact_sd": 4.8,
+     "exact_mean": 80.8,
+     "exact_sd": 4.7,
      "exact_min": 71.1,
      "exact_max": 87.2,
-     "movement": 11.0,
+     "movement": 11.1,
      "movement_overlap": false,
      "movement_flag": true,
      "families": {
-      "math": 75.1,
+      "math": 75.2,
       "json": 99.8,
-      "string": 51.0,
+      "string": 50.8,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2448,
+      "pairs": 2568,
       "agree_pct": 81.0,
       "by_family": {
        "math": {
-        "pairs": 794,
-        "agree_pct": 56.4
+        "pairs": 834,
+        "agree_pct": 56.2
        },
        "json": {
-        "pairs": 414,
+        "pairs": 434,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 416,
-        "agree_pct": 71.6
+        "pairs": 436,
+        "agree_pct": 71.8
        },
        "needle": {
-        "pairs": 411,
+        "pairs": 431,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 413,
+        "pairs": 433,
         "agree_pct": 100.0
        }
       }
@@ -9831,7 +9905,7 @@
      "tag": "river",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 26,
+     "nights": 27,
      "exact_by_night": {
       "2026-11-12": 82.1,
       "2026-11-13": 83.0,
@@ -9858,44 +9932,45 @@
       "2026-12-04": 80.6,
       "2026-12-05": 78.9,
       "2026-12-06": 78.5,
-      "2026-12-07": 79.7
+      "2026-12-07": 79.7,
+      "2026-12-08": 81.1
      },
      "exact_mean": 80.1,
      "exact_sd": 1.9,
      "exact_min": 75.0,
      "exact_max": 84.5,
-     "movement": -2.5,
+     "movement": -1.8,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.8,
+      "math": 73.9,
       "json": 100.0,
-      "string": 50.0,
+      "string": 49.8,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2231,
+      "pairs": 2351,
       "agree_pct": 92.7,
       "by_family": {
        "math": {
-        "pairs": 735,
-        "agree_pct": 83.0
+        "pairs": 775,
+        "agree_pct": 83.1
        },
        "json": {
-        "pairs": 374,
+        "pairs": 394,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 374,
-        "agree_pct": 89.8
+        "pairs": 394,
+        "agree_pct": 89.6
        },
        "needle": {
-        "pairs": 374,
+        "pairs": 394,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 374,
+        "pairs": 394,
         "agree_pct": 100.0
        }
       }
@@ -9913,76 +9988,10 @@
      }
     },
     {
-     "tag": "featherless/fp8",
-     "declared_quant": "fp8",
-     "declared_changed": false,
-     "nights": 13,
-     "exact_by_night": {
-      "2026-11-25": 90.1,
-      "2026-11-26": 85.4,
-      "2026-11-27": 89.7,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 76.6,
-      "2026-12-04": 75.0,
-      "2026-12-05": 74.6,
-      "2026-12-06": 74.3,
-      "2026-12-07": 72.7
-     },
-     "exact_mean": 79.8,
-     "exact_sd": 6.9,
-     "exact_min": 72.7,
-     "exact_max": 90.1,
-     "movement": -14.5,
-     "movement_overlap": false,
-     "movement_flag": true,
-     "families": {
-      "math": 73.4,
-      "json": 100.0,
-      "string": 53.5,
-      "needle": 100.0,
-      "echo": 99.5
-     },
-     "self": {
-      "pairs": 666,
-      "agree_pct": 92.0,
-      "by_family": {
-       "math": {
-        "pairs": 213,
-        "agree_pct": 79.8
-       },
-       "json": {
-        "pairs": 114,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 114,
-        "agree_pct": 93.0
-       },
-       "needle": {
-        "pairs": 113,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 112,
-        "agree_pct": 98.2
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": null
-     }
-    },
-    {
      "tag": "ionstream",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 77.1,
       "2026-11-05": 78.9,
@@ -10016,44 +10025,45 @@
       "2026-12-04": 79.2,
       "2026-12-05": 83.1,
       "2026-12-06": 81.2,
-      "2026-12-07": 80.4
+      "2026-12-07": 80.4,
+      "2026-12-08": 77.6
      },
-     "exact_mean": 79.8,
+     "exact_mean": 79.7,
      "exact_sd": 2.0,
      "exact_min": 75.4,
      "exact_max": 83.8,
-     "movement": 3.7,
+     "movement": 1.8,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
       "math": 66.2,
       "json": 100.0,
-      "string": 43.8,
+      "string": 43.7,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2959,
-      "agree_pct": 86.1,
+      "pairs": 3079,
+      "agree_pct": 86.2,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 67.5
+        "pairs": 1000,
+        "agree_pct": 67.7
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 80.0
+        "pairs": 520,
+        "agree_pct": 80.2
        },
        "needle": {
-        "pairs": 499,
+        "pairs": 519,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -10071,10 +10081,151 @@
      }
     },
     {
+     "tag": "featherless/fp8",
+     "declared_quant": "fp8",
+     "declared_changed": false,
+     "nights": 14,
+     "exact_by_night": {
+      "2026-11-25": 90.1,
+      "2026-11-26": 85.4,
+      "2026-11-27": 89.7,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 76.6,
+      "2026-12-04": 75.0,
+      "2026-12-05": 74.6,
+      "2026-12-06": 74.3,
+      "2026-12-07": 72.7,
+      "2026-12-08": 73.9
+     },
+     "exact_mean": 79.1,
+     "exact_sd": 6.7,
+     "exact_min": 72.7,
+     "exact_max": 90.1,
+     "movement": -14.8,
+     "movement_overlap": false,
+     "movement_flag": true,
+     "families": {
+      "math": 72.9,
+      "json": 100.0,
+      "string": 52.6,
+      "needle": 100.0,
+      "echo": 99.5
+     },
+     "self": {
+      "pairs": 785,
+      "agree_pct": 91.7,
+      "by_family": {
+       "math": {
+        "pairs": 253,
+        "agree_pct": 78.3
+       },
+       "json": {
+        "pairs": 134,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 134,
+        "agree_pct": 94.0
+       },
+       "needle": {
+        "pairs": 132,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 132,
+        "agree_pct": 98.5
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": null
+     }
+    },
+    {
+     "tag": "nebius/fp4",
+     "declared_quant": "fp4",
+     "declared_changed": false,
+     "nights": 21,
+     "exact_by_night": {
+      "2026-11-18": 79.7,
+      "2026-11-19": 76.9,
+      "2026-11-20": 75.0,
+      "2026-11-21": 79.6,
+      "2026-11-22": 76.9,
+      "2026-11-23": 76.4,
+      "2026-11-24": 72.7,
+      "2026-11-25": 76.6,
+      "2026-11-26": 78.5,
+      "2026-11-27": 82.9,
+      "2026-11-28": null,
+      "2026-11-29": null,
+      "2026-11-30": null,
+      "2026-12-01": null,
+      "2026-12-02": null,
+      "2026-12-03": 75.5,
+      "2026-12-04": 79.2,
+      "2026-12-05": 77.3,
+      "2026-12-06": 75.7,
+      "2026-12-07": 79.0,
+      "2026-12-08": 77.6
+     },
+     "exact_mean": 77.5,
+     "exact_sd": 2.3,
+     "exact_min": 72.7,
+     "exact_max": 82.9,
+     "movement": 0.2,
+     "movement_overlap": false,
+     "movement_flag": false,
+     "families": {
+      "math": 82.1,
+      "json": 100.0,
+      "string": 51.7,
+      "needle": 100.0,
+      "echo": 100.0
+     },
+     "self": {
+      "pairs": 1628,
+      "agree_pct": 90.0,
+      "by_family": {
+       "math": {
+        "pairs": 534,
+        "agree_pct": 76.2
+       },
+       "json": {
+        "pairs": 274,
+        "agree_pct": 100.0
+       },
+       "string": {
+        "pairs": 272,
+        "agree_pct": 86.8
+       },
+       "needle": {
+        "pairs": 274,
+        "agree_pct": 100.0
+       },
+       "echo": {
+        "pairs": 274,
+        "agree_pct": 100.0
+       }
+      }
+     },
+     "selfcheck": {
+      "2026-10-27": null,
+      "2026-11-02": null,
+      "2026-11-14": null
+     }
+    },
+    {
      "tag": "streamlake/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 76.4,
       "2026-11-05": 78.2,
@@ -10108,44 +10259,45 @@
       "2026-12-04": 71.5,
       "2026-12-05": 66.9,
       "2026-12-06": 68.8,
-      "2026-12-07": 69.9
+      "2026-12-07": 69.9,
+      "2026-12-08": 73.4
      },
-     "exact_mean": 77.7,
+     "exact_mean": 77.5,
      "exact_sd": 6.5,
      "exact_min": 66.9,
      "exact_max": 88.7,
-     "movement": -8.4,
+     "movement": -6.3,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 73.6,
+      "math": 73.4,
       "json": 100.0,
       "string": 50.6,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2960,
-      "agree_pct": 83.9,
+      "pairs": 3080,
+      "agree_pct": 83.6,
       "by_family": {
        "math": {
-        "pairs": 961,
-        "agree_pct": 61.7
+        "pairs": 1001,
+        "agree_pct": 60.9
        },
        "json": {
-        "pairs": 501,
+        "pairs": 521,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 78.2
+        "pairs": 520,
+        "agree_pct": 78.1
        },
        "needle": {
-        "pairs": 498,
+        "pairs": 518,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        }
       }
@@ -10160,79 +10312,6 @@
        "agree": 33,
        "agree_pct": 91.7
       }
-     }
-    },
-    {
-     "tag": "nebius/fp4",
-     "declared_quant": "fp4",
-     "declared_changed": false,
-     "nights": 20,
-     "exact_by_night": {
-      "2026-11-18": 79.7,
-      "2026-11-19": 76.9,
-      "2026-11-20": 75.0,
-      "2026-11-21": 79.6,
-      "2026-11-22": 76.9,
-      "2026-11-23": 76.4,
-      "2026-11-24": 72.7,
-      "2026-11-25": 76.6,
-      "2026-11-26": 78.5,
-      "2026-11-27": 82.9,
-      "2026-11-28": null,
-      "2026-11-29": null,
-      "2026-11-30": null,
-      "2026-12-01": null,
-      "2026-12-02": null,
-      "2026-12-03": 75.5,
-      "2026-12-04": 79.2,
-      "2026-12-05": 77.3,
-      "2026-12-06": 75.7,
-      "2026-12-07": 79.0
-     },
-     "exact_mean": 77.5,
-     "exact_sd": 2.4,
-     "exact_min": 72.7,
-     "exact_max": 82.9,
-     "movement": 0.1,
-     "movement_overlap": false,
-     "movement_flag": false,
-     "families": {
-      "math": 81.7,
-      "json": 100.0,
-      "string": 52.1,
-      "needle": 100.0,
-      "echo": 100.0
-     },
-     "self": {
-      "pairs": 1508,
-      "agree_pct": 89.9,
-      "by_family": {
-       "math": {
-        "pairs": 494,
-        "agree_pct": 75.9
-       },
-       "json": {
-        "pairs": 254,
-        "agree_pct": 100.0
-       },
-       "string": {
-        "pairs": 252,
-        "agree_pct": 86.5
-       },
-       "needle": {
-        "pairs": 254,
-        "agree_pct": 100.0
-       },
-       "echo": {
-        "pairs": 254,
-        "agree_pct": 100.0
-       }
-      }
-     },
-     "selfcheck": {
-      "2026-10-27": null,
-      "2026-11-02": null,
-      "2026-11-14": null
      }
     },
     {
@@ -10360,51 +10439,52 @@
      "tag": "pearl-research/fp4",
      "declared_quant": "fp4",
      "declared_changed": false,
-     "nights": 6,
+     "nights": 7,
      "exact_by_night": {
       "2026-12-02": null,
       "2026-12-03": 77.6,
       "2026-12-04": 77.1,
       "2026-12-05": 76.1,
       "2026-12-06": 74.3,
-      "2026-12-07": 76.9
+      "2026-12-07": 76.9,
+      "2026-12-08": 76.2
      },
      "exact_mean": 76.4,
-     "exact_sd": 1.2,
+     "exact_sd": 1.1,
      "exact_min": 74.3,
      "exact_max": 77.6,
-     "movement": -1.2,
-     "movement_overlap": true,
+     "movement": -1.1,
+     "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 77.1,
+      "math": 77.4,
       "json": 100.0,
-      "string": 54.2,
+      "string": 53.5,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 480,
-      "agree_pct": 87.7,
+      "pairs": 600,
+      "agree_pct": 88.2,
       "by_family": {
        "math": {
-        "pairs": 160,
-        "agree_pct": 73.1
+        "pairs": 200,
+        "agree_pct": 73.5
        },
        "json": {
-        "pairs": 80,
+        "pairs": 100,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 80,
-        "agree_pct": 80.0
+        "pairs": 100,
+        "agree_pct": 82.0
        },
        "needle": {
-        "pairs": 80,
+        "pairs": 100,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 80,
+        "pairs": 100,
         "agree_pct": 100.0
        }
       }
@@ -10419,7 +10499,7 @@
      "tag": "baidu/fp8",
      "declared_quant": "fp8",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 73.2,
       "2026-11-05": 75.9,
@@ -10453,45 +10533,46 @@
       "2026-12-04": 76.4,
       "2026-12-05": 76.8,
       "2026-12-06": 72.9,
-      "2026-12-07": 78.3
+      "2026-12-07": 78.3,
+      "2026-12-08": 62.2
      },
-     "exact_mean": 76.2,
-     "exact_sd": 2.7,
-     "exact_min": 71.5,
+     "exact_mean": 75.7,
+     "exact_sd": 3.7,
+     "exact_min": 62.2,
      "exact_max": 84.1,
-     "movement": 0.4,
+     "movement": -4.5,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 77.4,
-      "json": 100.0,
-      "string": 46.4,
-      "needle": 100.0,
-      "echo": 100.0
+      "math": 77.7,
+      "json": 99.9,
+      "string": 46.8,
+      "needle": 99.9,
+      "echo": 99.9
      },
      "self": {
-      "pairs": 2956,
-      "agree_pct": 85.7,
+      "pairs": 3076,
+      "agree_pct": 84.8,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 63.8
+        "pairs": 1000,
+        "agree_pct": 62.1
        },
        "json": {
-        "pairs": 500,
-        "agree_pct": 100.0
+        "pairs": 520,
+        "agree_pct": 99.8
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 84.8
+        "pairs": 520,
+        "agree_pct": 83.5
        },
        "needle": {
-        "pairs": 498,
-        "agree_pct": 100.0
+        "pairs": 518,
+        "agree_pct": 99.8
        },
        "echo": {
-        "pairs": 498,
-        "agree_pct": 100.0
+        "pairs": 518,
+        "agree_pct": 99.8
        }
       }
      },
@@ -10511,7 +10592,7 @@
      "tag": "near-ai",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": 74.3,
       "2026-11-05": 70.4,
@@ -10545,44 +10626,45 @@
       "2026-12-04": 68.8,
       "2026-12-05": 71.8,
       "2026-12-06": 77.1,
-      "2026-12-07": 76.2
+      "2026-12-07": 76.2,
+      "2026-12-08": 74.1
      },
      "exact_mean": 74.7,
      "exact_sd": 3.0,
      "exact_min": 68.8,
      "exact_max": 83.1,
-     "movement": 2.1,
+     "movement": 2.9,
      "movement_overlap": false,
      "movement_flag": false,
      "families": {
-      "math": 68.9,
+      "math": 68.8,
       "json": 100.0,
-      "string": 53.7,
+      "string": 53.4,
       "needle": 100.0,
       "echo": 100.0
      },
      "self": {
-      "pairs": 2950,
+      "pairs": 3070,
       "agree_pct": 68.1,
       "by_family": {
        "math": {
-        "pairs": 960,
-        "agree_pct": 23.5
+        "pairs": 1000,
+        "agree_pct": 23.8
        },
        "json": {
-        "pairs": 500,
+        "pairs": 520,
         "agree_pct": 100.0
        },
        "string": {
-        "pairs": 500,
-        "agree_pct": 58.6
+        "pairs": 520,
+        "agree_pct": 58.3
        },
        "needle": {
-        "pairs": 493,
+        "pairs": 513,
         "agree_pct": 100.0
        },
        "echo": {
-        "pairs": 497,
+        "pairs": 517,
         "agree_pct": 100.0
        }
       }
@@ -10689,7 +10771,7 @@
      "tag": "deepseek",
      "declared_quant": "unknown",
      "declared_changed": false,
-     "nights": 33,
+     "nights": 34,
      "exact_by_night": {
       "2026-11-04": null,
       "2026-11-05": null,
@@ -10723,7 +10805,8 @@
       "2026-12-04": null,
       "2026-12-05": null,
       "2026-12-06": null,
-      "2026-12-07": null
+      "2026-12-07": null,
+      "2026-12-08": null
      },
      "exact_mean": null,
      "exact_sd": null,
@@ -10831,9 +10914,9 @@
    "families": {
     "math": {
      "endpoints": 69,
-     "median_agree_pct": 62.3,
-     "p75_disagree_pct": 42.4,
-     "noise_floor": 57.6,
+     "median_agree_pct": 62.5,
+     "p75_disagree_pct": 42.5,
+     "noise_floor": 57.5,
      "stable": false
     },
     "json": {
@@ -10845,9 +10928,9 @@
     },
     "string": {
      "endpoints": 69,
-     "median_agree_pct": 80.1,
-     "p75_disagree_pct": 21.9,
-     "noise_floor": 78.1,
+     "median_agree_pct": 80.2,
+     "p75_disagree_pct": 22.1,
+     "noise_floor": 77.9,
      "stable": false
     },
     "needle": {
