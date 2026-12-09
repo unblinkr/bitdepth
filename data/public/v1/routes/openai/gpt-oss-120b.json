@@ -2,12 +2,11 @@
   "schema": "bitdepth.routelist.v1",
   "model": "openai/gpt-oss-120b",
   "label": "gpt-oss-120b",
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first",
   "allow": [
     "near-ai/fp4",
     "coreweave/fp4",
-    "akashml/fp4",
     "deepinfra/bf16",
     "crusoe/bf16",
     "primeintellect/fp4",
@@ -28,109 +27,103 @@
     {
       "tag": "near-ai/fp4",
       "declared_quant": "fp4",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.06
     },
     {
       "tag": "coreweave/fp4",
       "declared_quant": "fp4",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.065
-    },
-    {
-      "tag": "akashml/fp4",
-      "declared_quant": "fp4",
-      "nights": 33,
-      "blended_price_per_m": 0.0693
     },
     {
       "tag": "deepinfra/bf16",
       "declared_quant": "bf16",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.0703
     },
     {
       "tag": "crusoe/bf16",
       "declared_quant": "bf16",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.1
     },
     {
       "tag": "primeintellect/fp4",
       "declared_quant": "fp4",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.135
     },
     {
       "tag": "digitalocean",
       "declared_quant": "unknown",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.15
     },
     {
       "tag": "google-vertex/global",
       "declared_quant": "unknown",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.1575
     },
     {
       "tag": "baseten/fp4",
       "declared_quant": "fp4",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.2
     },
     {
       "tag": "baseten/fp4/us",
       "declared_quant": "fp4",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.2
     },
     {
       "tag": "amazon-bedrock",
       "declared_quant": "unknown",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "nebius/fp4",
       "declared_quant": "fp4",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "parasail/fp4",
       "declared_quant": "fp4",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "parasail/fast",
       "declared_quant": "fp4",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.3
     },
     {
       "tag": "amazon-bedrock/eu-west-1",
       "declared_quant": "unknown",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.31
     },
     {
       "tag": "sambanova",
       "declared_quant": "unknown",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.3425
     },
     {
       "tag": "groq",
       "declared_quant": "unknown",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.425
     },
     {
       "tag": "cerebras/fp16",
       "declared_quant": "fp16",
-      "nights": 41,
+      "nights": 42,
       "blended_price_per_m": 0.45
     }
   ],
@@ -138,6 +131,10 @@
     {
       "tag": "akashml/bf16",
       "why": "delisted 2026-11-04"
+    },
+    {
+      "tag": "akashml/fp4",
+      "why": "lost ZDR 2026-12-09"
     },
     {
       "tag": "deepinfra/fp8",
@@ -185,7 +182,7 @@
     },
     {
       "tag": "venice/int4",
-      "why": "outside"
+      "why": "lost ZDR 2026-12-09"
     }
   ],
   "openrouter": {
@@ -193,7 +190,6 @@
       "only": [
         "near-ai/fp4",
         "coreweave/fp4",
-        "akashml/fp4",
         "deepinfra/bf16",
         "crusoe/bf16",
         "primeintellect/fp4",

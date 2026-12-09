@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "mistralai/mistral-large-4-0",
   "label": "mistral-large-4-0",
-  "as_of": "2026-12-08",
-  "nights": 42,
+  "as_of": "2026-12-09",
+  "nights": 43,
   "endpoint_count": 2,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -11,6 +11,14 @@
     "exact"
   ],
   "state_rule": "outside when self-agreement exceeds agreement with the reference by more than 15 points, or when the endpoint's mean on the model's first primary column is more than 8 points below the median of endpoints with 7+ nights; no_data under 7 nights; stale when the data is more than 3 days old.",
+  "grade_rule": "Four columns over the last 7 measured nights, lowest wins: M match on stable families within the noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy within 2 points of the best endpoint for A, 5 for B, 10 for C; D declared precision present and unchanged for A, absent for B, changed for C; R errors under 1% for A, 3% for B, 10% for C. U when the window is short.",
+  "grade_status": "provisional",
+  "grade_distribution": [
+    {
+      "grade": "B",
+      "price_out_per_m": 2.1
+    }
+  ],
   "noise_floor": {
     "math": 98.2,
     "json": 59.0,
@@ -45,6 +53,13 @@
       "price_in_per_m": null,
       "price_out_per_m": null,
       "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: lost ZDR 2026-12-02",
+      "grade_window": [
+        "2026-11-16",
+        "2026-12-09"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-05",
@@ -100,6 +115,7 @@
         }
       ],
       "graded_state": "within",
+      "graded_grade": "U",
       "trust_reason": "lost ZDR 2026-12-02",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
@@ -108,23 +124,30 @@
       "provider_slug": "mistral",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 15,
+      "nights": 16,
       "exact": 100.0,
       "exact_sd": 0.0,
-      "string": 75.6,
+      "string": 77.4,
       "self_agree": 89.5,
       "families": {
-        "math": 99.0,
-        "json": 50.3,
-        "string": 75.6,
+        "math": 99.1,
+        "json": 51.5,
+        "string": 77.4,
         "needle": 100.0,
-        "echo": 89.1
+        "echo": 89.9
       },
       "movement": 0.0,
       "movement_flag": false,
       "price_in_per_m": 0.7,
       "price_out_per_m": 2.1,
       "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_window": [
+        "2026-11-16",
+        "2026-12-09"
+      ],
       "nightly_exact": [
         {
           "date": "2026-11-05",
@@ -185,8 +208,13 @@
         {
           "date": "2026-12-07",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-09",
+          "exact": 100.0
         }
-      ]
+      ],
+      "grade_publishes_on": "2026-12-15"
     }
   ],
   "first_look_until": null,

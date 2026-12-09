@@ -1,0 +1,245 @@
+{
+ "run_id": "2026-12-09-live",
+ "date": "2026-12-09",
+ "source": "live",
+ "started": "2026-12-09T22:31:10Z",
+ "models": {
+  "gpt-oss-120b": {
+   "slug": "openai/gpt-oss-120b",
+   "endpoints": 18,
+   "short": false
+  },
+  "deepseek-v4-pro": {
+   "slug": "deepseek/deepseek-v4-pro",
+   "endpoints": 9,
+   "short": false
+  },
+  "deepseek-v4.1-flash-1017": {
+   "slug": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoints": 55,
+   "short": false
+  },
+  "mistral-large-4-0": {
+   "slug": "mistralai/mistral-large-4-0",
+   "endpoints": 1,
+   "short": true
+  },
+  "glm-5.3-flash": {
+   "slug": "z-ai/glm-5.3-flash",
+   "endpoints": 40,
+   "short": false
+  },
+  "gemma-4-31b-it": {
+   "slug": "google/gemma-4-31b-it",
+   "endpoints": 18,
+   "short": false
+  },
+  "mimo-v2.6-pro": {
+   "slug": "xiaomi/mimo-v2.6-pro",
+   "endpoints": 3,
+   "short": true
+  }
+ },
+ "prompts": {
+  "fixed": 10,
+  "fresh": 5,
+  "kept": 15,
+  "dropped": 0
+ },
+ "dropped_prompt_ids": [],
+ "estimate": {
+  "usd": 0.4202,
+  "per_model": {
+   "gpt-oss-120b": 0.0311,
+   "deepseek-v4-pro": 0.1003,
+   "deepseek-v4.1-flash-1017": 0.1512,
+   "mistral-large-4-0": 0.0078,
+   "glm-5.3-flash": 0.0654,
+   "gemma-4-31b-it": 0.034,
+   "mimo-v2.6-pro": 0.0304
+  }
+ },
+ "cap_usd": 2.0,
+ "method": "v1",
+ "shape": "pulse",
+ "aborted_on_estimate": false,
+ "summary": {
+  "rows": 2160,
+  "by_status": {
+   "ok": 2133,
+   "error": 27
+  },
+  "errors": 27,
+  "misrouted": 0,
+  "skipped_budget": 0,
+  "truncated": 7,
+  "billed_cost_usd": 0.1793,
+  "estimated_cost_rows": 0
+ },
+ "runtime_budget_stop": false,
+ "time_stop": false,
+ "concurrency": 8,
+ "finished": "2026-12-09T22:47:32Z",
+ "total_billed_usd": 0.1792,
+ "parts": {
+  "gpt-oss-120b": {
+   "cap_usd": 0.1481,
+   "billed_usd": 0.0219,
+   "rows": 270,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:31:10Z",
+   "finished": "2026-12-09T22:32:36Z"
+  },
+  "deepseek-v4-pro": {
+   "cap_usd": 0.4771,
+   "billed_usd": 0.0456,
+   "rows": 135,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:33:00Z",
+   "finished": "2026-12-09T22:33:27Z"
+  },
+  "deepseek-v4.1-flash-1017": {
+   "cap_usd": 0.7191,
+   "billed_usd": 0.0448,
+   "rows": 825,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:33:45Z",
+   "finished": "2026-12-09T22:42:29Z"
+  },
+  "mistral-large-4-0": {
+   "cap_usd": 0.0371,
+   "billed_usd": 0.01,
+   "rows": 15,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:42:49Z",
+   "finished": "2026-12-09T22:43:09Z"
+  },
+  "glm-5.3-flash": {
+   "cap_usd": 0.3114,
+   "billed_usd": 0.0257,
+   "rows": 600,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:43:35Z",
+   "finished": "2026-12-09T22:45:28Z"
+  },
+  "gemma-4-31b-it": {
+   "cap_usd": 0.1617,
+   "billed_usd": 0.0161,
+   "rows": 270,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:46:04Z",
+   "finished": "2026-12-09T22:47:01Z"
+  },
+  "mimo-v2.6-pro": {
+   "cap_usd": 0.1446,
+   "billed_usd": 0.0151,
+   "rows": 45,
+   "time_stop": false,
+   "runtime_budget_stop": false,
+   "started": "2026-12-09T22:47:25Z",
+   "finished": "2026-12-09T22:47:32Z"
+  }
+ },
+ "missing_parts": [],
+ "trust": {
+  "zdr": [
+   "ok"
+  ],
+  "flagged": {
+   "gpt-oss-120b": {
+    "akashml/bf16": "delisted 2026-11-04",
+    "akashml/fp4": "lost ZDR 2026-12-09",
+    "deepinfra/fp8": "delisted 2026-11-16",
+    "dekallm/bf16": "delisted 2026-11-23",
+    "fireworks": "lost ZDR 2026-11-29",
+    "io-net/fp4": "delisted 2026-11-16",
+    "mancer/fp8": "lost ZDR 2026-12-05",
+    "mara": "delisted 2026-11-05",
+    "novita/fp4": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "phala": "open incident: Phala 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "sail-research/fp4": "delisted 2026-11-21",
+    "together": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "venice/int4": "lost ZDR 2026-12-09"
+   },
+   "deepseek-v4-pro": {
+    "atlas-cloud/fp4": "delisted 2026-11-21",
+    "cloudflare": "delisted 2026-11-04",
+    "crusoe/fp8": "delisted 2026-11-04",
+    "digitalocean": "delisted 2026-11-23",
+    "gmicloud/fp8": "open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "nebius/fp8": "delisted 2026-11-10",
+    "novita/fp8": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "streamlake/fp8": "delisted 2026-12-03",
+    "venice": "lost ZDR 2026-12-07"
+   },
+   "deepseek-v4.1-flash-1017": {
+    "antdigital/fp8": "delisted 2026-11-27",
+    "atlas-cloud/fp8": "delisted 2026-11-21",
+    "chutes/fp8": "delisted 2026-12-05",
+    "cohere": "delisted 2026-11-07",
+    "decart/fp4": "delisted 2026-11-05",
+    "decart/fp8": "delisted 2026-11-11",
+    "deepinfra/fp8/priority": "delisted 2026-11-29",
+    "dekallm": "delisted 2026-11-23",
+    "fireworks/ultrafast": "lost ZDR 2026-12-09",
+    "gmicloud/fp8": "open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "ionstream/flex": "delisted 2026-11-18",
+    "krea/fp8": "lost ZDR 2026-12-06",
+    "modelrun/fp4": "lost ZDR 2026-12-04",
+    "nebius/fp8": "lost ZDR 2026-11-30",
+    "novita/fp8": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "open-inference/fp4": "lost ZDR 2026-12-02",
+    "pearl-research/fp8": "lost ZDR 2026-12-02",
+    "phala": "open incident: Phala 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "relace/fast": "lost ZDR 2026-12-02",
+    "together": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "together/fast": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "together/us": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "venice/ultrafast": "lost ZDR 2026-12-01"
+   },
+   "mistral-large-4-0": {
+    "mistral/eu": "lost ZDR 2026-12-02"
+   },
+   "glm-5.3-flash": {
+    "atlas-cloud/fp8": "delisted 2026-11-19",
+    "baseten/fp8/us": "delisted 2026-11-14",
+    "dekallm": "delisted 2026-11-23",
+    "friendli": "delisted 2026-12-03",
+    "gmicloud/fp8": "open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "mistral": "lost ZDR 2026-12-09",
+    "morph/fp8": "lost ZDR 2026-11-30",
+    "nextbit/fp4": "delisted 2026-11-19",
+    "novita/fp8": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "open-inference/fp4": "lost ZDR 2026-12-02",
+    "parasail/fp4": "delisted 2026-11-19",
+    "particle-ai/nvfp4/flex": "lost ZDR 2026-11-25",
+    "phala/nvfp4": "open incident: Phala 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "primeintellect": "delisted 2026-11-14",
+    "streamlake/fp8": "delisted 2026-12-03",
+    "tenstorrent/fp8": "lost ZDR 2026-12-02",
+    "together": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "together/us": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+   },
+   "gemma-4-31b-it": {
+    "crusoe/bf16": "lost ZDR 2026-11-30",
+    "dekallm": "delisted 2026-11-16",
+    "friendli": "delisted 2026-12-03",
+    "io-net": "delisted 2026-11-11",
+    "modelrun/fp4": "lost ZDR 2026-12-04",
+    "novita/bf16": "open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "primeintellect/fp4": "delisted 2026-11-16",
+    "venice/fp4": "lost ZDR 2026-12-07"
+   },
+   "mimo-v2.6-pro": {
+    "gmicloud/bf16": "open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "streamlake": "delisted 2026-11-24"
+   }
+  }
+ }
+}

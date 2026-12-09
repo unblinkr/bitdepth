@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "mistralai/mistral-large-4-0",
   "label": "mistral-large-4-0",
-  "as_of": "2026-12-08",
-  "nights": 42,
+  "as_of": "2026-12-09",
+  "nights": 43,
   "endpoint_count": 2,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -54,33 +54,11 @@
       "price_out_per_m": null,
       "state": "untrusted",
       "grade": "U",
-      "grade_columns": {
-        "M": {
-          "letter": "A",
-          "nights_outside": 0,
-          "nights": 5
-        },
-        "T": {
-          "letter": "A",
-          "task_pct": 86.4,
-          "points_below_best": 0.0
-        },
-        "D": {
-          "letter": "B",
-          "declared": "unknown",
-          "changed": false
-        },
-        "R": {
-          "letter": "B",
-          "error_pct": 0.0,
-          "truncation_pct": 11.94,
-          "misrouted": 0
-        }
-      },
+      "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-02",
       "grade_window": [
-        "2026-11-14",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-09"
       ],
       "nightly_exact": [
         {
@@ -137,7 +115,7 @@
         }
       ],
       "graded_state": "within",
-      "graded_grade": "B",
+      "graded_grade": "U",
       "trust_reason": "lost ZDR 2026-12-02",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
@@ -146,17 +124,17 @@
       "provider_slug": "mistral",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 15,
+      "nights": 16,
       "exact": 100.0,
       "exact_sd": 0.0,
-      "string": 75.6,
+      "string": 77.4,
       "self_agree": 89.5,
       "families": {
-        "math": 99.0,
-        "json": 50.3,
-        "string": 75.6,
+        "math": 99.1,
+        "json": 51.5,
+        "string": 77.4,
         "needle": 100.0,
-        "echo": 89.1
+        "echo": 89.9
       },
       "movement": 0.0,
       "movement_flag": false,
@@ -167,8 +145,8 @@
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_window": [
-        "2026-11-14",
-        "2026-12-07"
+        "2026-11-16",
+        "2026-12-09"
       ],
       "nightly_exact": [
         {
@@ -229,6 +207,10 @@
         },
         {
           "date": "2026-12-07",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-09",
           "exact": 100.0
         }
       ],
