@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "mistralai/mistral-large-4-0",
   "label": "mistral-large-4-0",
-  "as_of": "2026-12-10",
-  "nights": 44,
+  "as_of": "2026-12-11",
+  "nights": 45,
   "endpoint_count": 2,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -21,10 +21,10 @@
   ],
   "noise_floor": {
     "math": 98.2,
-    "json": 58.9,
+    "json": 59.0,
     "string": 86.5,
     "needle": 100.0,
-    "echo": 90.6
+    "echo": 90.7
   },
   "stable_families": [
     "math",
@@ -57,8 +57,8 @@
       "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-02",
       "grade_window": [
-        "2026-11-19",
-        "2026-12-10"
+        "2026-11-23",
+        "2026-12-11"
       ],
       "nightly_exact": [
         {
@@ -124,17 +124,17 @@
       "provider_slug": "mistral",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 17,
+      "nights": 18,
       "exact": 100.0,
       "exact_sd": 0.0,
-      "string": 78.9,
-      "self_agree": 89.5,
+      "string": 78.1,
+      "self_agree": 89.6,
       "families": {
         "math": 99.2,
-        "json": 50.3,
-        "string": 78.9,
+        "json": 51.3,
+        "string": 78.1,
         "needle": 100.0,
-        "echo": 90.6
+        "echo": 89.1
       },
       "movement": 0.0,
       "movement_flag": false,
@@ -145,8 +145,8 @@
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_window": [
-        "2026-11-19",
-        "2026-12-10"
+        "2026-11-23",
+        "2026-12-11"
       ],
       "nightly_exact": [
         {
@@ -215,6 +215,10 @@
         },
         {
           "date": "2026-12-10",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-11",
           "exact": 100.0
         }
       ],

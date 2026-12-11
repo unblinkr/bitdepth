@@ -2,39 +2,38 @@
   "schema": "bitdepth.routelist.v1",
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "label": "deepseek-v4.1-flash-1017",
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first",
   "allow": [
     "sail-research/fp4",
     "sail-research/fp4/us",
     "ambient/fp4",
-    "tenstorrent/fp8",
     "cohere/fp8",
     "deepinfra/fp8/flex",
     "cloudflare",
+    "pareto-inference/fp8",
     "relace/fp4",
     "wafer/us",
+    "streamlake/fp8",
     "morph/fp8",
     "wafer/mxfp4",
-    "streamlake/fp8",
+    "primalabs",
     "reka",
     "river",
     "particle-ai/us/flex",
     "inference-net/fp8",
     "inference-net/us",
-    "doubleword/fp8",
     "fireworks/flex",
-    "pareto-inference/fp8",
     "siliconflow/fp8",
     "particle-ai/us",
     "alibaba",
     "makora/fp8",
+    "doubleword/fp8",
     "venice/fp8",
     "primeintellect",
     "inceptron/fp4",
     "digitalocean",
     "featherless/fp8",
-    "primalabs",
     "modal",
     "baseten",
     "coreweave/fp8",
@@ -51,247 +50,241 @@
     {
       "tag": "sail-research/fp4",
       "declared_quant": "fp4",
-      "nights": 34,
+      "nights": 35,
       "blended_price_per_m": 0.065
     },
     {
       "tag": "sail-research/fp4/us",
       "declared_quant": "fp4",
-      "nights": 34,
+      "nights": 35,
       "blended_price_per_m": 0.065
     },
     {
       "tag": "ambient/fp4",
       "declared_quant": "fp4",
-      "nights": 24,
+      "nights": 25,
       "blended_price_per_m": 0.0963
-    },
-    {
-      "tag": "tenstorrent/fp8",
-      "declared_quant": "fp8",
-      "nights": 18,
-      "blended_price_per_m": 0.1008
     },
     {
       "tag": "cohere/fp8",
       "declared_quant": "fp8",
-      "nights": 33,
+      "nights": 34,
       "blended_price_per_m": 0.1013
     },
     {
       "tag": "deepinfra/fp8/flex",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.1176
     },
     {
       "tag": "cloudflare",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
+      "blended_price_per_m": 0.1312
+    },
+    {
+      "tag": "pareto-inference/fp8",
+      "declared_quant": "fp8",
+      "nights": 18,
       "blended_price_per_m": 0.1312
     },
     {
       "tag": "relace/fp4",
       "declared_quant": "fp4",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.1425
     },
     {
       "tag": "wafer/us",
       "declared_quant": "mxfp4",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.152
+    },
+    {
+      "tag": "streamlake/fp8",
+      "declared_quant": "fp8",
+      "nights": 37,
+      "blended_price_per_m": 0.1575
     },
     {
       "tag": "morph/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.1743
     },
     {
       "tag": "wafer/mxfp4",
       "declared_quant": "mxfp4",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.1745
     },
     {
-      "tag": "streamlake/fp8",
-      "declared_quant": "fp8",
+      "tag": "primalabs",
+      "declared_quant": "unknown",
       "nights": 36,
       "blended_price_per_m": 0.1837
     },
     {
       "tag": "reka",
       "declared_quant": "unknown",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.2
     },
     {
       "tag": "river",
       "declared_quant": "unknown",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.21
     },
     {
       "tag": "particle-ai/us/flex",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.2175
     },
     {
       "tag": "inference-net/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.2188
     },
     {
       "tag": "inference-net/us",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.2188
-    },
-    {
-      "tag": "doubleword/fp8",
-      "declared_quant": "fp8",
-      "nights": 11,
-      "blended_price_per_m": 0.2625
     },
     {
       "tag": "fireworks/flex",
       "declared_quant": "unknown",
-      "nights": 15,
-      "blended_price_per_m": 0.2625
-    },
-    {
-      "tag": "pareto-inference/fp8",
-      "declared_quant": "fp8",
-      "nights": 17,
+      "nights": 16,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "siliconflow/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "particle-ai/us",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "alibaba",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.297
     },
     {
       "tag": "makora/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.3125
+    },
+    {
+      "tag": "doubleword/fp8",
+      "declared_quant": "fp8",
+      "nights": 12,
+      "blended_price_per_m": 0.315
     },
     {
       "tag": "venice/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.315
     },
     {
       "tag": "primeintellect",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.3205
     },
     {
       "tag": "inceptron/fp4",
       "declared_quant": "fp4",
-      "nights": 23,
+      "nights": 24,
       "blended_price_per_m": 0.335
     },
     {
       "tag": "digitalocean",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.3412
     },
     {
       "tag": "featherless/fp8",
       "declared_quant": "fp8",
-      "nights": 16,
+      "nights": 17,
       "blended_price_per_m": 0.3938
-    },
-    {
-      "tag": "primalabs",
-      "declared_quant": "unknown",
-      "nights": 35,
-      "blended_price_per_m": 0.42
     },
     {
       "tag": "modal",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.4375
     },
     {
       "tag": "baseten",
       "declared_quant": "unknown",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.525
     },
     {
       "tag": "coreweave/fp8",
       "declared_quant": "fp8",
-      "nights": 35,
+      "nights": 36,
       "blended_price_per_m": 0.525
     },
     {
       "tag": "google-vertex/global",
       "declared_quant": "unknown",
-      "nights": 18,
+      "nights": 19,
       "blended_price_per_m": 0.525
     },
     {
       "tag": "mistral/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.525
     },
     {
       "tag": "nebius/fp4",
       "declared_quant": "fp4",
-      "nights": 23,
+      "nights": 24,
       "blended_price_per_m": 0.525
     },
     {
       "tag": "parasail/fp8",
       "declared_quant": "fp8",
-      "nights": 36,
+      "nights": 37,
       "blended_price_per_m": 0.525
     },
     {
       "tag": "modal/fast",
       "declared_quant": "unknown",
-      "nights": 8,
+      "nights": 9,
       "blended_price_per_m": 0.875
     },
     {
       "tag": "baseten/fast",
       "declared_quant": "unknown",
-      "nights": 35,
+      "nights": 36,
       "blended_price_per_m": 1.05
     },
     {
       "tag": "morph/fast",
       "declared_quant": "fp8",
-      "nights": 26,
+      "nights": 27,
       "blended_price_per_m": 1.05
     },
     {
       "tag": "particle-ai/us/fast",
       "declared_quant": "unknown",
-      "nights": 7,
+      "nights": 8,
       "blended_price_per_m": 1.05
     }
   ],
@@ -322,7 +315,7 @@
     },
     {
       "tag": "crusoe/fp8/fast",
-      "why": "only 5 nights; 7 needed"
+      "why": "only 6 nights; 7 needed"
     },
     {
       "tag": "decart/fp4",
@@ -342,7 +335,7 @@
     },
     {
       "tag": "deepseek",
-      "why": "only 36 nights; 7 needed"
+      "why": "only 37 nights; 7 needed"
     },
     {
       "tag": "dekallm",
@@ -358,7 +351,7 @@
     },
     {
       "tag": "fireworks/spot/flex",
-      "why": "only 2 nights; 7 needed"
+      "why": "only 3 nights; 7 needed"
     },
     {
       "tag": "fireworks/ultrafast",
@@ -370,7 +363,7 @@
     },
     {
       "tag": "fireworks/us/spot",
-      "why": "only 2 nights; 7 needed"
+      "why": "only 3 nights; 7 needed"
     },
     {
       "tag": "gmicloud/fp8",
@@ -426,7 +419,11 @@
     },
     {
       "tag": "stepfun/fp8",
-      "why": "delisted 2026-11-22; listed again 2026-12-09, 2 of 7 fresh nights"
+      "why": "delisted 2026-11-22; listed again 2026-12-09, 3 of 7 fresh nights"
+    },
+    {
+      "tag": "tenstorrent/fp8",
+      "why": "outside"
     },
     {
       "tag": "together",
@@ -451,33 +448,32 @@
         "sail-research/fp4",
         "sail-research/fp4/us",
         "ambient/fp4",
-        "tenstorrent/fp8",
         "cohere/fp8",
         "deepinfra/fp8/flex",
         "cloudflare",
+        "pareto-inference/fp8",
         "relace/fp4",
         "wafer/us",
+        "streamlake/fp8",
         "morph/fp8",
         "wafer/mxfp4",
-        "streamlake/fp8",
+        "primalabs",
         "reka",
         "river",
         "particle-ai/us/flex",
         "inference-net/fp8",
         "inference-net/us",
-        "doubleword/fp8",
         "fireworks/flex",
-        "pareto-inference/fp8",
         "siliconflow/fp8",
         "particle-ai/us",
         "alibaba",
         "makora/fp8",
+        "doubleword/fp8",
         "venice/fp8",
         "primeintellect",
         "inceptron/fp4",
         "digitalocean",
         "featherless/fp8",
-        "primalabs",
         "modal",
         "baseten",
         "coreweave/fp8",

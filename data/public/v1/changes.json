@@ -1,168 +1,216 @@
 {
  "schema": "bitdepth.changes.v1",
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "baseline": false,
- "count": 20,
+ "count": 26,
  "changes": [
   {
    "model": "deepseek/deepseek-v4-pro",
    "label": "deepseek-v4-pro",
    "tag": "baidu/fp8",
    "field": "price_in_per_m",
-   "from": 0.6557,
-   "to": 0.5847
+   "from": 0.5847,
+   "to": 0.5628
   },
   {
    "model": "deepseek/deepseek-v4-pro",
    "label": "deepseek-v4-pro",
    "tag": "baidu/fp8",
    "field": "price_out_per_m",
-   "from": 1.3114,
-   "to": 1.1695
+   "from": 1.1695,
+   "to": 1.1255
   },
   {
    "model": "deepseek/deepseek-v4-pro",
    "label": "deepseek-v4-pro",
    "tag": "relace/fp4",
    "field": "price_in_per_m",
-   "from": 0.6559,
-   "to": 0.5747
+   "from": 0.5747,
+   "to": 0.5629
   },
   {
    "model": "deepseek/deepseek-v4-pro",
    "label": "deepseek-v4-pro",
    "tag": "relace/fp4",
    "field": "price_out_per_m",
-   "from": 1.578,
-   "to": 1.5286
+   "from": 1.5286,
+   "to": 1.5369
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
-   "tag": "alibaba",
+   "tag": "baidu/fp8",
    "field": "price_in_per_m",
-   "from": 0.0846,
-   "to": 0.1698
+   "from": 0.0977,
+   "to": 0.0798
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
-   "tag": "alibaba",
+   "tag": "baidu/fp8",
    "field": "price_out_per_m",
-   "from": 0.339,
-   "to": 0.6786
+   "from": 0.3944,
+   "to": 0.3221
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "deepseek",
    "field": "price_in_per_m",
+   "from": 0.3,
+   "to": 0.15
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
+   "tag": "deepseek",
+   "field": "price_out_per_m",
+   "from": 1.2,
+   "to": 0.6
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
+   "tag": "doubleword/fp8",
+   "field": "price_in_per_m",
    "from": 0.15,
+   "to": 0.18
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
+   "tag": "doubleword/fp8",
+   "field": "price_out_per_m",
+   "from": 0.6,
+   "to": 0.72
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
+   "tag": "pareto-inference/fp8",
+   "field": "price_in_per_m",
+   "from": 0.15,
+   "to": 0.075
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
+   "tag": "pareto-inference/fp8",
+   "field": "price_out_per_m",
+   "from": 0.6,
    "to": 0.3
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
-   "tag": "deepseek",
-   "field": "price_out_per_m",
-   "from": 0.6,
-   "to": 1.2
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "doubleword/fp8",
+   "tag": "primalabs",
    "field": "price_in_per_m",
-   "from": 0.23,
-   "to": 0.15
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "doubleword/fp8",
-   "field": "price_out_per_m",
-   "from": 0.92,
-   "to": 0.6
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "pareto-inference/fp8",
-   "field": "price_in_per_m",
-   "from": 0.075,
-   "to": 0.15
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "pareto-inference/fp8",
-   "field": "price_out_per_m",
-   "from": 0.3,
-   "to": 0.6
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "particle-ai/us/fast",
-   "field": "state",
-   "from": "no_data",
-   "to": "within"
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "streamlake/fp8",
-   "field": "price_in_per_m",
-   "from": 0.09,
+   "from": 0.24,
    "to": 0.105
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
+   "tag": "primalabs",
+   "field": "price_out_per_m",
+   "from": 0.96,
+   "to": 0.42
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
+   "tag": "streamlake/fp8",
+   "field": "price_in_per_m",
+   "from": 0.105,
+   "to": 0.09
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "label": "deepseek-v4.1-flash-1017",
    "tag": "streamlake/fp8",
    "field": "price_out_per_m",
-   "from": 0.36,
-   "to": 0.42
+   "from": 0.42,
+   "to": 0.36
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "tenstorrent/fp8",
    "field": "state",
-   "from": "outside",
-   "to": "within"
+   "from": "within",
+   "to": "outside"
+  },
+  {
+   "model": "google/gemma-4-31b-it",
+   "label": "gemma-4-31b-it",
+   "tag": "amazon-bedrock/us-east-2",
+   "field": "listed",
+   "from": null,
+   "to": "new"
+  },
+  {
+   "model": "google/gemma-4-31b-it",
+   "label": "gemma-4-31b-it",
+   "tag": "chutes/fp4",
+   "field": "price_in_per_m",
+   "from": 0.1104,
+   "to": 0.096
   },
   {
    "model": "google/gemma-4-31b-it",
    "label": "gemma-4-31b-it",
    "tag": "primeintellect/fp8",
    "field": "price_in_per_m",
-   "from": 0.2,
-   "to": 0.195
+   "from": 0.195,
+   "to": 0.182
   },
   {
    "model": "google/gemma-4-31b-it",
    "label": "gemma-4-31b-it",
    "tag": "primeintellect/fp8",
    "field": "price_out_per_m",
-   "from": 0.335,
-   "to": 0.327
+   "from": 0.327,
+   "to": 0.305
   },
   {
    "model": "z-ai/glm-5.3-flash",
    "label": "glm-5.3-flash",
-   "tag": "fireworks/spot/flex",
-   "field": "listed",
-   "from": null,
-   "to": "new"
+   "tag": "fireworks/flex",
+   "field": "state",
+   "from": "no_data",
+   "to": "within"
   },
   {
    "model": "z-ai/glm-5.3-flash",
    "label": "glm-5.3-flash",
-   "tag": "relace/fp4",
+   "tag": "inceptron/fp8",
    "field": "price_in_per_m",
-   "from": 0.0399,
-   "to": 0.0356
+   "from": 0.15,
+   "to": 0.12
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "inceptron/fp8",
+   "field": "price_out_per_m",
+   "from": 0.5,
+   "to": 0.4
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "pareto-inference/nvfp4",
+   "field": "state",
+   "from": "no_data",
+   "to": "within"
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "wafer/us",
+   "field": "state",
+   "from": "untrusted",
+   "to": "outside"
   }
  ],
  "footer": "Numbers against a stated reference. Not a claim about intent."
