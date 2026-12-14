@@ -67,7 +67,9 @@ GRADE_STATUS = "provisional"
 # GRADES_PUBLIC_FROM is five business days after the first notices go out (planned 2026-12-08 or 09);
 # move it if the notices go out later. Until then each endpoint reads "pending" and only an
 # unnamed grade-and-price list is public.
-GRADES_PUBLIC_FROM = "2026-12-15"
+# Held (Dec 14): the provider notices have not gone out. Set this to five business days after
+# they do. Until then named letters stay "pending".
+GRADES_PUBLIC_FROM = "2099-01-01"
 # Calibrated 2026-11-10: 10 was reachable by noise (V4.1 Flash stepfun/fp8 at 10.2, mid-pack).
 # At 15 the four V4 Pro outliers keep a 5-point margin and no mid-pack endpoint reaches it.
 GAP_MAX = 15.0
