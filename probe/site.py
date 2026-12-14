@@ -1294,6 +1294,31 @@ HOST_ROWS = [
     ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", 10, 0.50, 3.90, ("baidu/fp8", 0.50, 69.5), ("deepinfra/fp8/priority", 3.90, 79.0)),
 ]
 
+# Open-model prices move: every nightly price snapshot from Oct 27 to Dec 13, 2026 (47 snapshots, 46 comparisons).
+# Source: data/runs/<date>/endpoints.json, counted with probe.pricewatch.watch (an output price change over 1%).
+PRICE_ARTICLE_PATH = "blog/open-model-prices-move"
+PRICE_ARTICLE_DATE = "Dec 13, 2026"
+PRICE_ARTICLE_DATE_ISO = "2026-12-13"
+PRICE_ARTICLE_AS_OF = "2026-12-13"
+PRICE_ARTICLE_TITLE = "330 price changes in 46 nights. The cheapest open-model host is not a one-time choice."
+# (snapshots, comparisons, changes over 1%, up, down, nights with at least one change)
+PRICE_TOTALS = (47, 46, 330, 156, 174, 45)
+# Largest single rise: (model label, host tag, date, $ per million before, after, ratio shown)
+PRICE_JUMP = ("DeepSeek V4 Pro", "baidu/fp8", "Nov 10", 0.44, 3.38, "7.7x")
+# (label, key in endpoints.json, snapshots with the model, changes over 1%, times the cheapest host changed)
+PRICE_MODEL_ROWS = [
+    ("DeepSeek V4 Pro", "deepseek-v4-pro", 47, 82, 15),
+    ("DeepSeek V4.1 Flash", "deepseek-v4.1-flash-1017", 39, 165, 9),
+    ("gpt-oss-120b", "gpt-oss-120b", 46, 27, 6),
+    ("MiMo V2.6 Pro", "mimo-v2.6-pro", 16, 2, 1),
+    ("GLM 5.3 Flash", "glm-5.3-flash", 16, 41, 0),
+    ("Gemma 4 31B", "gemma-4-31b-it", 16, 13, 0),
+    ("Mistral Large 4", "mistral-large-4-0", 20, 0, 0),
+]
+# Hosts that rose 4x or more in one night and came back within 1.5x of the old price inside 7 days: (model, tag, rise dates)
+PRICE_ROUND_TRIPS = [("DeepSeek V4 Pro", "baidu/fp8", ("2026-11-02", "2026-11-10")),
+                     ("DeepSeek V4 Pro", "streamlake/fp8", ("2026-11-02", "2026-11-10"))]
+
 # Weekly newsletter: the Substack publication (renamed from Paddock.Finance to Bitdepth.dev). Shown on every blog page.
 SUBSTACK_URL = "https://substack.com/@bitdepthdev"
 NEWSLETTER_BOX = (
@@ -1304,6 +1329,8 @@ NEWSLETTER_BOX = (
 
 # Every post on the blog, newest first: (path, date, title, one line).
 BLOG_POSTS = [
+    (PRICE_ARTICLE_PATH, PRICE_ARTICLE_DATE, PRICE_ARTICLE_TITLE,
+     "330 output price changes over 1% across seven open models in 46 nights. The cheapest DeepSeek V4 Pro host changed 15 times."),
     (HOST_ARTICLE_PATH, HOST_ARTICLE_DATE, HOST_ARTICLE_TITLE,
      "Two hosts sell gpt-oss-120b at the same price. One matched our reference 96.0% of the time, the other 83.8%."),
     (AGENT_ARTICLE_PATH, AGENT_ARTICLE_DATE, AGENT_ARTICLE_TITLE,
@@ -1455,6 +1482,75 @@ def page_host_article(abs_base: str) -> str:
     return "".join(h)
 
 
+def page_price_article(abs_base: str) -> str:
+    """/blog/open-model-prices-move: how often open-model host prices moved, Oct 27 to Dec 13, 2026. A dated result."""
+    snaps, comps, n, up, down, nights_changed = PRICE_TOTALS
+    jm, jt, jd, j0, j1, jx = PRICE_JUMP
+    title = f"{n} price changes in {comps} nights | Bitdepth"
+    desc = (f"Across seven open models on OpenRouter, host output prices changed by more than 1% {n} times in {comps} nights. "
+            f"The cheapest DeepSeek V4 Pro host changed {PRICE_MODEL_ROWS[0][4]} times. As of {PRICE_ARTICLE_DATE}.")
+    url = f"{abs_base}/{PRICE_ARTICLE_PATH}"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": PRICE_ARTICLE_TITLE,
+                     "datePublished": PRICE_ARTICLE_DATE_ISO, "author": {"@type": "Organization", "name": "Bitdepth"},
+                     "publisher": {"@type": "Organization", "name": "Bitdepth"}, "mainEntityOfPage": url, "description": desc})
+    totals = _table(["What we counted", "Result"], [
+        ("Output price changes over 1%", str(n)),
+        ("Nights with at least one change", f"{nights_changed} of {comps}"),
+        ("Changes that went up", str(up)),
+        ("Changes that went down", str(down)),
+        ("Largest single rise", f"{jm} on {jt}: ${j0:.2f} to ${j1:.2f} per million output tokens on {jd} ({jx})"),
+    ])
+    per_model = _table(["Model", "Nights recorded", "Price changes over 1%", "Times the cheapest host changed"],
+                       [(lbl, str(k), str(c), str(f)) for lbl, _, k, c, f in PRICE_MODEL_ROWS])
+    never = [r[0] for r in PRICE_MODEL_ROWS if r[4] == 0]
+    by = {r[0]: r for r in PRICE_MODEL_ROWS}
+    h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
+         '<link rel="stylesheet" href="/assets/home.css">\n'
+         f'<script type="application/ld+json">{ld}</script>\n<div class="home">\n', nav("", "article")]
+    h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
+<h1>{escape(PRICE_ARTICLE_TITLE)}</h1>
+<p class="sub">The host that was cheapest when you set up your route may not be cheapest now.</p></div></div></section>
+<section class="hsec"><div class="wrap narrow"><article class="art">
+<p class="art-by">Bitdepth &middot; {PRICE_ARTICLE_DATE} &middot; price snapshots as of {PRICE_ARTICLE_DATE}</p>
+<p>In {comps} nights, OpenRouter hosts of seven open models changed their output price by more than 1% {n} times. {up} went up. {down} went down. Only one night had no change at all.</p>
+<p>People are arguing about price this month. One r/ClaudeAI thread says a new model costs more per task than the one it replaced. Another says each new release is less subsidized than the last. Both are about the big labs. On open-model hosts, prices move faster and in both directions.</p>
+<p>Every night we record the list price of every OpenRouter host for the seven open models we grade. Here is what {snaps} snapshots, Oct 27 to {PRICE_ARTICLE_DATE}, show. Each snapshot is compared with the one before it.</p>
+</article>
+{totals}
+<article class="art">
+<h2>Prices jump, both ways</h2>
+<p>Prices don't drift down smoothly. Two DeepSeek V4 Pro hosts, {escape(PRICE_ROUND_TRIPS[0][1])} and {escape(PRICE_ROUND_TRIPS[1][1])}, each rose 4x or more in one night and came back down within a week. Each did it twice in November. The {jx} rise on {jd} was one of those nights.</p>
+
+<h2>The cheapest host keeps changing</h2>
+<p>If you chose a host in October because it was cheapest, there is a good chance it isn't now.</p>
+</article>
+{per_model}
+<article class="art">
+<p>On DeepSeek V4 Pro the cheapest host changed {by["DeepSeek V4 Pro"][4]} times. On DeepSeek V4.1 Flash, {by["DeepSeek V4.1 Flash"][4]}. On gpt-oss-120b, {by["gpt-oss-120b"][4]}. On {", ".join(never[:-1])} and {never[-1]}, never in the nights we recorded.</p>
+<p>A price change is a good moment to recheck a host. We don't know why a price changes and we don't guess. But you should know whether the answer quality you got last month still holds.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li><b>List output prices on OpenRouter only.</b> Input prices, caching discounts and direct contracts are not in this count.</li>
+<li><b>A 1% threshold catches small changes too.</b> Not every change here moves a bill.</li>
+<li><b>Not every model ran every night.</b> DeepSeek V4.1 Flash joined on Nov 4, Mistral Large 4 on Nov 5, and GLM 5.3 Flash, Gemma 4 31B and MiMo V2.6 Pro on Nov 10. Mistral Large 4, GLM 5.3 Flash, Gemma 4 31B and MiMo V2.6 Pro ran two nights a week from Nov 12 to Dec 8. Each recorded night is compared with the one before it.</li>
+<li><b>Quality is a separate check.</b> This post counts prices. Our scores are on the <a href="/leaderboard">leaderboard</a>.</li>
+</ul>
+
+<h2>What to do</h2>
+<p>Treat host choice like a subscription you review, not a setting you forget. Our route lists rebuild every night: the hosts inside our reference, cheapest first. For DeepSeek V4 Pro it is <a href="/data/v1/routes/deepseek/deepseek-v4-pro.json">/data/v1/routes/deepseek/deepseek-v4-pro.json</a>. If you want the week's moves without checking yourself, the newsletter below sends them every week.</p>
+<p>If you want us to test your actual jobs on cheaper models, the first report is free. <a href="/sample-report">See a sample report.</a></p>
+<p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/runs">data/runs/&lt;date&gt;/endpoints.json</a> for every night from Oct 27 to {PRICE_ARTICLE_DATE}, counted with <code>probe/pricewatch.py</code>. Numbers only. Not a claim about why any price moved.</p>
+</article>
+{NEWSLETTER_BOX}
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+</div></section>
+""")
+    h.append(footer())
+    h.append("</div></body></html>\n")
+    return "".join(h)
+
+
 def page_blog(abs_base: str) -> str:
     """/blog: every post, newest first."""
     title = "Blog | Bitdepth"
@@ -1527,6 +1623,7 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             w(f"{ARTICLE_PATH}/index.html", page_article(abs_base))
             w(f"{AGENT_ARTICLE_PATH}/index.html", page_agent_article(abs_base))
             w(f"{HOST_ARTICLE_PATH}/index.html", page_host_article(abs_base))
+            w(f"{PRICE_ARTICLE_PATH}/index.html", page_price_article(abs_base))
             w("blog/index.html", page_blog(abs_base))
             og_home(out / "og" / "home.png")
             written.append(out / "og" / "home.png")
@@ -1560,7 +1657,7 @@ def sitemap(site: Path, data: dict[str, Any]) -> None:
     text = p.read_text() if p.exists() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     as_of = data["index"]["as_of"]
-    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
+    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/{PRICE_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
     add = "".join(f"  <url><loc>{u}</loc><lastmod>{as_of}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n"
                   for u in urls if f"<loc>{u}</loc>" not in text)
     text = text.replace(f"<loc>{SITE}/</loc><lastmod>", f"<loc>{SITE}/</loc><lastmod>{as_of}</lastmod><x>", 1)

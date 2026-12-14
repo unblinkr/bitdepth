@@ -175,7 +175,8 @@ def test_host_article_matches_the_nightly_files(tmp_path):
     oss = {e["tag"]: e for e in docs["openai/gpt-oss-120b"]["endpoints"]}
     for tag, price, score, state in site.HOST_PAIR:
         e = oss[tag]
-        assert (round(e["price_out_per_m"], 2), e["exact"], e["state"]) == (price, score, state)
+        # a host flagged after Dec 6 shows "untrusted" on rebuild; its graded state stays under graded_state
+        assert (round(e["price_out_per_m"], 2), e["exact"], e.get("graded_state", e["state"])) == (price, score, state)
     for _, model, n, lo, hi, cheap, pricey in site.HOST_ROWS:
         eps = [e for e in docs[model]["endpoints"]
                if e["nights"] >= 7 and e.get("price_out_per_m") is not None and e.get("exact") is not None]
@@ -202,3 +203,54 @@ def test_host_article_dec3_price():
     snap = json.loads((ROOT / "data" / "runs" / "2026-12-03" / "endpoints.json").read_text())
     e = [e for e in snap["models"]["deepseek-v4-pro"]["endpoints"] if e["tag"] == "baidu/fp8"][0]
     assert round(e["price_out"] * 1e6, 2) == 3.38
+
+
+def test_price_article_matches_the_nightly_files(tmp_path):
+    """Every number in the Dec 13 price post is recounted from data/runs/<date>/endpoints.json up to its as-of date."""
+    from datetime import date, timedelta
+    from probe import pricewatch
+    files = sorted(f for f in (ROOT / "data" / "runs").glob("*/endpoints.json")
+                   if f.parent.name <= site.PRICE_ARTICLE_AS_OF)
+    snaps = [json.loads(f.read_text()) for f in files]
+    w = pricewatch.watch(snaps)
+    snaps_n, comps, n, up, down, nights_changed = site.PRICE_TOTALS
+    assert (len(snaps), w["nights"], w["changes"], w["up"], w["down"]) == (snaps_n, comps, n, up, down)
+    assert snaps[0]["date"] == "2026-10-27" and snaps[-1]["date"] == site.PRICE_ARTICLE_AS_OF
+    # per-model counts, nights with a change, and the round trips, from one pass over the files
+    prev, changed_nights, per_model, hist = {}, set(), {}, {}
+    for i, s in enumerate(snaps):
+        for lab, m in s["models"].items():
+            for e in m["endpoints"]:
+                p, k = e.get("price_out"), (lab, e["tag"])
+                if not p:
+                    continue
+                hist.setdefault(k, []).append((s["date"], p))
+                if i > 0 and k in prev and abs(p - prev[k]) / prev[k] > pricewatch.THRESHOLD:
+                    changed_nights.add(s["date"])
+                    per_model[lab] = per_model.get(lab, 0) + 1
+                prev[k] = p
+    assert len(changed_nights) == nights_changed
+    for lbl, key, k, c, f in site.PRICE_MODEL_ROWS:
+        assert sum(1 for s in snaps if key in s["models"]) == k, lbl
+        assert per_model.get(key, 0) == c, lbl
+        assert w["cheapest_changed"].get(key, 0) == f, lbl
+    jm, jt, jd, j0, j1, jx = site.PRICE_JUMP
+    b = w["biggest_up"]
+    assert (b["model"], b["tag"], b["date"]) == ("deepseek-v4-pro", jt, "2026-11-10")
+    assert (round(b["from"], 2), round(b["to"], 2), f"{b['ratio']:.1f}x") == (j0, j1, jx)
+    for _, tag, rises in site.PRICE_ROUND_TRIPS:
+        h = hist[("deepseek-v4-pro", tag)]
+        for d in rises:
+            i = [x[0] for x in h].index(d)
+            base, d0 = h[i - 1][1], date.fromisoformat(d)
+            assert h[i][1] >= 4 * base
+            assert any(x[1] <= 1.5 * base for x in h[i + 1:] if date.fromisoformat(x[0]) - d0 <= timedelta(days=7))
+    data = site.load(DATA)
+    site.build(data, tmp_path, "", False, site.SITE, home=True)
+    page = (tmp_path / site.PRICE_ARTICLE_PATH / "index.html").read_text()
+    assert '<link rel="canonical" href="https://bitdepth.dev/blog/open-model-prices-move">' in page
+    assert "330 times" in page and "156 went up" in page and "174 went down" in page and "45 of 46" in page
+    assert "$0.44 to $3.38" in page and "changed 15 times" in page
+    assert "—" not in page and site.SUBSTACK_URL in page
+    blog = (tmp_path / "blog" / "index.html").read_text()
+    assert blog.index(site.PRICE_ARTICLE_PATH) < blog.index(site.HOST_ARTICLE_PATH)
