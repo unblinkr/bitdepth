@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bitdepth Method</title>
-<meta name="description" content="How a Bitdepth grade is made: unit, nightly procedure, reference rule, noise floor, rubric v0, publication policy.">
+<meta name="description" content="How a Bitdepth grade is made: unit, nightly procedure, reference rule, noise floor, rubric v1.1, rating definitions, publication policy.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://bitdepth.dev/method">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bitdepth">
 <meta property="og:url" content="https://bitdepth.dev/method">
 <meta property="og:title" content="Bitdepth Method">
-<meta property="og:description" content="How a Bitdepth grade is made: unit, nightly procedure, reference rule, noise floor, rubric v0, publication policy.">
+<meta property="og:description" content="How a Bitdepth grade is made: unit, nightly procedure, reference rule, noise floor, rubric v1.1, rating definitions, publication policy.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Bitdepth Method">
-<meta name="twitter:description" content="How a Bitdepth grade is made: unit, nightly procedure, reference rule, noise floor, rubric v0, publication policy.">
+<meta name="twitter:description" content="How a Bitdepth grade is made: unit, nightly procedure, reference rule, noise floor, rubric v1.1, rating definitions, publication policy.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,8 +101,29 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
     <h1>How an endpoint gets a grade</h1>
     <p>This page does not change to sell anything. Every grade on any Bitdepth surface is produced by the procedure below, and the procedure is versioned; the version prints with every grade.</p>
     <div class="toc">
-      <a href="#unit">The unit</a><a href="#procedure">What runs every night</a><a href="#rubric">Rubric</a><a href="#difference">How a difference is decided</a><a href="#example">Worked example</a><a href="#declared">Declared versus measured</a><a href="#limits">What a grade does not measure</a><a href="#status">Provisional and final</a><a href="#policy">Publication policy</a><a href="#where">What is published where</a>
+      <a href="#definitions">What each letter means</a><a href="#unit">The unit</a><a href="#procedure">What runs every night</a><a href="#rubric">Rubric</a><a href="#difference">How a difference is decided</a><a href="#example">Worked example</a><a href="#declared">Declared versus measured</a><a href="#limits">What a grade does not measure</a><a href="#status">Provisional and final</a><a href="#policy">Publication policy</a><a href="#where">What is published where</a><a href="#changelog">Versions and changes</a>
     </div>
+  </div>
+</section>
+
+<section class="band" id="definitions">
+  <div class="wrap narrow">
+    <h2>What each letter means</h2>
+    <p class="muted">One sentence per letter. The rubric below gives the exact thresholds; the letter is the lowest of four columns.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Letter</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td class="g">A</td><td>The endpoint's output matches the reference within noise every night, its task accuracy is not measurably below the best endpoint for the model, its precision is declared, and it almost never fails.</td></tr>
+          <tr><td class="g">B</td><td>Close to the reference, with one column short of A by a small, measured margin, most often an undeclared precision or a few points of accuracy.</td></tr>
+          <tr><td class="g">C</td><td>A measurable departure: accuracy clearly below the best endpoint, output outside the noise floor on some nights, a precision label that changed, or errors on 3% or more of requests.</td></tr>
+          <tr><td class="g">D</td><td>A material departure: accuracy far below the best endpoint, output outside the noise floor on most nights, or errors on 10% or more of requests.</td></tr>
+          <tr><td class="g">U</td><td>Unrated: too few measured nights in the window to give a letter.</td></tr>
+          <tr><td class="g">Pending</td><td>Rated, and held during the provider notice period before publication.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Every rating that is not A carries the conditions that hold it where it is, one line per column at the final letter, in the manner of an agency's upgrade factors. These are facts about the measurement, not advice on running an endpoint, and Bitdepth sells no service to the endpoints it rates.</p>
   </div>
 </section>
 
@@ -137,17 +158,17 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
 
 <section class="band" id="rubric" style="padding-top:0">
   <div class="wrap narrow">
-    <div class="eyebrow">Rubric v0</div>
+    <div class="eyebrow">Rubric v1.1</div>
     <h2>Four columns, lowest wins, reason printed</h2>
-    <p class="muted">One grade per model, endpoint and window (7 nights by default). M: match on the model's stable families. T: task accuracy, as points below the best endpoint for that model in the window. D: declared precision present and unchanged. R: reliability. Latency class and price are shown, not graded. All four column values print with the letter.</p>
+    <p class="muted">One grade per model, endpoint and window (7 nights by default). M: match on the model's stable families. T: task accuracy, pooled over the window, as points below the best endpoint for that model, read against its own noise. D: declared precision present and unchanged. R: reliability. Latency class and price are shown, not graded. All four column values print with the letter.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Grade</th><th>M: match against reference</th><th>T: task accuracy</th><th>D: declared precision</th><th>R: reliability</th></tr></thead>
         <tbody>
-          <tr><td class="g">A</td><td>Within the noise floor every night of the window</td><td>Within 2 points of the best endpoint</td><td>Present and unchanged</td><td>Errors under 1%, truncation under 2%, misrouted 0</td></tr>
-          <tr><td class="g">B</td><td>Within the noise floor every night</td><td>Within 5 points</td><td>Present or absent, unchanged</td><td>Errors under 3%</td></tr>
-          <tr><td class="g">C</td><td>Outside the floor on 1 to 3 nights of 7</td><td>5 to 10 points below</td><td>Changed during the window, dated</td><td>Errors 3% to under 10%</td></tr>
-          <tr><td class="g">D</td><td>Outside the floor on 4 or more nights of 7</td><td>More than 10 points below</td><td></td><td>Errors at or above 10%</td></tr>
+          <tr><td class="g">A</td><td>Within the noise floor every night of the window</td><td>Not measurably below the best endpoint: within two standard errors of the difference, and at least 2 points</td><td>Present and unchanged</td><td>Errors under 1%, truncation under 2%, misrouted 0</td></tr>
+          <tr><td class="g">B</td><td>Within the noise floor every night</td><td>Within that allowance plus 3 points</td><td>Present or absent, unchanged</td><td>Errors under 3%</td></tr>
+          <tr><td class="g">C</td><td>Outside the floor on 1 to 3 nights of 7</td><td>Within the allowance plus 8 points</td><td>Changed during the window, dated</td><td>Errors 3% to under 10%</td></tr>
+          <tr><td class="g">D</td><td>Outside the floor on 4 or more nights of 7</td><td>Further below</td><td></td><td>Errors at or above 10%</td></tr>
           <tr><td class="g">U</td><td colspan="4">Unrated: fewer than 7 nights, endpoint absent on 3 or more nights, or the model had no reference on more than 20% of prompts</td></tr>
         </tbody>
       </table>
@@ -225,6 +246,23 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
       <li><b>The archive</b> keeps every nightly input unchanged, with a hashed, timestamped manifest per night.</li>
     </ul>
     <p class="muted" style="margin-top:18px">Numbers against a stated reference. Not a claim about intent. Nothing on this site describes why any provider serves the way it does.</p>
+  </div>
+</section>
+
+<section class="band" id="changelog">
+  <div class="wrap narrow">
+    <h2>Versions and changes</h2>
+    <p class="muted">Every change to the method is dated here. A rating prints the version it was made under.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Version</th><th>From</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td class="g">v1.1</td><td>2026-12-15</td><td>Task accuracy is pooled over the window and read against its own noise. With about 150 graded prompts per endpoint, two equally good endpoints can differ by several points by chance, so the fixed 2-point line for A sat inside the noise. A now means not measurably below the best endpoint: within two standard errors of the difference, at least 2 points. B, C and D sit 3 and 8 points beyond that allowance. Every rating now lists what would change its letter.</td></tr>
+          <tr><td class="g">v1</td><td>2026-12-09</td><td>Every model every night. A deep pass on Sundays (48 fixed and 12 fresh prompts) and a pulse pass on other nights (10 fixed and 5 fresh). The needle passage is about 600 words. Letters introduced, provisional.</td></tr>
+          <tr><td class="g">v0</td><td>2026-11</td><td>120 fixed and 24 fresh prompts every night, a needle passage of about 2,500 words. Match and drift reported; no letters.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
