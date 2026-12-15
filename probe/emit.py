@@ -60,7 +60,7 @@ FLOOR_EXEMPT: dict[str, frozenset[str]] = {
     "deepseek/deepseek-v4.1-flash-1017": frozenset({"digitalocean"}),
 }
 STALE_DAYS = 3
-# Letters follow rubric v0 on the method page with method v1 probes. Provisional until the
+# Letters follow rubric v1.1, rating definitions on the method page with method v1 probes. Provisional until the
 # thresholds are calibrated on a full v1 window and the method page says so.
 GRADE_STATUS = "provisional"
 # Publication policy: providers receive their letters five business days before they publish.
