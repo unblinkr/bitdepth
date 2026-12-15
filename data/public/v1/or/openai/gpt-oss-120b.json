@@ -11,11 +11,12 @@
     "exact"
   ],
   "state_rule": "outside when self-agreement exceeds agreement with the reference by more than 15 points, or when the endpoint's mean on the model's first primary column is more than 8 points below the median of endpoints with 7+ nights; no_data under 7 nights; stale when the data is more than 3 days old.",
-  "grade_rule": "Four columns over the last 7 measured nights, lowest wins: M match on stable families within the noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy within 2 points of the best endpoint for A, 5 for B, 10 for C; D declared precision present and unchanged for A, absent for B, changed for C; R errors under 1% for A, 3% for B, 10% for C. U when the window is short.",
+  "grade_rule": "Four columns over the last 7 measured nights, lowest wins: M match on stable families within the noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy not measurably below the best endpoint for A (within two standard errors of the difference, at least 2 points), within that allowance plus 3 for B, plus 8 for C; D declared precision present and unchanged for A, absent for B, changed for C; R errors under 1% for A, 3% for B, 10% for C. U when the window is short.",
+  "grade_method": "v1.1",
   "grade_status": "provisional",
   "grade_distribution": [
     {
-      "grade": "B",
+      "grade": "A",
       "price_out_per_m": 0.15
     },
     {
@@ -27,7 +28,7 @@
       "price_out_per_m": 0.17
     },
     {
-      "grade": "C",
+      "grade": "B",
       "price_out_per_m": 0.225
     },
     {
@@ -47,11 +48,11 @@
       "price_out_per_m": 0.5
     },
     {
-      "grade": "B",
+      "grade": "A",
       "price_out_per_m": 0.5
     },
     {
-      "grade": "B",
+      "grade": "A",
       "price_out_per_m": 0.6
     },
     {
@@ -63,7 +64,7 @@
       "price_out_per_m": 0.6
     },
     {
-      "grade": "C",
+      "grade": "B",
       "price_out_per_m": 0.7
     },
     {
@@ -83,7 +84,7 @@
       "price_out_per_m": 0.75
     },
     {
-      "grade": "C",
+      "grade": "B",
       "price_out_per_m": 0.95
     }
   ],
@@ -125,6 +126,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -350,6 +352,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: delisted 2026-11-16",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -443,6 +446,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -576,6 +580,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: delisted 2026-11-16",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -625,6 +630,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: delisted 2026-11-05",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -694,6 +700,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -919,6 +926,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -1144,6 +1152,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: delisted 2026-11-23",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -1277,6 +1286,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -1502,6 +1512,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: delisted 2026-11-21",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -1627,6 +1638,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -1852,6 +1864,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -2077,6 +2090,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -2302,6 +2316,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: delisted 2026-11-04",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -2367,6 +2382,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-05",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -2548,6 +2564,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -2773,6 +2790,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -2998,6 +3016,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -3223,6 +3242,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -3448,6 +3468,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-09",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -3613,6 +3634,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -3838,6 +3860,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -4043,6 +4066,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -4232,6 +4256,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -4457,6 +4482,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: open incident: Phala 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -4542,6 +4568,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -4767,6 +4794,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -4992,6 +5020,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: open incident: Novita 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -5053,6 +5082,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-09",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {
@@ -5250,6 +5280,7 @@
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
       "grade_window": [
         "2026-12-09",
         "2026-12-15"
@@ -5475,6 +5506,7 @@
       "grade": "U",
       "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-11-29",
+      "grade_what_would_change": [],
       "grade_window": null,
       "nightly_exact": [
         {

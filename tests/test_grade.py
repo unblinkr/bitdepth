@@ -69,3 +69,29 @@ def test_emit_holds_named_letters_until_public_date():
     assert held["grade_distribution"] == [{"grade": "B", "price_out_per_m": 2.0}]
     live = emit.model_doc(m, prices, emit.GRADES_PUBLIC_FROM, 9, emit.GRADES_PUBLIC_FROM)
     assert live["endpoints"][0]["grade"] == "B"
+
+
+def test_t_allowance_reads_the_gap_against_noise():
+    from probe.grade import t_allowance, _letter_t
+    # 150 graded prompts each at about 90%: two standard errors of the difference is near 7 points
+    allow = t_allowance(92.0, 150, 89.0, 150)
+    assert 6.0 < allow < 7.5
+    assert _letter_t(3.0, allow) == "A"
+    assert _letter_t(allow + 2.0, allow) == "B"
+    assert _letter_t(allow + 6.0, allow) == "C"
+    assert _letter_t(allow + 9.0, allow) == "D"
+    # never below 2 points, even with large samples
+    assert t_allowance(99.0, 100000, 99.0, 100000) == 2.0
+
+
+def test_what_would_change_names_the_binding_columns_only():
+    from probe.grade import what_would_change
+    rating = {"grade": "B", "columns": {
+        "M": {"letter": "A", "nights_outside": 0, "nights": 7},
+        "T": {"letter": "A", "task_pct": 90.0, "points_below_best": 1.0, "allowance": 6.5, "graded_prompts": 150},
+        "D": {"letter": "B", "declared": None, "changed": False},
+        "R": {"letter": "A", "error_pct": 0.0, "truncation_pct": 0.0, "misrouted": 0}}}
+    lines = what_would_change(rating)
+    assert len(lines) == 1 and lines[0].startswith("Declared precision: not declared")
+    assert what_would_change({"grade": "A", "columns": rating["columns"]}) == []
+    assert "—" not in " ".join(lines)

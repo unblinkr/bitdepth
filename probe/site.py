@@ -598,11 +598,22 @@ def cite(url: str, as_of: str) -> str:
     return f'<p class="cite">Cite: Bitdepth &middot; {escape(url.replace("https://", ""))} &middot; as of {_md(as_of)}, {as_of[:4]}</p>'
 
 
+def grade_cell(e: dict[str, Any]) -> str:
+    """The letter, with what would change it on hover; Pending during the provider notice period."""
+    g = e.get("grade")
+    if g in (None, "U"):
+        return '<span class="muted" title="Too few measured nights for a letter">U</span>'
+    if g == "pending":
+        return '<span class="muted" title="Rated, held during the provider notice period">Pending</span>'
+    tip = " ".join(e.get("grade_what_would_change") or []) or e.get("grade_reason") or ""
+    return f'<b title="{escape(tip)}">{escape(g)}</b>'
+
+
 def table(m: dict[str, Any], limit: int | None = None) -> str:
     r = rows(m)
     pc = primary(m)
     pc_label = {"exact": "Exact match", "string": "String match"}.get(pc, pc)
-    head_ = (f'<thead><tr><th class="n">#</th><th>Endpoint</th><th>Declared</th><th class="r">{pc_label}</th>'
+    head_ = (f'<thead><tr><th class="n">#</th><th>Endpoint</th><th><a href="/method#definitions">Rating</a></th><th>Declared</th><th class="r">{pc_label}</th>'
              f'<th class="r">Self-agree</th><th class="r">Nights</th><th>Drift</th><th class="r">$ in / out per M</th>'
              f'<th class="r">Quality-adjusted</th><th>State</th></tr></thead>')
     body = []
@@ -617,6 +628,7 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
             label += f", not listed since {_md(gone)}"
         changed = ' <span class="chg" title="Declared quantization changed during the period">changed</span>' if e.get("declared_changed") else ""
         return (f'<tr class="s-{st}"><td class="n">{rank}</td><td class="ep">{escape(e["tag"])}</td>'
+                f'<td>{grade_cell(e)}</td>'
                 f'<td>{escape(e.get("declared_quant") or "unknown")}{changed}</td>'
                 f'<td class="r">{pct(agreement(m, e))}</td><td class="r">{pct(e.get("self_agree"))}</td>'
                 f'<td class="r">{e.get("nights") or 0}</td><td>{drift_word(e)}</td>'
@@ -628,10 +640,10 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
         body.append(tr(e, str(i)))
     if limit is None:
         if r["first"]:
-            body.append(f'<tr class="div"><td colspan="10">First look: fewer than {MIN_NIGHTS} nights, not ranked</td></tr>')
+            body.append(f'<tr class="div"><td colspan="11">First look: fewer than {MIN_NIGHTS} nights, not ranked</td></tr>')
             body.extend(tr(e, "") for e in r["first"])
         if r["outside"]:
-            body.append('<tr class="div out"><td colspan="10">Outside the reference</td></tr>')
+            body.append('<tr class="div out"><td colspan="11">Outside the reference</td></tr>')
             body.extend(tr(e, "") for e in r["outside"])
     return f'<div class="tw"><table class="board">{head_}<tbody>{"".join(body)}</tbody></table></div>'
 

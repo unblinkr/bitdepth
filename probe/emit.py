@@ -154,6 +154,7 @@ def endpoint_row(e: dict[str, Any], prices: dict[str, tuple[float, float]], as_o
         "grade": (e.get("rating") or {}).get("grade", "U"),
         "grade_columns": (e.get("rating") or {}).get("columns"),
         "grade_reason": (e.get("rating") or {}).get("reason", "not rated"),
+        "grade_what_would_change": (e.get("rating") or {}).get("what_would_change") or [],
         "grade_window": (e.get("rating") or {}).get("window"),
         "nightly_exact": [{"date": d, "exact": v} for d, v in sorted(nightly.items())],
     }
@@ -172,6 +173,7 @@ def apply_trust(slug: str, rows: list[dict[str, Any]], data_dir: Path, runs_dir:
             r["graded_grade"] = r.get("grade")
             r["grade"] = "U"
             r["grade_reason"] = f"not rated while flagged: {why}"
+            r["grade_what_would_change"] = []
             r["trust_reason"] = why
             r["trust_source_url"] = trust_mod.source_url(why, slug)
     return [{"tag": t, "reason": why, "source_url": trust_mod.source_url(why, slug)} for t, why in sorted(flags.items())]
@@ -189,6 +191,7 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
             if r["state"] in ("within", "outside"):
                 r["state"] = "no_data"
             r["grade"], r["grade_columns"], r["grade_reason"] = "U", None, "first look: providers notified before rating"
+            r["grade_what_would_change"] = []
     untrusted = apply_trust(m["slug"], rows, *trust_dirs) if trust_dirs else []
     # Unnamed letters and prices, sorted by price, for charts that name no endpoint.
     distribution = sorted(({"grade": r["grade"], "price_out_per_m": r["price_out_per_m"]} for r in rows
@@ -198,6 +201,7 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
         for r in rows:
             if r.get("grade") in ("A", "B", "C", "D"):
                 r["grade"], r["grade_columns"], r["grade_reason"] = "pending", None, "provider notice period"
+                r["grade_what_would_change"] = []
                 r["grade_publishes_on"] = GRADES_PUBLIC_FROM
     return {
         "schema": SCHEMA,
@@ -211,6 +215,7 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
         "primary_columns": primary_columns(m["slug"], fams),
         "state_rule": STATE_RULE,
         "grade_rule": GRADE_RULE,
+        "grade_method": "v1.1",
         "grade_status": GRADE_STATUS,
         "grade_distribution": distribution,
         "noise_floor": {f: (fams.get(f) or {}).get("noise_floor") for f in FAMILIES},

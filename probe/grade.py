@@ -5,8 +5,11 @@ Four columns, lowest wins, reason printed:
   A night is within noise when every stable family's match is at or above 100 minus that
   family's 75th percentile of night-to-night self-disagreement. A/B: within every night of
   the window; C: outside on 1 to 3 nights; D: outside on 4 or more.
-- T, task accuracy against the answer keys, as points below the best endpoint of the model
-  in the window. A: within 2; B: within 5; C: 5 to 10; D: more than 10.
+- T, task accuracy against the answer keys, pooled over the window, as points below the best
+  endpoint of the model. The gap is read against its own noise: the allowance is two standard
+  errors of the difference between the two accuracies (at least 2 points). A: within the
+  allowance (not measurably below the best); B: within the allowance plus 3; C: plus 8;
+  D: further. Method v1.1, from 2026-12-15.
 - D, declared precision. A: present and unchanged; B: absent and unchanged; C: changed.
 - R, reliability. A: errors under 1%, truncation under 2%, misrouted 0; B: errors under 3%;
   C: 3% to under 10%; D: 10% or more.
@@ -33,8 +36,9 @@ WINDOW = 7
 ORDER = "ABCDU"
 GRADE_RULE = (
     "Four columns over the last 7 measured nights, lowest wins: M match on stable families within the "
-    "noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy within 2 points "
-    "of the best endpoint for A, 5 for B, 10 for C; D declared precision present and unchanged for A, "
+    "noise floor every night (C if outside on 1 to 3, D on 4 or more); T task accuracy not measurably "
+    "below the best endpoint for A (within two standard errors of the difference, at least 2 points), "
+    "within that allowance plus 3 for B, plus 8 for C; D declared precision present and unchanged for A, "
     "absent for B, changed for C; R errors under 1% for A, 3% for B, 10% for C. U when the window is short."
 )
 
@@ -70,6 +74,8 @@ def night_figures(
         "match": {f: _pct(m_hit[f], m_n[f]) for f in FAMILIES},
         "match_n": {f: m_n[f] for f in FAMILIES},
         "task": _pct(t_hit, t_n),
+        "task_hit": t_hit,
+        "task_n": t_n,
         "rows": len(mine),
         "errors": sum(1 for r in mine if r["status"] == "error"),
         "misrouted": sum(1 for r in mine if r["status"] == "misrouted"),
@@ -93,14 +99,27 @@ def within_floor(match: float | None, n: int, floor: float) -> bool:
     return match >= 100.0 - max(floor, one_prompt) - 1e-9
 
 
-def _letter_t(gap: float | None) -> str:
+T_MIN_ALLOWANCE = 2.0
+T_STEPS = (3.0, 8.0)
+
+
+def t_allowance(p_best: float, n_best: int, p: float, n: int) -> float:
+    """Two standard errors of the difference between two accuracies, in points, at least 2."""
+    if not n_best or not n:
+        return T_MIN_ALLOWANCE
+    a, b = p_best / 100.0, p / 100.0
+    se = (a * (1 - a) / n_best + b * (1 - b) / n) ** 0.5
+    return max(T_MIN_ALLOWANCE, round(200.0 * se, 1))
+
+
+def _letter_t(gap: float | None, allowance: float = T_MIN_ALLOWANCE) -> str:
     if gap is None:
         return "U"
-    if gap <= 2:
+    if gap <= allowance:
         return "A"
-    if gap <= 5:
+    if gap <= allowance + T_STEPS[0]:
         return "B"
-    if gap <= 10:
+    if gap <= allowance + T_STEPS[1]:
         return "C"
     return "D"
 
@@ -113,6 +132,39 @@ def _letter_r(err: float, trunc: float, misrouted: int) -> str:
     if err < 10:
         return "C"
     return "D"
+
+
+def what_would_change(rating: dict[str, Any]) -> list[str]:
+    """The conditions that hold the letter where it is, one line per column at the final letter.
+
+    Facts about the measurement, in the manner of an agency's upgrade factors. Not advice on
+    how to run an endpoint."""
+    cols = rating.get("columns")
+    final = rating.get("grade")
+    if not cols or final in (None, "U", "A"):
+        return []
+    lines = []
+    m, t, d, r = cols["M"], cols["T"], cols["D"], cols["R"]
+    if m["letter"] == final:
+        lines.append(f"Match: outside the noise floor on {m['nights_outside']} of {m['nights']} nights. "
+                     "This column rates A when every night in the window is within the floor.")
+    if t["letter"] == final and t.get("points_below_best") is not None:
+        need = t.get("allowance", T_MIN_ALLOWANCE)
+        lines.append(f"Task accuracy: {t['task_pct']}% on {t.get('graded_prompts') or 'the'} graded prompts, "
+                     f"{t['points_below_best']} points below the best endpoint. "
+                     f"This column rates A within {need} points.")
+    if d["letter"] == final:
+        if d["changed"]:
+            lines.append("Declared precision: changed during the window. This column rates A after a full "
+                         "window with one declared precision.")
+        else:
+            lines.append("Declared precision: not declared on OpenRouter. This column rates A when a "
+                         "precision is declared and stays the same for the window.")
+    if r["letter"] == final:
+        lines.append(f"Reliability: errors {r['error_pct']}%, truncation {r['truncation_pct']}%, misrouted "
+                     f"{r['misrouted']}. This column rates A with errors under 1%, truncation under 2% "
+                     "and nothing misrouted.")
+    return lines
 
 
 def rate_model(
@@ -136,10 +188,18 @@ def rate_model(
     no_ref_high = any(v > 0.2 for v in no_ref_share.values())
 
     task_mean: dict[str, float | None] = {}
+    task_n: dict[str, int] = {}
     for t in tags:
-        vals = [per_night[d][t]["task"] for d in window_dates if t in per_night.get(d, {}) and per_night[d][t]["task"] is not None]
-        task_mean[t] = round(sum(vals) / len(vals), 1) if vals else None
-    best = max((v for v in task_mean.values() if v is not None), default=None)
+        nights = [per_night[d][t] for d in window_dates if t in per_night.get(d, {})]
+        hit = sum(x.get("task_hit", 0) for x in nights)
+        n = sum(x.get("task_n", 0) for x in nights)
+        if n:
+            task_mean[t], task_n[t] = round(100.0 * hit / n, 1), n
+        else:  # figures from before method v1.1 carry only the nightly percentage
+            vals = [x["task"] for x in nights if x["task"] is not None]
+            task_mean[t], task_n[t] = (round(sum(vals) / len(vals), 1) if vals else None), 0
+    best_tag = max((t for t in tags if task_mean[t] is not None), key=lambda t: task_mean[t], default=None)
+    best = task_mean[best_tag] if best_tag else None
 
     out: dict[str, dict[str, Any]] = {}
     for t in tags:
@@ -159,7 +219,9 @@ def rate_model(
                 outside += 1
         m = "A" if outside == 0 else ("C" if outside <= 3 else "D")
         gap = round(best - task_mean[t], 1) if best is not None and task_mean[t] is not None else None
-        tl = _letter_t(gap)
+        allow = (t_allowance(best, task_n[best_tag], task_mean[t], task_n[t])
+                 if gap is not None else T_MIN_ALLOWANCE)
+        tl = _letter_t(gap, allow)
         labels = [declared.get(d, {}).get(t) for d in present]
         changed = len(set(labels)) > 1
         known = any(x and x != "unknown" for x in labels)
@@ -176,7 +238,7 @@ def rate_model(
         if m != "A":
             reasons.append(f"match outside the floor on {outside} of {len(present)} nights")
         if tl not in ("A", "U"):
-            reasons.append(f"task accuracy {gap} points below the best endpoint")
+            reasons.append(f"task accuracy {gap} points below the best endpoint (noise allowance {allow})")
         if dl == "B":
             reasons.append("declared precision absent")
         if dl == "C":
@@ -187,11 +249,13 @@ def rate_model(
             "grade": final,
             "columns": {
                 "M": {"letter": m, "nights_outside": outside, "nights": len(present)},
-                "T": {"letter": tl, "task_pct": task_mean[t], "points_below_best": gap},
+                "T": {"letter": tl, "task_pct": task_mean[t], "points_below_best": gap,
+                      "allowance": allow, "graded_prompts": task_n[t]},
                 "D": {"letter": dl, "declared": labels[-1] if labels else None, "changed": changed},
                 "R": {"letter": rl, "error_pct": round(err, 2), "truncation_pct": round(trunc, 2), "misrouted": mis},
             },
             "reason": "; ".join(reasons) if reasons else "all columns A",
             "window": [window_dates[0], window_dates[-1]],
         }
+        out[t]["what_would_change"] = what_would_change(out[t])
     return out
