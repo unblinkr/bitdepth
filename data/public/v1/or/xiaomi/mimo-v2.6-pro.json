@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "xiaomi/mimo-v2.6-pro",
   "label": "mimo-v2.6-pro",
-  "as_of": "2026-12-15",
-  "nights": 49,
+  "as_of": "2026-12-16",
+  "nights": 50,
   "endpoint_count": 5,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -26,13 +26,13 @@
     },
     {
       "grade": "A",
-      "price_out_per_m": 5.28
+      "price_out_per_m": 4.752
     }
   ],
   "noise_floor": {
-    "math": 67.9,
+    "math": 68.1,
     "json": 100.0,
-    "string": 84.8,
+    "string": 85.1,
     "needle": 100.0,
     "echo": 100.0
   },
@@ -47,30 +47,30 @@
       "provider_slug": "primalabs",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 18,
-      "exact": 95.6,
-      "exact_sd": 3.2,
-      "string": 64.6,
-      "self_agree": 89.1,
+      "nights": 19,
+      "exact": 95.9,
+      "exact_sd": 3.3,
+      "string": 64.7,
+      "self_agree": 89.2,
       "families": {
-        "math": 83.0,
+        "math": 84.0,
         "json": 100.0,
-        "string": 64.6,
+        "string": 64.7,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -0.6,
+      "movement": 2.8,
       "movement_flag": false,
-      "price_in_per_m": 2.64,
-      "price_out_per_m": 5.28,
+      "price_in_per_m": 2.376,
+      "price_out_per_m": 4.752,
       "state": "within",
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-09",
-        "2026-12-15"
+        "2026-12-10",
+        "2026-12-16"
       ],
       "nightly_exact": [
         {
@@ -144,111 +144,9 @@
         {
           "date": "2026-12-15",
           "exact": 100.0
-        }
-      ],
-      "grade_publishes_on": "2099-01-01"
-    },
-    {
-      "tag": "xiaomi/fp8",
-      "provider_slug": "xiaomi",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 18,
-      "exact": 94.8,
-      "exact_sd": 3.2,
-      "string": 72.2,
-      "self_agree": 88.1,
-      "families": {
-        "math": 83.1,
-        "json": 100.0,
-        "string": 72.2,
-        "needle": 100.0,
-        "echo": 100.0
-      },
-      "movement": 2.1,
-      "movement_flag": false,
-      "price_in_per_m": 0.435,
-      "price_out_per_m": 0.87,
-      "state": "within",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-09",
-        "2026-12-15"
-      ],
-      "nightly_exact": [
-        {
-          "date": "2026-11-10",
-          "exact": 91.3
         },
         {
-          "date": "2026-11-11",
-          "exact": null
-        },
-        {
-          "date": "2026-11-12",
-          "exact": 97.1
-        },
-        {
-          "date": "2026-11-14",
-          "exact": 96.8
-        },
-        {
-          "date": "2026-11-16",
-          "exact": 94.9
-        },
-        {
-          "date": "2026-11-19",
-          "exact": 95.8
-        },
-        {
-          "date": "2026-11-23",
-          "exact": 89.2
-        },
-        {
-          "date": "2026-11-26",
-          "exact": 92.0
-        },
-        {
-          "date": "2026-11-30",
-          "exact": null
-        },
-        {
-          "date": "2026-12-03",
-          "exact": 95.7
-        },
-        {
-          "date": "2026-12-07",
-          "exact": 93.4
-        },
-        {
-          "date": "2026-12-09",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-10",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-11",
-          "exact": 92.9
-        },
-        {
-          "date": "2026-12-12",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-13",
-          "exact": 91.5
-        },
-        {
-          "date": "2026-12-14",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "exact": 100.0
         }
       ],
@@ -259,19 +157,19 @@
       "provider_slug": "deepinfra",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 18,
-      "exact": 94.7,
-      "exact_sd": 3.3,
-      "string": 72.3,
-      "self_agree": 87.2,
+      "nights": 19,
+      "exact": 95.0,
+      "exact_sd": 3.4,
+      "string": 72.0,
+      "self_agree": 87.3,
       "families": {
-        "math": 77.9,
+        "math": 79.2,
         "json": 100.0,
-        "string": 72.3,
+        "string": 72.0,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": 4.7,
+      "movement": 5.3,
       "movement_flag": false,
       "price_in_per_m": 0.387,
       "price_out_per_m": 0.783,
@@ -281,8 +179,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-09",
-        "2026-12-15"
+        "2026-12-10",
+        "2026-12-16"
       ],
       "nightly_exact": [
         {
@@ -356,6 +254,120 @@
         {
           "date": "2026-12-15",
           "exact": 93.3
+        },
+        {
+          "date": "2026-12-16",
+          "exact": 100.0
+        }
+      ],
+      "grade_publishes_on": "2099-01-01"
+    },
+    {
+      "tag": "xiaomi/fp8",
+      "provider_slug": "xiaomi",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 19,
+      "exact": 94.7,
+      "exact_sd": 3.1,
+      "string": 71.8,
+      "self_agree": 88.2,
+      "families": {
+        "math": 82.1,
+        "json": 100.0,
+        "string": 71.8,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": 2.6,
+      "movement_flag": false,
+      "price_in_per_m": 0.435,
+      "price_out_per_m": 0.87,
+      "state": "within",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-10",
+        "2026-12-16"
+      ],
+      "nightly_exact": [
+        {
+          "date": "2026-11-10",
+          "exact": 91.3
+        },
+        {
+          "date": "2026-11-11",
+          "exact": null
+        },
+        {
+          "date": "2026-11-12",
+          "exact": 97.1
+        },
+        {
+          "date": "2026-11-14",
+          "exact": 96.8
+        },
+        {
+          "date": "2026-11-16",
+          "exact": 94.9
+        },
+        {
+          "date": "2026-11-19",
+          "exact": 95.8
+        },
+        {
+          "date": "2026-11-23",
+          "exact": 89.2
+        },
+        {
+          "date": "2026-11-26",
+          "exact": 92.0
+        },
+        {
+          "date": "2026-11-30",
+          "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 95.7
+        },
+        {
+          "date": "2026-12-07",
+          "exact": 93.4
+        },
+        {
+          "date": "2026-12-09",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-10",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-11",
+          "exact": 92.9
+        },
+        {
+          "date": "2026-12-12",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-13",
+          "exact": 91.5
+        },
+        {
+          "date": "2026-12-14",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-15",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-16",
+          "exact": 92.9
         }
       ],
       "grade_publishes_on": "2099-01-01"
