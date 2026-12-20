@@ -1,272 +1,160 @@
 {
  "schema": "bitdepth.changes.v1",
- "as_of": "2026-12-19",
+ "as_of": "2026-12-20",
  "baseline": false,
- "count": 33,
+ "count": 19,
  "changes": [
   {
-   "model": "deepseek/deepseek-v4-pro",
-   "label": "deepseek-v4-pro",
-   "tag": "relace/fp4",
-   "field": "price_in_per_m",
-   "from": 0.8882,
-   "to": 0.8812
-  },
-  {
-   "model": "deepseek/deepseek-v4-pro",
-   "label": "deepseek-v4-pro",
-   "tag": "streamlake/fp8",
-   "field": "price_in_per_m",
-   "from": 0.8982,
-   "to": 0.8912
-  },
-  {
-   "model": "deepseek/deepseek-v4-pro",
-   "label": "deepseek-v4-pro",
-   "tag": "streamlake/fp8",
-   "field": "price_out_per_m",
-   "from": 1.7964,
-   "to": 1.7825
-  },
-  {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "baseten",
    "field": "price_in_per_m",
-   "from": 0.231,
-   "to": 0.3
+   "from": 0.3,
+   "to": 0.39
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "baseten",
    "field": "price_out_per_m",
-   "from": 0.924,
-   "to": 1.2
+   "from": 1.2,
+   "to": 1.56
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "baseten/fast",
    "field": "price_in_per_m",
-   "from": 0.78,
-   "to": 0.6
+   "from": 0.6,
+   "to": 0.78
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "baseten/fast",
    "field": "price_out_per_m",
-   "from": 3.12,
-   "to": 2.4
+   "from": 2.4,
+   "to": 3.12
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "baseten/us",
    "field": "price_in_per_m",
-   "from": 0.231,
-   "to": 0.3
+   "from": 0.3,
+   "to": 0.39
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
    "tag": "baseten/us",
    "field": "price_out_per_m",
-   "from": 0.924,
-   "to": 1.2
+   "from": 1.2,
+   "to": 1.56
   },
   {
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "label": "deepseek-v4.1-flash-1017",
-   "tag": "relace/prime",
+   "tag": "primeintellect",
+   "field": "price_in_per_m",
+   "from": 0.194,
+   "to": 0.1358
+  },
+  {
+   "model": "google/gemma-4-31b-it",
+   "label": "gemma-4-31b-it",
+   "tag": "primeintellect/fp8",
+   "field": "price_in_per_m",
+   "from": 0.2,
+   "to": 0.195
+  },
+  {
+   "model": "google/gemma-4-31b-it",
+   "label": "gemma-4-31b-it",
+   "tag": "primeintellect/fp8",
+   "field": "price_out_per_m",
+   "from": 0.335,
+   "to": 0.327
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "label": "gpt-oss-120b",
+   "tag": "baseten/fp4",
+   "field": "price_in_per_m",
+   "from": 0.1,
+   "to": 0.13
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "label": "gpt-oss-120b",
+   "tag": "baseten/fp4",
+   "field": "price_out_per_m",
+   "from": 0.5,
+   "to": 0.65
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "label": "gpt-oss-120b",
+   "tag": "baseten/fp4/us",
+   "field": "price_in_per_m",
+   "from": 0.1,
+   "to": 0.13
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "label": "gpt-oss-120b",
+   "tag": "baseten/fp4/us",
+   "field": "price_out_per_m",
+   "from": 0.5,
+   "to": 0.65
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "label": "gpt-oss-120b",
+   "tag": "primeintellect/fp4",
+   "field": "price_in_per_m",
+   "from": 0.105,
+   "to": 0.103
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "label": "gpt-oss-120b",
+   "tag": "primeintellect/fp4",
+   "field": "price_out_per_m",
+   "from": 0.225,
+   "to": 0.22
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "baseten/fp8",
+   "field": "price_in_per_m",
+   "from": 0.15,
+   "to": 0.1155
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "baseten/fp8",
+   "field": "price_out_per_m",
+   "from": 0.5,
+   "to": 0.385
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "pearl-research/fp4",
    "field": "state",
    "from": "no_data",
    "to": "within"
   },
   {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "streamlake/fp8",
-   "field": "price_in_per_m",
-   "from": 0.09,
-   "to": 0.075
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "streamlake/fp8",
-   "field": "price_out_per_m",
-   "from": 0.36,
-   "to": 0.3
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "venice/fp8",
-   "field": "price_in_per_m",
-   "from": 0.11,
-   "to": 0.132
-  },
-  {
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "label": "deepseek-v4.1-flash-1017",
-   "tag": "venice/fp8",
-   "field": "price_out_per_m",
-   "from": 0.445,
-   "to": 0.534
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "amazon-bedrock/us-east-2",
+   "model": "z-ai/glm-5.3-flash",
+   "label": "glm-5.3-flash",
+   "tag": "wafer/us",
    "field": "state",
-   "from": "within",
-   "to": "outside"
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "featherless/fp8",
-   "field": "price_in_per_m",
-   "from": 0.176,
-   "to": 0.108
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "featherless/fp8",
-   "field": "price_out_per_m",
-   "from": 0.528,
-   "to": 0.324
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "inferact-vllm/nvfp4",
-   "field": "state",
-   "from": "within",
-   "to": "untrusted"
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "inferact-vllm/nvfp4",
-   "field": "price_in_per_m",
-   "from": 0.2,
-   "to": null
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "inferact-vllm/nvfp4",
-   "field": "price_out_per_m",
-   "from": 0.55,
-   "to": null
-  },
-  {
-   "model": "google/gemma-4-31b-it",
-   "label": "gemma-4-31b-it",
-   "tag": "inworld",
-   "field": "listed",
-   "from": null,
-   "to": "new"
-  },
-  {
-   "model": "openai/gpt-oss-120b",
-   "label": "gpt-oss-120b",
-   "tag": "baseten/fp4",
-   "field": "price_in_per_m",
-   "from": 0.13,
-   "to": 0.1
-  },
-  {
-   "model": "openai/gpt-oss-120b",
-   "label": "gpt-oss-120b",
-   "tag": "baseten/fp4",
-   "field": "price_out_per_m",
-   "from": 0.65,
-   "to": 0.5
-  },
-  {
-   "model": "openai/gpt-oss-120b",
-   "label": "gpt-oss-120b",
-   "tag": "baseten/fp4/us",
-   "field": "price_in_per_m",
-   "from": 0.13,
-   "to": 0.1
-  },
-  {
-   "model": "openai/gpt-oss-120b",
-   "label": "gpt-oss-120b",
-   "tag": "baseten/fp4/us",
-   "field": "price_out_per_m",
-   "from": 0.65,
-   "to": 0.5
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "baseten/fp8",
-   "field": "price_in_per_m",
-   "from": 0.1155,
-   "to": 0.15
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "baseten/fp8",
-   "field": "price_out_per_m",
-   "from": 0.385,
-   "to": 0.5
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "dekallm",
-   "field": "price_in_per_m",
-   "from": null,
-   "to": 0.1
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "dekallm",
-   "field": "price_out_per_m",
-   "from": null,
-   "to": 0.5
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "ionstream/nvfp4",
-   "field": "price_out_per_m",
-   "from": 0.5,
-   "to": 0.2
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "relace/fp4",
-   "field": "state",
-   "from": "within",
-   "to": "untrusted"
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "relace/fp4",
-   "field": "price_in_per_m",
-   "from": 0.07,
-   "to": null
-  },
-  {
-   "model": "z-ai/glm-5.3-flash",
-   "label": "glm-5.3-flash",
-   "tag": "relace/fp4",
-   "field": "price_out_per_m",
-   "from": 0.25,
-   "to": null
+   "from": "outside",
+   "to": "within"
   }
  ],
  "footer": "Numbers against a stated reference. Not a claim about intent."
