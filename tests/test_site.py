@@ -189,7 +189,11 @@ def test_host_article_matches_the_nightly_files(tmp_path):
         assert len(eps) == n
         prices = [e["price_out_per_m"] for e in eps]
         assert (round(min(prices), 2), round(max(prices), 2)) == (lo, hi)
-        allowed = [e for e in eps if e["tag"] in routes[model]["allow"]]
+        # a host flagged after Dec 6 (for example "lost ZDR 2026-12-19") was on the Dec 6 route list
+        later = {x["tag"] for x in routes[model]["excluded"]
+                 if (x["why"].split(" ")[-1] if x["why"][-10:-6] == "2026" else "") > site.HOST_ARTICLE_AS_OF}
+        allowed = [e for e in eps if e["tag"] in routes[model]["allow"]
+                   or (e["tag"] in later and e.get("graded_state") == "within")]
         c = min(allowed, key=lambda e: (e["price_out_per_m"], -e["exact"]))
         p = max(eps, key=lambda e: (e["price_out_per_m"], e["exact"]))
         assert (c["tag"], round(c["price_out_per_m"], 2), c["exact"]) == cheap
@@ -260,3 +264,49 @@ def test_price_article_matches_the_nightly_files(tmp_path):
     assert "—" not in page and site.SUBSTACK_URL in page
     blog = (tmp_path / "blog" / "index.html").read_text()
     assert blog.index(site.PRICE_ARTICLE_PATH) < blog.index(site.HOST_ARTICLE_PATH)
+
+
+def test_drift_article_matches_the_nightly_files(tmp_path):
+    """Every number in the Dec 20 drift post is rebuilt from the trend and run files for that date."""
+    import statistics
+    from probe import emit
+    built = emit.build(ROOT / "data" / "trend", ROOT / "data" / "runs", site.DRIFT_ARTICLE_AS_OF)
+    nights, hosts, flagged, n_down, n_up = site.DRIFT_TOTALS
+    assert built["index"]["as_of"] == site.DRIFT_ARTICLE_AS_OF and built["index"]["nights"] == nights
+    eps = [(d["model"], e) for d in built["models"] for e in d["endpoints"]]
+    assert sum(1 for _, e in eps if e["nights"] >= 4 and e["movement"] is not None) == hosts
+    drift = {(i["model"], i["tag"]): i["movement"] for i in built["drift"]["items"]}
+    assert len(drift) == flagged
+    assert sum(1 for v in drift.values() if v < 0) == n_down == len(site.DRIFT_DOWN)
+    assert sum(1 for v in drift.values() if v > 0) == n_up == len(site.DRIFT_UP)
+    routes = {r["model"]: set(r["allow"]) for r in built["routes"]}
+    trend = json.loads((ROOT / "data" / "trend" / f"{site.DRIFT_ARTICLE_AS_OF}.json").read_text())
+    hist = {}
+    for m in trend["models"]:
+        for e in m["endpoints"]:
+            hist[(m["label"], e["tag"])] = [(d, v) for d, v in e["exact_by_night"].items() if v is not None]
+    labels = {d["model"]: d["label"] for d in built["models"]}
+
+    def means(model, tag):
+        s = [v for _, v in hist[(labels[model], tag)]]
+        return round(statistics.fmean(s[:3]), 1), round(statistics.fmean(s[-3:]), 1)
+
+    for _, model, tag, a, b, c, med, on in site.DRIFT_DOWN:
+        assert drift[(model, tag)] == c and means(model, tag) == (a, b), tag
+        assert (tag in routes[model]) == on, tag
+        lab = labels[model]
+        last3 = [d for d, _ in hist[(lab, tag)][-3:]]
+        meds = [statistics.median([v for (l, _), h in hist.items() if l == lab for d2, v in h if d2 == d]) for d in last3]
+        assert round(statistics.fmean(meds), 1) == med, tag
+    for _, model, tag, a, b, c in site.DRIFT_UP:
+        assert drift[(model, tag)] == c and means(model, tag) == (a, b), tag
+    case = [v for _, v in hist[("gpt-oss-120b", "siliconflow/fp8")]]
+    assert tuple(case[:5]) == site.DRIFT_CASE_FIRST5 and tuple(case[-5:]) == site.DRIFT_CASE_LAST5
+    data = site.load(DATA)
+    site.build(data, tmp_path, "", False, site.SITE, home=True)
+    page = (tmp_path / site.DRIFT_ARTICLE_PATH / "index.html").read_text()
+    assert '<link rel="canonical" href="https://bitdepth.dev/blog/host-drift">' in page
+    assert "19 moved 10 points or more" in page and "6 of the 9 hosts" in page and "93.1 to 95.8" in page and "46.7 to 60.0" in page
+    assert "—" not in page and site.SUBSTACK_URL in page
+    blog = (tmp_path / "blog" / "index.html").read_text()
+    assert blog.index(site.DRIFT_ARTICLE_PATH) < blog.index(site.PRICE_ARTICLE_PATH)

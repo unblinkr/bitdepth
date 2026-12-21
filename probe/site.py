@@ -1407,6 +1407,45 @@ PRICE_MODEL_ROWS = [
 PRICE_ROUND_TRIPS = [("DeepSeek V4 Pro", "baidu/fp8", ("2026-11-02", "2026-11-10")),
                      ("DeepSeek V4 Pro", "streamlake/fp8", ("2026-11-02", "2026-11-10"))]
 
+# Host drift: hosts whose score moved 10 points or more, last 3 nights vs first 3, as of Dec 20, 2026 (54 nights).
+# Source: data/public/v1/drift.json and data/trend/2026-12-20.json (python -m probe.emit --date 2026-12-20).
+DRIFT_ARTICLE_PATH = "blog/host-drift"
+DRIFT_ARTICLE_DATE = "Dec 20, 2026"
+DRIFT_ARTICLE_DATE_ISO = "2026-12-20"
+DRIFT_ARTICLE_AS_OF = "2026-12-20"
+DRIFT_ARTICLE_TITLE = "19 open-model hosts moved 10 points or more. 9 went down."
+# (nights in the trend, hosts with 4 or more nights and a movement, hosts flagged, down, up)
+DRIFT_TOTALS = (54, 220, 19, 9, 10)
+# Hosts that went down: (model label, model id, tag, first 3 mean, last 3 mean, change,
+#   median host of the same model on the host's last 3 nights (mean of the 3 medians), on the route list)
+DRIFT_DOWN = [
+    ("gpt-oss-120b", "openai/gpt-oss-120b", "siliconflow/fp8", 93.7, 54.8, -39.0, 94.1, False),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", "alibaba/fp8/us-east-1", 79.3, 46.5, -32.8, 80.0, True),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", "baidu/fp8", 73.1, 45.8, -27.3, 80.0, True),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", "siliconflow/fp8", 71.3, 46.5, -24.8, 80.0, True),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "modelrun/fp4", 84.9, 68.4, -16.5, 88.2, False),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "fireworks/us/spot", 95.6, 82.0, -13.6, 88.2, True),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "siliconflow/fp8", 84.2, 71.3, -12.9, 88.2, True),
+    ("Gemma 4 31B", "google/gemma-4-31b-it", "inferact-vllm/openrouter", 72.9, 60.3, -12.5, 87.1, False),
+    ("Gemma 4 31B", "google/gemma-4-31b-it", "sambanova", 98.9, 87.1, -11.8, 87.1, True),
+]
+# Hosts that went up: (model label, model id, tag, first 3 mean, last 3 mean, change)
+DRIFT_UP = [
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", "digitalocean", 57.4, 83.6, 26.2),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "digitalocean", 75.8, 88.7, 13.0),
+    ("Gemma 4 31B", "google/gemma-4-31b-it", "primeintellect/fp8", 80.4, 93.3, 12.9),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", "deepinfra/fp8", 73.6, 85.8, 12.2),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "reka", 73.3, 84.8, 11.5),
+    ("GLM 5.3 Flash", "z-ai/glm-5.3-flash", "reka", 88.0, 99.4, 11.5),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "river", 81.6, 92.6, 11.0),
+    ("GLM 5.3 Flash", "z-ai/glm-5.3-flash", "wafer/nvfp4", 85.9, 96.7, 10.8),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", "azure/us", 57.0, 67.7, 10.7),
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", "fireworks/spot", 85.7, 96.0, 10.3),
+]
+# The clearest case: gpt-oss-120b on siliconflow/fp8, first five and last five nightly scores.
+DRIFT_CASE_FIRST5 = (93.1, 93.1, 95.0, 95.8, 95.7)
+DRIFT_CASE_LAST5 = (46.7, 53.3, 46.7, 60.0, 57.6)
+
 # Weekly newsletter: the Substack publication (renamed from Paddock.Finance to Bitdepth.dev). Shown on every blog page.
 SUBSTACK_URL = "https://substack.com/@bitdepthdev"
 NEWSLETTER_BOX = (
@@ -1417,6 +1456,8 @@ NEWSLETTER_BOX = (
 
 # Every post on the blog, newest first: (path, date, title, one line).
 BLOG_POSTS = [
+    (DRIFT_ARTICLE_PATH, DRIFT_ARTICLE_DATE, DRIFT_ARTICLE_TITLE,
+     "We compare every host's last three nights with its first three. 19 of 220 moved 10 points or more. 6 of the 9 that fell are still on our route lists."),
     (PRICE_ARTICLE_PATH, PRICE_ARTICLE_DATE, PRICE_ARTICLE_TITLE,
      "330 output price changes over 1% across seven open models in 46 nights. The cheapest DeepSeek V4 Pro host changed 15 times."),
     (HOST_ARTICLE_PATH, HOST_ARTICLE_DATE, HOST_ARTICLE_TITLE,
@@ -1639,6 +1680,77 @@ def page_price_article(abs_base: str) -> str:
     return "".join(h)
 
 
+def page_drift_article(abs_base: str) -> str:
+    """/blog/host-drift: hosts whose score moved 10 points or more, last 3 nights vs first 3, as of Dec 20, 2026. A dated result."""
+    nights, hosts, flagged, n_down, n_up = DRIFT_TOTALS
+    title = f"{flagged} hosts moved 10 points or more | Bitdepth"
+    desc = (f"We compare each OpenRouter host's last three nights with its first three. {flagged} of {hosts} hosts of seven open models "
+            f"moved 10 points or more: {n_down} down, {n_up} up. As of {DRIFT_ARTICLE_DATE}.")
+    url = f"{abs_base}/{DRIFT_ARTICLE_PATH}"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": DRIFT_ARTICLE_TITLE,
+                     "datePublished": DRIFT_ARTICLE_DATE_ISO, "author": {"@type": "Organization", "name": "Bitdepth"},
+                     "publisher": {"@type": "Organization", "name": "Bitdepth"}, "mainEntityOfPage": url, "description": desc})
+    down = _table(["Model", "Host", "First 3 nights", "Last 3 nights", "Change", "Median host, same nights", "On route list"],
+                  [(lbl, tag, f"{a:.1f}", f"{b:.1f}", f"{c:+.1f}", f"{m:.1f}", "yes" if on else "no")
+                   for lbl, _, tag, a, b, c, m, on in DRIFT_DOWN])
+    up = _table(["Model", "Host", "First 3 nights", "Last 3 nights", "Change"],
+                [(lbl, tag, f"{a:.1f}", f"{b:.1f}", f"{c:+.1f}") for lbl, _, tag, a, b, c in DRIFT_UP])
+    case = DRIFT_DOWN[0]
+    dsp = [r for r in DRIFT_DOWN if r[0] == "DeepSeek V4 Pro"]
+    still_on = sum(1 for r in DRIFT_DOWN if r[7])
+    f5, l5 = DRIFT_CASE_FIRST5, DRIFT_CASE_LAST5
+    h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
+         '<link rel="stylesheet" href="/assets/home.css">\n'
+         f'<script type="application/ld+json">{ld}</script>\n<div class="home">\n', nav("", "article")]
+    h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
+<h1>{escape(DRIFT_ARTICLE_TITLE)}</h1>
+<p class="sub">The model stayed the same. The host's score didn't.</p></div></div></section>
+<section class="hsec"><div class="wrap narrow"><article class="art">
+<p class="art-by">Bitdepth &middot; {DRIFT_ARTICLE_DATE} &middot; nightly grades as of {DRIFT_ARTICLE_DATE}</p>
+<p>We compare each host's average score over its last three nights with its first three. Of {hosts} OpenRouter hosts of seven open models, {flagged} moved 10 points or more. {n_down} went down. {n_up} went up.</p>
+<p>A thread on r/LocalLLaMA asks why the same model seems worse on a different setup. That question has a measurable answer if you check every night.</p>
+<p>We send the same prompts to every OpenRouter host of these models each night and grade the answers by code, no model grading another model. A score is the share of a host's answers that match our reference: the most common answer among hosts that declare full precision. These are {nights} nights, Oct 27 to {DRIFT_ARTICLE_DATE}.</p>
+
+<h2>The hosts that went down</h2>
+<p>The last column but one is the median score of every host of the same model on the same three nights. It shows whether the whole field moved or one host did.</p>
+</article>
+{down}
+<article class="art">
+<p><b>The clearest case.</b> One gpt-oss-120b host, {escape(case[2])}, scored {min(f5):.1f} to {max(f5):.1f} in its first five nights. Its last five scored {min(l5):.1f} to {max(l5):.1f}. On its last three nights the median gpt-oss-120b host scored {case[6]:.1f}. Our route list for gpt-oss-120b leaves this host out.</p>
+<p><b>Three DeepSeek V4 Pro hosts fell together.</b> {escape(dsp[0][2])}, {escape(dsp[1][2])} and {escape(dsp[2][2])} each fell {abs(dsp[2][5]):.0f} to {abs(dsp[0][5]):.0f} points, to about 46. The median DeepSeek V4 Pro host scored {dsp[0][6]:.1f} on the same nights.</p>
+
+<h2>What failed: our own route lists</h2>
+<p>{still_on} of the {n_down} hosts that went down are still on our route lists, including all three DeepSeek V4 Pro hosts. A route list goes by a host's average over all its nights, and a fall in the last week or two has not pulled those averages outside our reference yet. Until that changes, check the drift list next to the route list: <a href="/data/v1/drift.json">/data/v1/drift.json</a>.</p>
+
+<h2>It cuts both ways</h2>
+<p>{n_up} hosts got better by 10 points or more. A host you ruled out in November may be worth another look.</p>
+</article>
+{up}
+<article class="art">
+<p>The DeepSeek V4 Pro host on digitalocean has not been on OpenRouter's list since Nov 23, so its last three nights are Nov 21 to 23.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li><b>Our prompt set changed on Dec 9.</b> From that night we grade a new fixed set, and most nights grade 15 prompts, so one answer moves a night's score by about 7 points. For a host graded before Dec 9, the first three nights and the last three use different prompts. That is why the down table shows the median host on the same nights.</li>
+<li><b>Some hosts are new.</b> Two hosts in the down table, fireworks/us/spot and inferact-vllm/openrouter, were first graded on Dec 9 or later, so their whole history is on the new set.</li>
+<li><b>Our prompts are short and checkable.</b> Math, JSON, string tasks, finding a code in a long text. A drop here may or may not show up in your job.</li>
+<li><b>We don't know why a score moves, and we don't guess.</b> We report numbers against a stated reference.</li>
+</ul>
+
+<h2>What to do</h2>
+<p>Don't test a host once and forget it. If you route open models yourself, recheck at least monthly and after any price or listing change. Our grades run every night, and every host that moved 10 points or more is in <a href="/data/v1/drift.json">drift.json</a>. The <a href="/leaderboard">leaderboard</a> shows each host's nightly scores.</p>
+<p>If you want us to test your actual jobs on cheaper models, the first report is free. <a href="/sample-report">See a sample report.</a></p>
+<p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1">data/public/v1/drift.json and data/public/v1/routes</a>, and <a href="https://github.com/unblinkr/bitdepth/tree/main/data/trend">data/trend/2026-12-20.json</a>, as of {DRIFT_ARTICLE_DATE} ({nights} nights from Oct 27, 2026). Numbers against a stated reference. Not a claim about why any host answers as it does.</p>
+</article>
+{NEWSLETTER_BOX}
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+</div></section>
+""")
+    h.append(footer())
+    h.append("</div></body></html>\n")
+    return "".join(h)
+
+
 def page_blog(abs_base: str) -> str:
     """/blog: every post, newest first."""
     title = "Blog | Bitdepth"
@@ -1736,6 +1848,7 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             w(f"{AGENT_ARTICLE_PATH}/index.html", page_agent_article(abs_base))
             w(f"{HOST_ARTICLE_PATH}/index.html", page_host_article(abs_base))
             w(f"{PRICE_ARTICLE_PATH}/index.html", page_price_article(abs_base))
+            w(f"{DRIFT_ARTICLE_PATH}/index.html", page_drift_article(abs_base))
             w("blog/index.html", page_blog(abs_base))
             og_home(out / "og" / "home.png")
             written.append(out / "og" / "home.png")
@@ -1771,7 +1884,7 @@ def sitemap(site: Path, data: dict[str, Any]) -> None:
     text = p.read_text() if p.exists() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     as_of = data["index"]["as_of"]
-    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/{PRICE_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
+    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/{PRICE_ARTICLE_PATH}", f"{SITE}/{DRIFT_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
     add = "".join(f"  <url><loc>{u}</loc><lastmod>{as_of}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n"
                   for u in urls if f"<loc>{u}</loc>" not in text)
     text = text.replace(f"<loc>{SITE}/</loc><lastmod>", f"<loc>{SITE}/</loc><lastmod>{as_of}</lastmod><x>", 1)
