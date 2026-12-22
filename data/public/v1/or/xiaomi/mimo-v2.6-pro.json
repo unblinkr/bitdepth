@@ -2,9 +2,9 @@
   "schema": "bitdepth.or.v1",
   "model": "xiaomi/mimo-v2.6-pro",
   "label": "mimo-v2.6-pro",
-  "as_of": "2026-12-21",
-  "nights": 55,
-  "endpoint_count": 5,
+  "as_of": "2026-12-22",
+  "nights": 56,
+  "endpoint_count": 6,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
   "primary_columns": [
@@ -30,9 +30,9 @@
     }
   ],
   "noise_floor": {
-    "math": 69.3,
+    "math": 69.5,
     "json": 100.0,
-    "string": 86.1,
+    "string": 86.3,
     "needle": 100.0,
     "echo": 100.0
   },
@@ -43,17 +43,54 @@
   ],
   "endpoints": [
     {
+      "tag": "inworld",
+      "provider_slug": "inworld",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 1,
+      "exact": 100.0,
+      "exact_sd": 0.0,
+      "string": 66.7,
+      "self_agree": null,
+      "families": {
+        "math": 100.0,
+        "json": 100.0,
+        "string": 66.7,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.43,
+      "price_out_per_m": 0.87,
+      "state": "no_data",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "absent on 3 or more nights",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-16",
+        "2026-12-22"
+      ],
+      "nightly_exact": [
+        {
+          "date": "2026-12-22",
+          "exact": 100.0
+        }
+      ]
+    },
+    {
       "tag": "primalabs/fp8",
       "provider_slug": "primalabs",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 24,
-      "exact": 96.7,
+      "nights": 25,
+      "exact": 96.9,
       "exact_sd": 3.3,
       "string": 67.0,
-      "self_agree": 89.9,
+      "self_agree": 90.0,
       "families": {
-        "math": 85.2,
+        "math": 85.8,
         "json": 100.0,
         "string": 67.0,
         "needle": 100.0,
@@ -69,8 +106,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-15",
-        "2026-12-21"
+        "2026-12-16",
+        "2026-12-22"
       ],
       "nightly_exact": [
         {
@@ -168,6 +205,10 @@
         {
           "date": "2026-12-21",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-22",
+          "exact": 100.0
         }
       ],
       "grade_publishes_on": "2099-01-01"
@@ -177,15 +218,15 @@
       "provider_slug": "xiaomi",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 24,
-      "exact": 95.8,
-      "exact_sd": 3.4,
-      "string": 72.9,
-      "self_agree": 88.9,
+      "nights": 25,
+      "exact": 95.9,
+      "exact_sd": 3.5,
+      "string": 72.7,
+      "self_agree": 89.1,
       "families": {
-        "math": 85.0,
+        "math": 85.7,
         "json": 100.0,
-        "string": 72.9,
+        "string": 72.7,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -199,8 +240,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-15",
-        "2026-12-21"
+        "2026-12-16",
+        "2026-12-22"
       ],
       "nightly_exact": [
         {
@@ -298,6 +339,10 @@
         {
           "date": "2026-12-21",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-22",
+          "exact": 100.0
         }
       ],
       "grade_publishes_on": "2099-01-01"
@@ -307,15 +352,15 @@
       "provider_slug": "deepinfra",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 24,
-      "exact": 95.5,
-      "exact_sd": 3.5,
-      "string": 73.1,
-      "self_agree": 88.1,
+      "nights": 25,
+      "exact": 95.7,
+      "exact_sd": 3.6,
+      "string": 72.8,
+      "self_agree": 88.2,
       "families": {
-        "math": 81.3,
+        "math": 82.1,
         "json": 100.0,
-        "string": 73.1,
+        "string": 72.8,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -329,8 +374,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-15",
-        "2026-12-21"
+        "2026-12-16",
+        "2026-12-22"
       ],
       "nightly_exact": [
         {
@@ -427,6 +472,10 @@
         },
         {
           "date": "2026-12-21",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-22",
           "exact": 100.0
         }
       ],
