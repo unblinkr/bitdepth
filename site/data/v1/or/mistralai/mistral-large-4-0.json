@@ -2,8 +2,8 @@
   "schema": "bitdepth.or.v1",
   "model": "mistralai/mistral-large-4-0",
   "label": "mistral-large-4-0",
-  "as_of": "2026-12-23",
-  "nights": 57,
+  "as_of": "2026-12-24",
+  "nights": 58,
   "endpoint_count": 2,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
@@ -22,10 +22,10 @@
   ],
   "noise_floor": {
     "math": 98.2,
-    "json": 58.5,
+    "json": 58.4,
     "string": 86.8,
     "needle": 100.0,
-    "echo": 89.8
+    "echo": 89.9
   },
   "stable_families": [
     "math",
@@ -123,17 +123,17 @@
       "provider_slug": "mistral",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 30,
+      "nights": 31,
       "exact": 100.0,
       "exact_sd": 0.0,
-      "string": 84.6,
+      "string": 85.2,
       "self_agree": 89.1,
       "families": {
-        "math": 99.5,
-        "json": 48.0,
-        "string": 84.6,
+        "math": 99.6,
+        "json": 47.5,
+        "string": 85.2,
         "needle": 100.0,
-        "echo": 89.5
+        "echo": 88.7
       },
       "movement": 0.0,
       "movement_flag": false,
@@ -145,8 +145,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-17",
-        "2026-12-23"
+        "2026-12-18",
+        "2026-12-24"
       ],
       "nightly_exact": [
         {
@@ -267,6 +267,10 @@
         },
         {
           "date": "2026-12-23",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-24",
           "exact": 100.0
         }
       ],
