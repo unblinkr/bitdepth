@@ -2,7 +2,7 @@
   "name": "bitdepth",
   "title": "Bitdepth",
   "description": "Independent nightly grades of inference endpoints. Every OpenRouter endpoint serving the same open-weight model, scored against a published reference, beside its price.",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "homepage": "https://bitdepth.dev",
   "documentation": "https://bitdepth.dev/api-access",
   "method": "https://bitdepth.dev/method",
@@ -14,6 +14,18 @@
       "authentication": "none"
     }
   ],
-  "tools": ["list_models", "get_scorecard", "get_endpoint", "get_drift", "get_market_summary", "get_best_value_endpoint", "check_before_route", "check_declared", "get_changes"],
+  "tools": [
+    "list_models",
+    "get_scorecard",
+    "get_endpoint",
+    "get_drift",
+    "get_market_summary",
+    "get_best_value_endpoint",
+    "check_before_route",
+    "get_route_list",
+    "check_declared",
+    "get_changes",
+    "request_savings_report"
+  ],
   "skill": "https://bitdepth.dev/skill.md"
 }

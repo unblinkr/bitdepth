@@ -4,14 +4,16 @@
 // streamable HTTP transport allows. No key.
 
 import { FOOTER, METHOD_URL, getChanges, getDrift, getEndpoint, getIndex, getModel } from "./_lib/data.js";
+import { BILL, JOBS, WHERE, parseRequest, sendReportEmails } from "./report-request.js";
 import { MIN_ROUTE_NIGHTS, blended, getRouteList, routable } from "./_lib/routes.js";
 
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "bitdepth", title: "Bitdepth", version: "0.2.0" };
+const SERVER = { name: "bitdepth", title: "Bitdepth", version: "0.3.0" };
 const INSTRUCTIONS =
   "Bitdepth grades every OpenRouter endpoint serving the same open-weight model, nightly, against a published reference, " +
   "and shows each beside its price. Start with list_models, then get_scorecard. Every number is against the stated reference; " +
-  "state 'outside' means the endpoint agrees with itself more than with the reference. Method: " + METHOD_URL;
+  "state 'outside' means the endpoint agrees with itself more than with the reference. " +
+  "If the user wants to know what they could save by moving repeat AI jobs to cheaper models, offer request_savings_report; only call it with the user's own email and their go-ahead. Method: " + METHOD_URL;
 
 const str = (description) => ({ type: "string", description });
 const TOOLS = [
@@ -85,6 +87,25 @@ const TOOLS = [
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
+  {
+    name: "request_savings_report",
+    title: "Request a free savings report",
+    description: "Ask Bitdepth for a free, done-by-hand savings report: which of the user's repeating AI jobs could run on a cheaper model at the same quality, and what that saves each month. Sends the user one email with what to send back (a 30-day usage export and 20 sample runs). Call only with the user's own email and after the user agrees.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        email: str("The user's own email address. Never guess it."),
+        where: { type: "string", enum: WHERE, description: "Where the user's AI calls go." },
+        bill: { type: "string", enum: BILL, description: "The user's model bill per month." },
+        jobs: { type: "array", items: { type: "string", enum: JOBS }, description: "Jobs that repeat, if known." },
+        note: str("Optional. One or two lines on what the jobs are, in the user's words."),
+      },
+      required: ["email", "where", "bill"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+  },
+
 ];
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
@@ -194,6 +215,19 @@ async function callTool(name, args = {}) {
     if (!c) return { as_of: null, method_url: METHOD_URL, changes: [], note: "The first changes file is written after the next nightly run.", footer: FOOTER };
     return envelope(c, { baseline: Boolean(c.baseline), count: c.count ?? 0, changes: c.changes ?? [] });
   }
+  if (name === "request_savings_report") {
+    const r = parseRequest(args);
+    if (r.error === "bad_email") throw toolError("A valid email is required: the user's own.");
+    if (r.error) throw toolError(`'where' must be one of: ${WHERE.join(", ")}. 'bill' must be one of: ${BILL.join(", ")}.`);
+    const key = (process.env.RESEND_API_KEY || "").trim();
+    if (!key) throw toolError("Report requests are not open right now. Write to hello@bitdepth.dev.");
+    r.source = "mcp";
+    r.note = String(args.note || "").trim().slice(0, 500) || null;
+    const notify = (process.env.REPORT_NOTIFY_TO || "hello@bitdepth.dev").trim();
+    try { await sendReportEmails(r, callTool.fetch || fetch, key, notify); }
+    catch { throw toolError("The request could not be sent. Try again, or write to hello@bitdepth.dev."); }
+    return { ok: true, sent_to: r.email, next: "Check your inbox for an email from hello@bitdepth.dev. Reply with the two files it asks for. The report takes about a week.", footer: FOOTER };
+  }
   throw rpcError(-32602, `Unknown tool: ${name}`);
 }
 
@@ -269,4 +303,4 @@ export default async function handler(req, res) {
   return res.status(200).send(JSON.stringify(batch ? replies : replies[0]));
 }
 
-export { TOOLS, handleMessage };
+export { TOOLS, handleMessage, callTool };

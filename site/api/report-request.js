@@ -69,13 +69,14 @@ export function founderEmail(r) {
   return {
     subject: `New free report request from ${r.email}`,
     text: [
-      "Someone asked for a free savings report on bitdepth.dev.",
+      r.source === "mcp" ? "Someone asked for a free savings report through the Bitdepth MCP server (inside their AI assistant)." : "Someone asked for a free savings report on bitdepth.dev.",
       "",
       "What they told us:",
       `- Email: ${r.email}`,
       `- Their AI calls go to: ${r.where}`,
       `- Their model bill a month: ${r.bill}`,
       `- Jobs that repeat: ${r.jobs.length ? r.jobs.join(", ") : "none ticked"}`,
+      ...(r.note ? [`- Their note: ${r.note}`] : []),
       "",
       "What happens next:",
       "1. They were just emailed, asking them to reply with two files: a 30-day usage export and 20 recent runs of their three biggest jobs.",
@@ -96,6 +97,14 @@ async function resend(fetchFn, key, payload) {
   if (!r.ok) throw new Error(`resend_${r.status}`);
 }
 
+// Shared by the form handler and the MCP tool request_savings_report.
+export async function sendReportEmails(r, fetchFn, key, notify) {
+  const mine = requesterEmail(r);
+  const theirs = founderEmail(r);
+  await resend(fetchFn, key, { from: FROM, to: [notify], reply_to: r.email, subject: theirs.subject, text: theirs.text });
+  await resend(fetchFn, key, { from: FROM, to: [r.email], reply_to: REPLY_TO, subject: mine.subject, text: mine.text });
+}
+
 export default async function handler(req, res, deps = {}) {
   if (req.method !== "POST") return send(res, 405, { error: "method_not_allowed" });
   const key = (process.env.RESEND_API_KEY || "").trim();
@@ -110,11 +119,8 @@ export default async function handler(req, res, deps = {}) {
 
   const fetchFn = deps.fetch || fetch;
   const notify = (process.env.REPORT_NOTIFY_TO || "hello@bitdepth.dev").trim();
-  const mine = requesterEmail(r);
-  const theirs = founderEmail(r);
   try {
-    await resend(fetchFn, key, { from: FROM, to: [notify], reply_to: r.email, subject: theirs.subject, text: theirs.text });
-    await resend(fetchFn, key, { from: FROM, to: [r.email], reply_to: REPLY_TO, subject: mine.subject, text: mine.text });
+    await sendReportEmails(r, fetchFn, key, notify);
   } catch {
     return send(res, 502, { error: "send_failed" });
   }
