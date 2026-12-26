@@ -71,6 +71,22 @@ def test_emit_holds_named_letters_until_public_date():
     assert live["endpoints"][0]["grade"] == "B"
 
 
+def test_noticed_endpoints_publish_on_their_own_date():
+    from probe import emit
+    row = {"declared_quant": "fp8", "nights": 9, "exact_mean": 90.0, "exact_sd": 1.0,
+           "families": {"string": 80.0}, "self": {"agree_pct": 95.0}, "movement": 0.0, "movement_flag": False,
+           "exact_by_night": {}, "rating": {"grade": "B", "columns": {}, "reason": "r", "window": ["a", "b"]}}
+    # noticed; same provider but not in its notice; provider never noticed for Dec 28
+    tags = ["fireworks/spot", "fireworks/spot/flex", "inceptron/fp8"]
+    m = {"slug": "z-ai/glm-5.3-flash", "label": "g", "families": {}, "rules": ["r"],
+         "endpoints": [{**row, "tag": t} for t in tags]}
+    def grades(day):
+        return [e["grade"] for e in emit.model_doc(m, {}, day, 9, day)["endpoints"]]
+    assert grades("2026-12-27") == ["pending"] * 3
+    assert grades("2026-12-28") == ["B", "pending", "pending"]
+    assert sum(len(t) for t in emit.NOTICED["2026-12-28"].values()) == 60
+
+
 def test_t_allowance_reads_the_gap_against_noise():
     from probe.grade import t_allowance, _letter_t
     # 150 graded prompts each at about 90%: two standard errors of the difference is near 7 points

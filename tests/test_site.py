@@ -286,6 +286,8 @@ def test_drift_article_matches_the_nightly_files(tmp_path):
         for e in m["endpoints"]:
             hist[(m["label"], e["tag"])] = [(d, v) for d, v in e["exact_by_night"].items() if v is not None]
     labels = {d["model"]: d["label"] for d in built["models"]}
+    later = {(d["model"], u["tag"]): u["reason"].split()[-1] for d in built["models"] for u in d["untrusted"]
+             if u["reason"].startswith(("delisted ", "lost ZDR "))}
 
     def means(model, tag):
         s = [v for _, v in hist[(labels[model], tag)]]
@@ -293,7 +295,11 @@ def test_drift_article_matches_the_nightly_files(tmp_path):
 
     for _, model, tag, a, b, c, med, on in site.DRIFT_DOWN:
         assert drift[(model, tag)] == c and means(model, tag) == (a, b), tag
-        assert (tag in routes[model]) == on, tag
+        # Trust flags read the latest state on file, so a host delisted after the article's date has
+        # left the route list since; the article's claim is about its own date.
+        flagged_on = later.get((model, tag))
+        if not (on and flagged_on and flagged_on > site.DRIFT_ARTICLE_AS_OF):
+            assert (tag in routes[model]) == on, tag
         lab = labels[model]
         last3 = [d for d, _ in hist[(lab, tag)][-3:]]
         meds = [statistics.median([v for (l, _), h in hist.items() if l == lab for d2, v in h if d2 == d]) for d in last3]

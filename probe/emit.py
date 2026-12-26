@@ -70,6 +70,39 @@ GRADE_STATUS = "provisional"
 # Held (Dec 14): the provider notices have not gone out. Set this to five business days after
 # they do. Until then named letters stay "pending".
 GRADES_PUBLIC_FROM = "2099-01-01"
+# Endpoints whose provider was sent this endpoint's letter, by the publication date that notice
+# gave. Listed one by one, so an endpoint that appears after the notice stays "pending" until its
+# provider is told. Batch 1: ten notices sent 2026-12-17. Mancy, Dec 26 2026.
+NOTICED: dict[str, dict[str, tuple[str, ...]]] = {
+    "2026-12-28": {
+        "deepseek/deepseek-v4-pro": (
+            "deepinfra/fp8", "deepinfra/fp8/flex", "deepinfra/fp8/priority", "siliconflow/fp8"),
+        "deepseek/deepseek-v4.1-flash-1017": (
+            "baseten", "baseten/fast", "coreweave/fp8", "crusoe/fp8", "crusoe/fp8/fast",
+            "deepinfra/fp8", "deepinfra/fp8/flex", "fireworks", "fireworks/flex", "fireworks/spot",
+            "fireworks/spot/flex", "fireworks/us", "fireworks/us/spot", "inference-net/fp8",
+            "inference-net/us", "modal", "modal/fast", "parasail/fp8", "sail-research/fp4",
+            "sail-research/fp4/us", "siliconflow/fp8"),
+        "google/gemma-4-31b-it": (
+            "coreweave/fp4", "crusoe", "deepinfra/fp8", "deepinfra/fp8/flex",
+            "deepinfra/fp8/priority", "deepinfra/turbo", "modal", "parasail/fp8", "siliconflow/fp8"),
+        "openai/gpt-oss-120b": (
+            "baseten/fp4", "baseten/fp4/us", "coreweave/fp4", "crusoe/bf16", "deepinfra/bf16",
+            "parasail/fast", "parasail/fp4", "siliconflow/fp8"),
+        "xiaomi/mimo-v2.6-pro": ("deepinfra/fp8",),
+        "z-ai/glm-5.3-flash": (
+            "baseten/fp8", "coreweave/nvfp4", "crusoe/fp4", "deepinfra/fp4", "fireworks",
+            "fireworks/flex", "fireworks/spot", "fireworks/us", "fireworks/us/spot",
+            "inference-net/fp4", "inference-net/us", "modal/fp4", "parasail/fast", "parasail/fp8",
+            "sail-research/fp4", "sail-research/us", "siliconflow/fp8"),
+    },
+}
+
+
+def public_from(slug: str, tag: str) -> str:
+    """The date this endpoint's named letter may publish: its notice's date, else the default hold."""
+    dates = [d for d, by_model in NOTICED.items() if tag in by_model.get(slug, ())]
+    return min([GRADES_PUBLIC_FROM, *dates])
 # Calibrated 2026-11-10: 10 was reachable by noise (V4.1 Flash stepfun/fp8 at 10.2, mid-pack).
 # At 15 the four V4 Pro outliers keep a 5-point margin and no mid-pack endpoint reaches it.
 GAP_MAX = 15.0
@@ -197,12 +230,12 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
     distribution = sorted(({"grade": r["grade"], "price_out_per_m": r["price_out_per_m"]} for r in rows
                            if r.get("grade") in ("A", "B", "C", "D") and r.get("price_out_per_m") is not None),
                           key=lambda x: (x["price_out_per_m"], x["grade"]))
-    if today < GRADES_PUBLIC_FROM:
-        for r in rows:
-            if r.get("grade") in ("A", "B", "C", "D"):
-                r["grade"], r["grade_columns"], r["grade_reason"] = "pending", None, "provider notice period"
-                r["grade_what_would_change"] = []
-                r["grade_publishes_on"] = GRADES_PUBLIC_FROM
+    for r in rows:
+        publishes = public_from(m["slug"], r["tag"])
+        if today < publishes and r.get("grade") in ("A", "B", "C", "D"):
+            r["grade"], r["grade_columns"], r["grade_reason"] = "pending", None, "provider notice period"
+            r["grade_what_would_change"] = []
+            r["grade_publishes_on"] = publishes
     return {
         "schema": SCHEMA,
         "model": m["slug"],
