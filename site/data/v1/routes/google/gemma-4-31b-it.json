@@ -2,15 +2,15 @@
   "schema": "bitdepth.routelist.v1",
   "model": "google/gemma-4-31b-it",
   "label": "gemma-4-31b-it",
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first",
   "allow": [
     "primeintellect/fp8",
+    "chutes/fp4",
     "coreweave/fp4",
     "open-inference/bf16",
     "featherless/fp8",
     "nextbit/fp4",
-    "chutes/fp4",
     "deepinfra/fp8/flex",
     "amazon-bedrock/us-east-2",
     "parasail/fp8",
@@ -25,91 +25,91 @@
     {
       "tag": "primeintellect/fp8",
       "declared_quant": "fp8",
-      "nights": 25,
+      "nights": 26,
       "blended_price_per_m": 0.0808
+    },
+    {
+      "tag": "chutes/fp4",
+      "declared_quant": "fp4",
+      "nights": 30,
+      "blended_price_per_m": 0.1437
     },
     {
       "tag": "coreweave/fp4",
       "declared_quant": "fp4",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.16
     },
     {
       "tag": "open-inference/bf16",
       "declared_quant": "bf16",
-      "nights": 20,
+      "nights": 21,
       "blended_price_per_m": 0.16
     },
     {
       "tag": "featherless/fp8",
       "declared_quant": "fp8",
-      "nights": 10,
+      "nights": 11,
       "blended_price_per_m": 0.162
     },
     {
       "tag": "nextbit/fp4",
       "declared_quant": "fp4",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.1788
-    },
-    {
-      "tag": "chutes/fp4",
-      "declared_quant": "fp4",
-      "nights": 29,
-      "blended_price_per_m": 0.1825
     },
     {
       "tag": "deepinfra/fp8/flex",
       "declared_quant": "fp8",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.2
     },
     {
       "tag": "amazon-bedrock/us-east-2",
       "declared_quant": "unknown",
-      "nights": 16,
+      "nights": 17,
       "blended_price_per_m": 0.205
     },
     {
       "tag": "parasail/fp8",
       "declared_quant": "fp8",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.2125
     },
     {
       "tag": "deepinfra/turbo",
       "declared_quant": "fp4",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.2288
     },
     {
       "tag": "deepinfra/fp8",
       "declared_quant": "fp8",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.25
     },
     {
       "tag": "modal",
       "declared_quant": "unknown",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.28
     },
     {
       "tag": "deepinfra/fp8/priority",
       "declared_quant": "fp8",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.375
     },
     {
       "tag": "sambanova",
       "declared_quant": "unknown",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.5725
     },
     {
       "tag": "siliconflow/fp8",
       "declared_quant": "fp8",
-      "nights": 29,
+      "nights": 30,
       "blended_price_per_m": 0.8125
     }
   ],
@@ -156,7 +156,7 @@
     },
     {
       "tag": "inworld/us",
-      "why": "only 5 nights; 7 needed"
+      "why": "only 6 nights; 7 needed"
     },
     {
       "tag": "io-net",
@@ -168,7 +168,7 @@
     },
     {
       "tag": "kt/nvfp4",
-      "why": "only 5 nights; 7 needed"
+      "why": "only 6 nights; 7 needed"
     },
     {
       "tag": "makora/fp8",
@@ -195,11 +195,11 @@
     "provider": {
       "only": [
         "primeintellect/fp8",
+        "chutes/fp4",
         "coreweave/fp4",
         "open-inference/bf16",
         "featherless/fp8",
         "nextbit/fp4",
-        "chutes/fp4",
         "deepinfra/fp8/flex",
         "amazon-bedrock/us-east-2",
         "parasail/fp8",
