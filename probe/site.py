@@ -1446,6 +1446,54 @@ DRIFT_UP = [
 DRIFT_CASE_FIRST5 = (93.1, 93.1, 95.0, 95.8, 95.7)
 DRIFT_CASE_LAST5 = (46.7, 53.3, 46.7, 60.0, 57.6)
 
+# Why hosts are off: every endpoint left off a route list, by the reason on file, as of Dec 27, 2026 (61 nights).
+# Source: data/public/v1/routes/<author>/<slug>.json (python -m probe.emit --date 2026-12-27).
+OFF_ARTICLE_PATH = "blog/why-hosts-are-off"
+OFF_ARTICLE_DATE = "Dec 28, 2026"
+OFF_ARTICLE_DATE_ISO = "2026-12-28"
+OFF_ARTICLE_AS_OF = "2026-12-27"
+OFF_ARTICLE_AS_OF_LABEL = "Dec 27, 2026"
+OFF_ARTICLE_TITLE = "136 of 259 open-model hosts are off our route lists. 8 for their scores."
+# (nights, endpoints on a route list, endpoints off)
+OFF_TOTALS = (61, 123, 136)
+# (reason key, row label, endpoints). Keys match off_reason_key().
+OFF_REASONS = [
+    ("delisted", "No longer listed on OpenRouter for that model", 46),
+    ("zdr", "Lost zero data retention (ZDR)", 46),
+    ("incident", "Open incident notice for the provider", 19),
+    ("nights", "Fewer than 7 graded nights, or no graded answers yet", 11),
+    ("outside", "Score outside our reference", 8),
+    ("shadow", "Its tag would also match an endpoint we leave out", 6),
+]
+# (model label, model id, on, off), the order of the route-list files' size
+OFF_MODELS = [
+    ("DeepSeek V4.1 Flash", "deepseek/deepseek-v4.1-flash-1017", 44, 48),
+    ("GLM 5.3 Flash", "z-ai/glm-5.3-flash", 38, 34),
+    ("gpt-oss-120b", "openai/gpt-oss-120b", 16, 16),
+    ("Gemma 4 31B", "google/gemma-4-31b-it", 15, 19),
+    ("DeepSeek V4 Pro", "deepseek/deepseek-v4-pro", 6, 14),
+    ("MiMo V2.6 Pro", "xiaomi/mimo-v2.6-pro", 3, 4),
+    ("Mistral Large 4", "mistralai/mistral-large-4-0", 1, 1),
+]
+# Of the 9 hosts that fell in the Dec 20 drift post, how many are on a route list on OFF_ARTICLE_AS_OF.
+OFF_DRIFT_STILL_ON = 5
+
+
+def off_reason_key(why: str) -> str:
+    """The OFF_REASONS key for one route list's excluded "why" text."""
+    if why.startswith("delisted"):
+        return "delisted"
+    if why.startswith("lost ZDR"):
+        return "zdr"
+    if why.startswith("open incident"):
+        return "incident"
+    if why.startswith("would also match"):
+        return "shadow"
+    if why == "outside":
+        return "outside"
+    return "nights"
+
+
 # Weekly newsletter: the Substack publication (renamed from Paddock.Finance to Bitdepth.dev). Shown on every blog page.
 SUBSTACK_URL = "https://substack.com/@bitdepthdev"
 NEWSLETTER_BOX = (
@@ -1456,6 +1504,8 @@ NEWSLETTER_BOX = (
 
 # Every post on the blog, newest first: (path, date, title, one line).
 BLOG_POSTS = [
+    (OFF_ARTICLE_PATH, OFF_ARTICLE_DATE, OFF_ARTICLE_TITLE,
+     "Our route lists leave out 136 of 259 hosts of seven open models. 92 are out for listing or data retention. 8 for their scores."),
     (DRIFT_ARTICLE_PATH, DRIFT_ARTICLE_DATE, DRIFT_ARTICLE_TITLE,
      "We compare every host's last three nights with its first three. 19 of 220 moved 10 points or more. 6 of the 9 that fell are still on our route lists."),
     (PRICE_ARTICLE_PATH, PRICE_ARTICLE_DATE, PRICE_ARTICLE_TITLE,
@@ -1751,6 +1801,72 @@ def page_drift_article(abs_base: str) -> str:
     return "".join(h)
 
 
+def page_off_article(abs_base: str) -> str:
+    """/blog/why-hosts-are-off: every endpoint left off a route list, by the reason on file, as of Dec 27, 2026. A dated result."""
+    nights, n_on, n_off = OFF_TOTALS
+    total = n_on + n_off
+    r = {k: n for k, _, n in OFF_REASONS}
+    title = f"{n_off} of {total} hosts are off our route lists | Bitdepth"
+    desc = (f"Our route lists for seven open models on OpenRouter leave out {n_off} of {total} hosts. "
+            f"{r['outside']} are out for their scores. As of {OFF_ARTICLE_AS_OF_LABEL}.")
+    url = f"{abs_base}/{OFF_ARTICLE_PATH}"
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": OFF_ARTICLE_TITLE,
+                     "datePublished": OFF_ARTICLE_DATE_ISO, "author": {"@type": "Organization", "name": "Bitdepth"},
+                     "publisher": {"@type": "Organization", "name": "Bitdepth"}, "mainEntityOfPage": url, "description": desc})
+    reasons = _table(["Why a host is off the route list", "Hosts"], [(lbl, str(n)) for _, lbl, n in OFF_REASONS])
+    models = _table(["Model", "On the route list", "Off"], [(lbl, str(a), str(b)) for lbl, _, a, b in OFF_MODELS])
+    listing = r["delisted"] + r["zdr"]
+    h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
+         '<link rel="stylesheet" href="/assets/home.css">\n'
+         f'<script type="application/ld+json">{ld}</script>\n<div class="home">\n', nav("", "article")]
+    h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
+<h1>{escape(OFF_ARTICLE_TITLE)}</h1>
+<p class="sub">A host that answers well can still be the wrong host to send a request to.</p></div></div></section>
+<section class="hsec"><div class="wrap narrow"><article class="art">
+<p class="art-by">Bitdepth &middot; {OFF_ARTICLE_DATE} &middot; route lists as of {OFF_ARTICLE_AS_OF_LABEL}</p>
+<p>Our route lists name the OpenRouter hosts we would send a request to, cheapest first. As of {OFF_ARTICLE_AS_OF_LABEL} they hold {n_on} hosts across seven open models and leave out {n_off}. Only {r['outside']} of the {n_off} are out because their scores sit outside our reference.</p>
+<p>Every night we send the same prompts to every OpenRouter host of these models and grade the answers by code, no model grading another model. A host makes the route list when its score is within our reference over at least 7 graded nights and nothing else on file rules it out. These are {nights} nights, Oct 27 to {OFF_ARTICLE_AS_OF_LABEL}.</p>
+
+<h2>Why hosts are off</h2>
+<p>Each excluded host carries one reason in its route list file. Here they are, counted.</p>
+</article>
+{reasons}
+<article class="art">
+<p><b>{listing} of the {n_off} are out for listing or data retention.</b> {r['delisted']} hosts are no longer listed on OpenRouter for that model. {r['zdr']} no longer show zero data retention. A further {r['incident']} belong to providers with an open incident notice on OpenRouter's announcements page.</p>
+<p><b>{r['nights']} are too new to judge.</b> They have fewer than 7 graded nights, or no graded answers yet.</p>
+<p><b>{r['shadow']} are out for a technical reason.</b> OpenRouter reads a host tag as a prefix, so a tag like alibaba/fp8 would also send traffic to alibaba/fp8/us-east-1. When the longer tag is left out, we leave out the shorter one too, so the list can never route to a host we excluded.</p>
+
+<h2>Per model</h2>
+</article>
+{models}
+<article class="art">
+<p>DeepSeek V4 Pro has the largest share off: {OFF_MODELS[4][3]} of its {OFF_MODELS[4][2] + OFF_MODELS[4][3]} hosts. Mistral Large 4 has one host on its list.</p>
+
+<h2>What failed: the score gate is slow</h2>
+<p>The score gate goes by a host's average over all its nights. Our Dec 20 post found 9 hosts whose last three nights fell 10 points or more below their first three. As of {OFF_ARTICLE_AS_OF_LABEL}, {OFF_DRIFT_STILL_ON} of those 9 are still on our route lists. A recent fall shows in <a href="/data/v1/drift.json">drift.json</a> before it moves a host off the list. Check both.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li><b>These are reasons on file, not a judgment of any provider.</b> They come from OpenRouter's listings and our trust and incident files. We don't say why a host lost a listing or a setting.</li>
+<li><b>One reason per host.</b> A host can fail more than one check. We count the first reason on file, and a listing or data retention flag comes before the score.</li>
+<li><b>It changes nightly.</b> A host off the list today can be back next week. Last week the same files held 120 hosts on and 126 off.</li>
+<li><b>Our prompts are short and checkable.</b> A host within our reference can still be wrong for your job.</li>
+</ul>
+
+<h2>What to do</h2>
+<p>Check more than the score before you route: listing, data retention and incidents. Each route list's excluded section gives the reason word for word, and the allowed section comes as a provider block you can paste into an OpenRouter request. Start at the <a href="/leaderboard">leaderboard</a>.</p>
+<p>If you want us to test your actual jobs on cheaper models, the first report is free. <a href="/sample-report">See a sample report.</a></p>
+<p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1/routes">data/public/v1/routes</a> and <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1">data/public/v1/drift.json</a>, as of {OFF_ARTICLE_AS_OF_LABEL} ({nights} nights from Oct 27, 2026). Numbers against a stated reference. Not a claim about why any host answers as it does.</p>
+</article>
+{NEWSLETTER_BOX}
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+</div></section>
+""")
+    h.append(footer())
+    h.append("</div></body></html>\n")
+    return "".join(h)
+
+
 def page_blog(abs_base: str) -> str:
     """/blog: every post, newest first."""
     title = "Blog | Bitdepth"
@@ -1849,6 +1965,7 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             w(f"{HOST_ARTICLE_PATH}/index.html", page_host_article(abs_base))
             w(f"{PRICE_ARTICLE_PATH}/index.html", page_price_article(abs_base))
             w(f"{DRIFT_ARTICLE_PATH}/index.html", page_drift_article(abs_base))
+            w(f"{OFF_ARTICLE_PATH}/index.html", page_off_article(abs_base))
             w("blog/index.html", page_blog(abs_base))
             og_home(out / "og" / "home.png")
             written.append(out / "og" / "home.png")
@@ -1884,7 +2001,7 @@ def sitemap(site: Path, data: dict[str, Any]) -> None:
     text = p.read_text() if p.exists() else (
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     as_of = data["index"]["as_of"]
-    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/{PRICE_ARTICLE_PATH}", f"{SITE}/{DRIFT_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
+    urls = [f"{SITE}/sample-report", f"{SITE}/blog", f"{SITE}/{ARTICLE_PATH}", f"{SITE}/{AGENT_ARTICLE_PATH}", f"{SITE}/{HOST_ARTICLE_PATH}", f"{SITE}/{PRICE_ARTICLE_PATH}", f"{SITE}/{DRIFT_ARTICLE_PATH}", f"{SITE}/{OFF_ARTICLE_PATH}", f"{SITE}/leaderboard", f"{SITE}/charts"] + [f"{SITE}/m/{slug_of(m)}" for m in data["models"]]
     add = "".join(f"  <url><loc>{u}</loc><lastmod>{as_of}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n"
                   for u in urls if f"<loc>{u}</loc>" not in text)
     text = text.replace(f"<loc>{SITE}/</loc><lastmod>", f"<loc>{SITE}/</loc><lastmod>{as_of}</lastmod><x>", 1)
