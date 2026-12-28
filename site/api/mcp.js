@@ -7,7 +7,7 @@ import { FOOTER, METHOD_URL, getChanges, getDrift, getEndpoint, getIndex, getMod
 import { MIN_ROUTE_NIGHTS, blended, getRouteList, routable } from "./_lib/routes.js";
 
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "bitdepth", title: "Bitdepth", version: "0.2.0" };
+const SERVER = { name: "bitdepth", title: "Bitdepth", version: "0.2.1" };
 const INSTRUCTIONS =
   "Bitdepth grades every OpenRouter endpoint serving the same open-weight model, nightly, against a published reference, " +
   "and shows each beside its price. Start with list_models, then get_scorecard. Every number is against the stated reference; " +
@@ -200,7 +200,15 @@ async function callTool(name, args = {}) {
 const toolError = (message) => Object.assign(new Error(message), { tool: true });
 const rpcError = (code, message) => Object.assign(new Error(message), { code });
 
-async function handleMessage(msg) {
+// One line per tool call in the host's request log, so use can be counted.
+// Tool name (known tools only), client program name and outcome. No arguments, no address.
+const TOOL_NAMES = new Set(TOOLS.map((t) => t.name));
+export function usageLine(tool, userAgent, ok) {
+  const client = /^[A-Za-z][A-Za-z0-9._-]{0,39}/.exec(String(userAgent || ""))?.[0] ?? "unknown";
+  return JSON.stringify({ evt: "mcp_tool_call", tool: TOOL_NAMES.has(tool) ? tool : "unknown", client, ok });
+}
+
+async function handleMessage(msg, userAgent = "") {
   const { id, method, params } = msg || {};
   const isNotification = id === undefined || id === null;
   const reply = (result) => ({ jsonrpc: "2.0", id, result });
@@ -227,8 +235,10 @@ async function handleMessage(msg) {
       case "tools/call": {
         try {
           const data = await callTool(params?.name, params?.arguments);
+          console.log(usageLine(params?.name, userAgent, true));
           return reply({ content: [{ type: "text", text: JSON.stringify(data, null, 1) }], structuredContent: data, isError: false });
         } catch (err) {
+          console.log(usageLine(params?.name, userAgent, false));
           if (err.code) throw err;
           return reply({ content: [{ type: "text", text: err.tool ? err.message : `Upstream error: ${err.message}` }], isError: true });
         }
@@ -263,7 +273,7 @@ export default async function handler(req, res) {
     try { body = JSON.parse(body); } catch { return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }); }
   }
   const batch = Array.isArray(body);
-  const replies = (await Promise.all((batch ? body : [body]).map(handleMessage))).filter(Boolean);
+  const replies = (await Promise.all((batch ? body : [body]).map((m) => handleMessage(m, req.headers?.["user-agent"])))).filter(Boolean);
   if (replies.length === 0) return res.status(202).end();
   res.setHeader("Content-Type", "application/json");
   return res.status(200).send(JSON.stringify(batch ? replies : replies[0]));

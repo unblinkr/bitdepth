@@ -1,0 +1,38 @@
+name: publish mcp
+
+# Lists the live MCP server in the official MCP Registry. Runs when
+# server.json changes on main. The registry refuses a version it already has,
+# so bump "version" in server.json with every change. No stored secret: the
+# registry accepts this repository's GitHub identity.
+
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-mcp
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUBLISHER_VERSION: v1.8.8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the publisher
+        # Built from the tagged source, checked against the Go checksum database.
+        run: go install github.com/modelcontextprotocol/registry/cmd/publisher@${PUBLISHER_VERSION}
+      - name: Validate, log in, publish
+        run: |
+          BIN="$(go env GOPATH)/bin/publisher"
+          "$BIN" validate
+          "$BIN" login github-oidc
+          "$BIN" publish

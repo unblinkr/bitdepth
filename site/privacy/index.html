@@ -38,7 +38,7 @@ a{color:var(--ink)}
 <p>Bitdepth publishes grades of public AI endpoints. The site, the free JSON at /v1 and the MCP server need no account and no sign-in. We do not ask who you are to read them.</p>
 <h2>What we collect</h2>
 <ul>
-<li><b>Requests to the site, API and MCP server.</b> Our host, Vercel, keeps standard request logs (IP address, time, path, user agent) for a short period to run and secure the service. We use them for debugging and abuse prevention only.</li>
+<li><b>Requests to the site, API and MCP server.</b> Our host, Vercel, keeps standard request logs (IP address, time, path, user agent) for a short period to run and secure the service. We use them for debugging, abuse prevention and counting how often each tool is used.</li>
 <li><b>MCP tool calls.</b> The MCP server receives the tool name and its arguments, such as a model or endpoint name. It does not receive your conversation, and we do not store tool arguments beyond those request logs.</li>
 <li><b>Watch subscribers.</b> If you subscribe, Stripe handles payment and gives us your email address and the endpoints you chose, so we can send your nightly emails and issue your API key. We never see your card number.</li>
 <li><b>Pay per call.</b> x402 payments settle on the Base network, which is public by design. We see the paying wallet address and the amount.</li>
