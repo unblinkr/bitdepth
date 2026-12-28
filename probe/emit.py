@@ -404,10 +404,16 @@ def hold_scores(built: dict[str, Any]) -> dict[str, Any]:
             r.update(exact=None, exact_sd=None, string=None, self_agree=None, families={f: None for f in FAMILIES},
                      movement=None, movement_flag=False, nightly_exact=[], grade_columns=None,
                      grade_what_would_change=[], held=True)
+            if r.get("grade_publishes_on") == GRADES_PUBLIC_FROM:
+                del r["grade_publishes_on"]  # no date set yet
             if r["state"] in ("within", "outside"):
                 r["state"] = "held"
             eps.append(r)
-        models.append({**d, "endpoints": eps})
+        # A letter beside an exact price points at one host, so the unnamed list waits for the notice too.
+        shown = sorted(({"grade": r["grade"], "price_out_per_m": r["price_out_per_m"]} for r in eps
+                        if not r.get("held") and r.get("grade") in ("A", "B", "C", "D") and r.get("price_out_per_m") is not None),
+                       key=lambda x: (x["price_out_per_m"], x["grade"]))
+        models.append({**d, "endpoints": eps, "grade_distribution": shown})
     items = [i for i in built["drift"]["items"] if (i["model"], i["tag"]) not in held]
     return {**built, "models": models, "routes": [route_doc(d) for d in models], "drift": {**built["drift"], "items": items}}
 

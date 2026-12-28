@@ -180,6 +180,7 @@ def test_published_files_hold_everything_measured_until_the_notice_date(tmp_path
     assert pub["routes"][0]["allow"] == ["a/bf16"]
     assert {x["tag"]: x["why"] for x in pub["routes"][0]["excluded"]}["c/fp8"] == "in its provider notice period"
     assert pub["drift"]["items"] == []
+    assert len(pub["models"][0]["grade_distribution"]) <= 1
     assert built["models"][0]["endpoints"][2]["exact"] is not None  # the private build keeps the numbers
 
 
@@ -193,4 +194,6 @@ def test_live_files_carry_no_score_for_a_held_endpoint():
                 n += 1
                 assert e["held"] and e["exact"] is None and e["nightly_exact"] == [] and e["state"] not in ("within", "outside"), e["tag"]
                 assert e["grade"] in ("pending", "U") and "graded_grade" not in e
+        public = [e for e in d["endpoints"] if e.get("grade") in ("A", "B", "C", "D") and e["price_out_per_m"] is not None]
+        assert len(d["grade_distribution"]) == len(public), d["model"]
     assert n > 0
