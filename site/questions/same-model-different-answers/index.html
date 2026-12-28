@@ -83,17 +83,10 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the same model give different answers on different providers?", "acceptedAnswer": {"@type": "Answer", "text": "Because the model is only the weights. Each provider adds a serving stack: the precision the weights run at, the inference engine and kernels, batching, sampling defaults, the context window it honors, and changes made after listing. Two endpoints can differ on all of these under one model name."}}, {"@type": "Question", "name": "Does temperature zero make outputs identical across providers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Floating-point sums come out differently depending on batch composition and kernel order, so the most likely token can flip on a close call, and one flipped token changes the rest of the answer. Temperature zero removes sampling randomness, not serving differences."}}, {"@type": "Question", "name": "How can I tell which provider serves a model faithfully?", "acceptedAnswer": {"@type": "Answer", "text": "Run the same prompt with identical settings on two endpoints and compare on a task with one right answer. Read the declared precision as a declaration, pin the provider, check effective price including cache pass-through, and re-check over time. Bitdepth runs this nightly for every endpoint of the models it covers."}}]}</script>
 <style>.nav-cta{background:#1E3B2F;color:#F4EEE2!important;padding:10px 16px!important;border-radius:20px;font-weight:600;text-decoration:none;border-bottom:0!important}.subnav{border-bottom:1px solid #D9CFB8;background:#FBF8F1;font-size:13px}.subnav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:6px}.subnav span{font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:11px;color:#4E5B53}.subnav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.subnav a[aria-current]{border-bottom-color:#B8902A}</style>
+<link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><a class="wordmark" href="/">Bitdepth</a></div>
-    <nav aria-label="Site"><a href="/#how">How it works</a><a href="/sample-report">Sample report</a><a href="/leaderboard" aria-current="page">The data</a><a class="nav-cta" href="/#report">Get a free report</a></nav>
-  </div>
-</header>
-<div class="subnav"><div class="wrap"><span>The data</span><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/api-access">API</a><a href="/pricing">Data pricing</a><a href="/market">Market</a></div></div>
-
+<header class="bd-top"><div class="bd-w"><a class="bd-brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="#F4EEE2" stroke-width="1.5"></rect><rect x="6" y="16" width="3" height="6" fill="#F4EEE2"></rect><rect x="12.5" y="11" width="3" height="11" fill="#F4EEE2"></rect><rect x="19" y="6" width="3" height="16" fill="#D9B45A"></rect></svg>Bitdepth</a><nav class="bd-nav" aria-label="Site"><a href="/leaderboard">Leaderboard</a><a href="/method">Method</a><a href="/blog" aria-current="page">Research</a><a href="/about">About</a><a class="bd-cta" href="mailto:hello@bitdepth.dev?subject=Bitdepth%20ratings">Contact us</a></nav></div></header>
 <section>
   <div class="wrap narrow">
     <div class="eyebrow">Questions</div>
@@ -138,12 +131,12 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
 </section>
 
 
-<footer>
-  <div class="wrap">
-    <div><span class="fm">Bitdepth</span> · bitdepth.dev · Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-    <div>Method v1 · hello@bitdepth.dev</div>
-  </div>
-</footer>
-
+<footer class="bd-foot"><div class="bd-w"><div class="bd-cols">
+<div><b class="bd-fm">Bitdepth</b>Ratings for AI inference endpoints.</div>
+<div><b>Ratings</b><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/method#policy">Publication policy</a></div>
+<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
+<div><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></div>
+</div><div class="bd-fine"><p>Bitdepth ratings are opinions of measured output quality against a stated reference. They are not investment advice and do not describe the intent of any provider. Listed prices are read from OpenRouter.</p>
+<p>&copy; 2026 Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p></div></div></footer>
 </body>
 </html>

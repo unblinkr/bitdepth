@@ -88,11 +88,17 @@ def test_live_build_puts_ratings_home_and_board_at_leaderboard(tmp_path):
     board = (tmp_path / "leaderboard" / "index.html").read_text()
     assert "The rating standard for AI inference." in home
     assert "{{" not in home
-    assert "Who actually serves the model." in board
+    assert "The leaderboard." in board
+    assert board.index('id="board"') < board.index("What the board found")
     assert '<link rel="canonical" href="https://bitdepth.dev/leaderboard">' in board
     assert 'href="/leaderboard"' in home and 'href="/method"' in home
     assert '<link rel="canonical" href="https://bitdepth.dev/">' in home
-    assert 'class="subnav"' in board and 'class="subnav"' not in home
+    # one header and one footer, the same on every generated page, and no link to a form that is not there
+    for page in tmp_path.rglob("index.html"):
+        text = page.read_text()
+        assert text.count('<header class="bd-top">') == 1 and site.footer() in text, page
+        assert 'href="/leaderboard"' in text and 'class="subnav"' not in text, page
+        assert 'href="/#report"' not in text and 'href="/#how"' not in text, page
     assert "\u2014" not in home
     assert (tmp_path / "og" / "home.png").exists() and (tmp_path / "og" / "ratings.png").exists()
     # the earlier savings homepage stays reachable from the footer
@@ -372,3 +378,30 @@ def test_off_article_matches_the_route_lists(tmp_path):
     assert "substack.com/@bitdepthdev" in page and "\u2014" not in page
     blog = (tmp_path / "blog" / "index.html").read_text()
     assert blog.index(site.OFF_ARTICLE_PATH) < blog.index(site.DRIFT_ARTICLE_PATH)
+
+
+def test_hand_written_pages_carry_the_same_header_and_footer(tmp_path):
+    import shutil
+    for rel in site.HAND_PAGES:
+        (tmp_path / rel).mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / "site" / rel / "index.html", tmp_path / rel / "index.html")
+    site.sync_chrome(tmp_path)
+    once = {rel: (tmp_path / rel / "index.html").read_text() for rel in site.HAND_PAGES}
+    site.sync_chrome(tmp_path)
+    for rel, current in site.HAND_PAGES.items():
+        text = (tmp_path / rel / "index.html").read_text()
+        assert text == once[rel], rel  # running it every night changes nothing
+        assert site.nav("", current) in text and text.count("<header") == 1, rel
+        assert site.footer() in text and text.count("<footer") == 1, rel
+        assert text.count(site.CHROME_CSS) == 1 and 'href="/#' not in text, rel
+
+
+def test_findings_never_name_a_host_in_its_notice_period():
+    a = _ep("held/fp8", "outside", 40.0, 0.1, 0.2)
+    a["grade"] = "pending"
+    b = _ep("told/fp8", "outside", 45.0, 0.2, 0.4)
+    b["grade"] = "D"
+    m = _model([a, b, _ep("ok/fp8", "within", 90.0, 1.0, 2.0)])
+    assert "told/fp8" in site.outside_sentence(m) and "held/fp8" not in site.outside_sentence(m)
+    assert "held/fp8" not in site.headline(m)
+    assert "held/fp8" not in site.findings([m], "", site.SITE, "2026-11-04")

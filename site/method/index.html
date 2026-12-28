@@ -83,21 +83,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
 </style>
 <style>.nav-cta{background:#1E3B2F;color:#F4EEE2!important;padding:10px 16px!important;border-radius:20px;font-weight:600;text-decoration:none;border-bottom:0!important}.subnav{border-bottom:1px solid #D9CFB8;background:#FBF8F1;font-size:13px}.subnav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:6px}.subnav span{font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:11px;color:#4E5B53}.subnav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.subnav a[aria-current]{border-bottom-color:#B8902A}</style>
+<link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body>
-
-
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><a class="wordmark" href="/">Bitdepth</a></div>
-    <nav aria-label="Site"><a href="/#how">How it works</a><a href="/sample-report">Sample report</a><a href="/leaderboard" aria-current="page">The data</a><a class="nav-cta" href="/#report">Get a free report</a></nav>
-  </div>
-</header>
-<div class="subnav"><div class="wrap"><span>The data</span><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method" aria-current="page">Method</a><a href="/api-access">API</a><a href="/pricing">Data pricing</a><a href="/market">Market</a></div></div>
-
+<header class="bd-top"><div class="bd-w"><a class="bd-brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="#F4EEE2" stroke-width="1.5"></rect><rect x="6" y="16" width="3" height="6" fill="#F4EEE2"></rect><rect x="12.5" y="11" width="3" height="11" fill="#F4EEE2"></rect><rect x="19" y="6" width="3" height="16" fill="#D9B45A"></rect></svg>Bitdepth</a><nav class="bd-nav" aria-label="Site"><a href="/leaderboard">Leaderboard</a><a href="/method" aria-current="page">Method</a><a href="/blog">Research</a><a href="/about">About</a><a class="bd-cta" href="mailto:hello@bitdepth.dev?subject=Bitdepth%20ratings">Contact us</a></nav></div></header>
 <section>
   <div class="wrap narrow">
-    <div class="eyebrow">Method v1</div>
+    <div class="eyebrow">Method v1.1</div>
     <h1>How an endpoint gets a grade</h1>
     <p>This page does not change to sell anything. Every grade on any Bitdepth surface is produced by the procedure below, and the procedure is versioned; the version prints with every grade.</p>
     <div class="toc">
@@ -166,7 +158,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
         <thead><tr><th>Grade</th><th>M: match against reference</th><th>T: task accuracy</th><th>D: declared precision</th><th>R: reliability</th></tr></thead>
         <tbody>
           <tr><td class="g">A</td><td>Within the noise floor every night of the window</td><td>Not measurably below the best rated endpoint: within two standard errors of the difference, and at least 2 points</td><td>Present and unchanged</td><td>Errors under 1%, truncation under 2%, misrouted 0</td></tr>
-          <tr><td class="g">B</td><td>Within the noise floor every night</td><td>Within that allowance plus 3 points</td><td>Present or absent, unchanged</td><td>Errors under 3%</td></tr>
+          <tr><td class="g">B</td><td>Within the noise floor every night</td><td>Within that allowance plus 3 points</td><td>Absent, or declared for only part of the window</td><td>Errors under 3%</td></tr>
           <tr><td class="g">C</td><td>Outside the floor on 1 to 3 nights of 7</td><td>Within the allowance plus 8 points</td><td>Changed during the window, dated</td><td>Errors 3% to under 10%</td></tr>
           <tr><td class="g">D</td><td>Outside the floor on 4 or more nights of 7</td><td>Further below</td><td></td><td>Errors at or above 10%</td></tr>
           <tr><td class="g">U</td><td colspan="4">Unrated: fewer than 7 nights, endpoint absent on 3 or more nights, or the model had no reference on more than 20% of prompts</td></tr>
@@ -198,15 +190,15 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
         <div class="r"><span>T · task accuracy vs best</span><b>98.6 vs 99.3, 0.7 below</b></div>
         <div class="r"><span>D · declared precision</span><b>bf16, unchanged</b></div>
         <div class="r"><span>R · errors / truncation / misrouted</span><b>0.4% / 0.7% / 0</b></div>
-        <div class="why">Every column reads A. Reason printed: "all columns A; floor 4.0; method v0."</div>
+        <div class="why">Every column reads A. Reason printed: "all columns A; floor 4.0; method v1.1."</div>
       </div>
       <div class="exc">
         <div class="t"><span>Endpoint F</span><span class="grade c">C</span></div>
         <div class="r"><span>M · match, stable families</span><b>91.0, outside noise 3 of 7</b></div>
-        <div class="r"><span>T · task accuracy vs best</span><b>97.2 vs 99.3, 2.1 below</b></div>
+        <div class="r"><span>T · task accuracy vs best</span><b>97.2 vs 99.3, 2.1 below, within noise</b></div>
         <div class="r"><span>D · declared precision</span><b>fp8, changed night 5</b></div>
         <div class="r"><span>R · errors / truncation / misrouted</span><b>0.9% / 1.1% / 0</b></div>
-        <div class="why">M reads C, T reads B, D reads C, R reads A. Lowest wins. Reason printed: "match outside floor 3 of 7 nights; declared precision changed night 5."</div>
+        <div class="why">M reads C, T reads A, D reads C, R reads A. Lowest wins. Reason printed: "match outside floor 3 of 7 nights; declared precision changed night 5."</div>
       </div>
     </div>
   </div>
@@ -217,7 +209,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
     <h2>Declared versus measured</h2>
     <p>Declared precision is what the provider publishes on the router. It is recorded every night and treated as a claim: a grade holds it to consistency over time, not to truth. Measured behavior is what the endpoint returned. Agreement with the plurality is evidence that an endpoint served the same thing the reference endpoints served; it is not proof of the weights, quantization or serving configuration behind it, and Bitdepth does not claim to have verified those.</p>
     <h2 id="limits" style="margin-top:28px">What a grade does not measure</h2>
-    <p>A grade is not a ranking of models and does not say which endpoint is best. Agreement with the plurality is not the same as correctness, which is why task accuracy is a separate column with its own answer keys. The probe families are narrow by design so that a difference is attributable; they do not cover reasoning depth, coding, tool use or long-task instruction following, and a grade is not a claim about them. The 24 prompts generated each night from a recorded seed limit tuning to the set.</p>
+    <p>A grade is not a ranking of models and does not say which endpoint is best. Agreement with the plurality is not the same as correctness, which is why task accuracy is a separate column with its own answer keys. The probe families are narrow by design so that a difference is attributable; they do not cover reasoning depth, coding, tool use or long-task instruction following, and a grade is not a claim about them. The prompts generated fresh each night (12 on the deep night, 5 on the others) from a recorded seed limit tuning to the set.</p>
     <h2 id="status" style="margin-top:28px">Provisional and final</h2>
     <p>A grade reads U until seven nights exist for the endpoint. Letters are provisional until the first calibration publishes the thresholds from the first fourteen nights; from then they are final under that version of the method, and the method version prints with every grade. A later version re-grades the archive and says so.</p>
   </div>
@@ -241,7 +233,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
   <div class="wrap narrow">
     <h2>What is published where</h2>
     <ul>
-      <li><b>The Grades board</b> lists endpoints holding A or B, with the window, the floor and the reference rule. Endpoints below B are absent from the board and are not named there. The board is not the complete dataset, and says so.</li>
+      <li><b>The <a href="/leaderboard">leaderboard</a></b> lists every endpoint we measure. The letter, A to D, appears once the provider's notice period ends. Until then it reads Pending.</li>
       <li><b>The feed</b> carries every endpoint's grade with its four columns, reason, window, floor and method version, because a buyer asking about one endpoint needs the answer.</li>
       <li><b>The archive</b> keeps every nightly input unchanged, with a hashed, timestamped manifest per night.</li>
     </ul>
@@ -266,12 +258,12 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div><span class="fm">Bitdepth</span> · bitdepth.dev · Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-    <div>Method v1 · hello@bitdepth.dev</div>
-  </div>
-</footer>
-
+<footer class="bd-foot"><div class="bd-w"><div class="bd-cols">
+<div><b class="bd-fm">Bitdepth</b>Ratings for AI inference endpoints.</div>
+<div><b>Ratings</b><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/method#policy">Publication policy</a></div>
+<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
+<div><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></div>
+</div><div class="bd-fine"><p>Bitdepth ratings are opinions of measured output quality against a stated reference. They are not investment advice and do not describe the intent of any provider. Listed prices are read from OpenRouter.</p>
+<p>&copy; 2026 Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p></div></div></footer>
 </body>
 </html>

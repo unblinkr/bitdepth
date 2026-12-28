@@ -108,15 +108,10 @@ footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:no-preference){.btn,.ctas3 a{transition:background .15s ease,border-color .15s ease}}
 </style>
 <style>.nav-cta{background:#1E3B2F;color:#F4EEE2!important;padding:10px 16px!important;border-radius:20px;font-weight:600;text-decoration:none;border-bottom:0!important}.subnav{border-bottom:1px solid #D9CFB8;background:#FBF8F1;font-size:13px}.subnav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:6px}.subnav span{font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:11px;color:#4E5B53}.subnav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}.subnav a[aria-current]{border-bottom-color:#B8902A}</style>
+<link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><a class="wordmark" href="/">Bitdepth</a></div>
-    <nav aria-label="Site"><a href="/#how">How it works</a><a href="/sample-report">Sample report</a><a href="/leaderboard" aria-current="page">The data</a><a class="nav-cta" href="/#report">Get a free report</a></nav>
-  </div>
-</header>
-<div class="subnav"><div class="wrap"><span>The data</span><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/api-access">API</a><a href="/pricing">Data pricing</a><a href="/market" aria-current="page">Market</a></div></div>
+<header class="bd-top"><div class="bd-w"><a class="bd-brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="#F4EEE2" stroke-width="1.5"></rect><rect x="6" y="16" width="3" height="6" fill="#F4EEE2"></rect><rect x="12.5" y="11" width="3" height="11" fill="#F4EEE2"></rect><rect x="19" y="6" width="3" height="16" fill="#D9B45A"></rect></svg>Bitdepth</a><nav class="bd-nav" aria-label="Site"><a href="/leaderboard">Leaderboard</a><a href="/method">Method</a><a href="/blog">Research</a><a href="/about">About</a><a class="bd-cta" href="mailto:hello@bitdepth.dev?subject=Bitdepth%20ratings">Contact us</a></nav></div></header>
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
@@ -248,18 +243,13 @@ footer a:hover{text-decoration:underline}
   <div class="wrap"><div class="next"><b>Next:</b> a public table of the lowest price at each grade, for every model, updated nightly. Index firms and exchanges: <a href="mailto:hello@bitdepth.dev?subject=Market%3A%20index%20or%20venue">write to us</a>.</div></div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div><span class="fm">Bitdepth</span>Routine AI jobs moved to cheaper open models, and the nightly grades that keep them honest.<br><br>hello@bitdepth.dev<br>Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-    <div><h4>Product</h4><ul><li><a href="/leaderboard">Leaderboard</a></li><li><a href="/compare">Compare</a></li><li><a href="/market">Market</a></li></ul></div>
-    <div><h4>Trust</h4><ul><li><a href="/method">Method</a></li><li><a href="/method#policy">Publication policy</a></li><li><a href="/method#example">Worked example</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@bitdepth.dev">Contact</a></li></ul></div>
-  </div>
-</footer>
-<div class="finelines">
-  <div class="wrap"><span>Numbers against a stated reference. Not a claim about intent.</span><span>Listed prices from OpenRouter, read nightly; grades are Bitdepth's.</span></div>
-</div>
-
+<footer class="bd-foot"><div class="bd-w"><div class="bd-cols">
+<div><b class="bd-fm">Bitdepth</b>Ratings for AI inference endpoints.</div>
+<div><b>Ratings</b><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/method#policy">Publication policy</a></div>
+<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
+<div><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></div>
+</div><div class="bd-fine"><p>Bitdepth ratings are opinions of measured output quality against a stated reference. They are not investment advice and do not describe the intent of any provider. Listed prices are read from OpenRouter.</p>
+<p>&copy; 2026 Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p></div></div></footer>
 <script>
 (function(){
   var b=document.getElementById('copy'),a=document.getElementById('addr');

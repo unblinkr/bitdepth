@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import random
 import shutil
 import sys
@@ -215,7 +216,7 @@ def drift_pick(ms: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]
             continue
         for e in m["endpoints"]:
             mv = e.get("movement")
-            if e.get("state") == "outside" and e.get("movement_flag") and mv is not None and mv < 0:
+            if e.get("state") == "outside" and e.get("movement_flag") and mv is not None and mv < 0 and lettered([e]):
                 if best is None or mv < best[1].get("movement"):
                     best = (m, e)
     return best
@@ -292,13 +293,18 @@ def drift_sentence(m: dict[str, Any], e: dict[str, Any]) -> str:
             f"and {b:.0f}% over its last three. It now sits outside the reference.")
 
 
+def lettered(es: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Endpoints that may be named in a finding: not the ones still inside their provider's notice period."""
+    return [e for e in es if e.get("grade") != "pending"]
+
+
 def outside_sentence(m: dict[str, Any]) -> str:
     r = rows(m)
     pc = primary(m)
     label = {"exact": "exact match", "string": "string match"}.get(pc, pc)
     inside = [agreement(m, e) for e in r["ranked"] if agreement(m, e) is not None]
-    tags = ", ".join(e["tag"] for e in r["outside"])
-    s = (f"On {nice_name(m)}, {len(r['outside'])} of {len(m['endpoints'])} endpoints sit outside the reference: {tags}.")
+    tags = ", ".join(e["tag"] for e in lettered(r["outside"]))
+    s = (f"On {nice_name(m)}, {len(r['outside'])} of {len(m['endpoints'])} endpoints sit outside the reference{': ' + tags if tags else ''}.")
     if inside:
         s += f" Ranked endpoints run {min(inside):.0f} to {max(inside):.0f}% on {label}."
     return s
@@ -335,7 +341,7 @@ def headline(m: dict[str, Any]) -> str:
     cheapest = min(priced, key=lambda e: blended(e)) if priced else best
     s = (f"On {name}, the cheapest endpoint that matches the reference is {best['tag']} "
          f"at {money(best.get('price_out_per_m'))} per million output tokens.")
-    if cheapest is not best and cheapest.get("state") == "outside":
+    if cheapest is not best and cheapest.get("state") == "outside" and lettered([cheapest]):
         s += (f" The cheapest listed, {cheapest['tag']} at {money(cheapest.get('price_out_per_m'))}, "
               f"sits outside the reference.")
     elif r["outside"]:
@@ -545,36 +551,26 @@ def head(title: str, desc: str, url: str, og_img: str | None, preview: bool, dep
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{depth}assets/board.css">
+<link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body>
 """
 
 
-DATA_LINKS = [("/leaderboard", "Leaderboard", "board"), ("/charts", "Charts", "charts"), ("/method", "Method", "method"),
-              ("/api-access", "API", "api"), ("/pricing", "Data pricing", "pricing"), ("/market", "Market", "market")]
+LOGO = ('<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="3" fill="none" '
+        'stroke="#F4EEE2" stroke-width="1.5"></rect><rect x="6" y="16" width="3" height="6" fill="#F4EEE2"></rect>'
+        '<rect x="12.5" y="11" width="3" height="11" fill="#F4EEE2"></rect><rect x="19" y="6" width="3" height="16" fill="#D9B45A"></rect></svg>')
+NAV_LINKS = [("/leaderboard", "Leaderboard", "board"), ("/method", "Method", "method"),
+             ("/blog", "Research", "article"), ("/about", "About", "about")]
 
 
 def nav(base: str, current: str) -> str:
-    def a(href: str, label: str, on: bool) -> str:
-        return f'<a href="{href}"{" aria-current=\"page\"" if on else ""}>{label}</a>'
-
-    if base:  # the placeholder preview under /lab keeps its own two links
-        links = a(base + "/", "Leaderboard", current == "board") + a(base + "/charts", "Charts", current == "charts")
-        return f"""<header class="top"><div class="wrap">
-<div class="brand"><a class="wordmark" href="{base}/">Bitdepth</a></div>
-<nav aria-label="Site">{links}</nav>
-</div></header>
-"""
-    in_data = current not in ("home", "sample", "about", "article")
-    sub = ""
-    if in_data:
-        sub = ('<div class="subnav"><div class="wrap"><span>The data</span>'
-               + "".join(a(h, l, k == current) for h, l, k in DATA_LINKS) + "</div></div>\n")
-    return f"""<header class="top"><div class="wrap">
-<div class="brand"><a class="wordmark" href="/">Bitdepth</a></div>
-<nav aria-label="Site">{a("/#how", "How it works", False)}{a("/sample-report", "Sample report", current == "sample")}{a("/leaderboard", "The data", in_data)}<a class="nav-cta" href="/#report">Get a free report</a></nav>
-</div></header>
-{sub}"""
+    """The one site header. Every page carries it: generated pages call it, hand-written pages get it from sync_chrome."""
+    links = [(base + "/", "Leaderboard", "board"), (base + "/charts", "Charts", "charts")] if base else NAV_LINKS
+    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{l}</a>' for h, l, k in links)
+    cta = "" if base else '<a class="bd-cta" href="mailto:hello@bitdepth.dev?subject=Bitdepth%20ratings">Contact us</a>'
+    return (f'<header class="bd-top"><div class="bd-w"><a class="bd-brand" href="{base}/">{LOGO}Bitdepth</a>'
+            f'<nav class="bd-nav" aria-label="Site">{items}{cta}</nav></div></header>\n')
 
 
 def banner(preview: bool) -> str:
@@ -666,14 +662,44 @@ def untrusted_table(m: dict[str, Any]) -> str:
 
 
 def footer() -> str:
-    return """<footer><div class="wrap">
-<div><span class="fm">Bitdepth</span>Cut your AI bill. Keep the quality.<br><br>hello@bitdepth.dev<br>Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-<div><h4>Savings</h4><ul><li><a href="/#report">Free report</a></li><li><a href="/sample-report">Sample report</a></li><li><a href="/blog/five-routine-ai-jobs">The test, in full</a></li><li><a href="/blog">Blog</a></li><li><a href="/#how">How it works</a></li></ul></div>
-<div><h4>The data</h4><ul><li><a href="/leaderboard">Leaderboard</a></li><li><a href="/charts">Charts</a></li><li><a href="/method">Method</a></li><li><a href="/api-access">API</a></li><li><a href="/pricing">Data pricing</a></li><li><a href="/market">Market</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></li></ul></div>
-</div></footer>
-<div class="finelines"><div class="wrap"><span>Numbers against a stated reference. Not a claim about intent.</span><span>Listed prices from OpenRouter, read nightly; grades are Bitdepth's.</span></div></div>
+    """The one site footer. Everything that is not in the top menu is reachable from here."""
+    return """<footer class="bd-foot"><div class="bd-w"><div class="bd-cols">
+<div><b class="bd-fm">Bitdepth</b>Ratings for AI inference endpoints.</div>
+<div><b>Ratings</b><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/method#policy">Publication policy</a></div>
+<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
+<div><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></div>
+</div><div class="bd-fine"><p>Bitdepth ratings are opinions of measured output quality against a stated reference. They are not investment advice and do not describe the intent of any provider. Listed prices are read from OpenRouter.</p>
+<p>&copy; 2026 Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p></div></div></footer>
 """
+
+
+# Hand-written pages, and the menu item each one lights up.
+HAND_PAGES = {"method": "method", "about": "about", "privacy": "", "api-access": "", "pricing": "", "market": "", "watch": "",
+              "watch/thanks": "", "questions": "article", "questions/fp8-fp4-bf16": "article",
+              "questions/same-model-different-answers": "article"}
+CHROME_CSS = '<link rel="stylesheet" href="/assets/chrome.css">'
+
+
+def sync_chrome(site: Path) -> list[Path]:
+    """Give every hand-written page the same header, footer and stylesheet as the generated ones."""
+    done = []
+    for rel, current in HAND_PAGES.items():
+        p = site / rel / "index.html"
+        if not p.exists():
+            continue
+        t = p.read_text()
+        t = re.sub(r'<header class="(?:top|bd-top)">.*?</header>\s*', "", t, flags=re.S)
+        t = re.sub(r'<div class="subnav">.*?</div></div>\s*', "", t, flags=re.S)
+        t = re.sub(r'<footer\b.*?</footer>\s*', "@@FOOT@@", t, flags=re.S)
+        t = re.sub(r'<div class="finelines">.*?</div>\s*</div>\s*', "", t, flags=re.S)
+        t = re.sub(r"<body>\s*", lambda _: "<body>\n" + nav("", current), t, count=1)
+        t = t.replace("@@FOOT@@", footer()) if "@@FOOT@@" in t else t.replace("</body>", footer() + "</body>")
+        if CHROME_CSS not in t:
+            t = t.replace("</head>", CHROME_CSS + "\n</head>", 1)
+        if t != p.read_text():
+            p.write_text(t)
+        done.append(p)
+    return done
 
 
 def method_cards() -> str:
@@ -691,25 +717,26 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
     ms = lead_order(data["models"])
     as_of = data["index"]["as_of"]
     n_ep = sum(len(m["endpoints"]) for m in ms)
-    n_out = sum(1 for m in ms for e in m["endpoints"] if e.get("state") == "outside")
+    letters = [e.get("grade") for m in ms for e in m["endpoints"]]
+    n_public = sum(1 for g in letters if g in ("A", "B", "C", "D"))
+    n_rated = n_public + letters.count("pending")
     nights = data["index"].get("nights", max(model_nights(m) for m in ms))
     url = abs_base + ("/" if base else "/leaderboard")
-    title = "Who actually serves the model: the inference endpoint leaderboard | Bitdepth"
+    title = "Leaderboard: AI inference hosts rated A to D | Bitdepth"
     desc = ("Every OpenRouter endpoint for each open-weight model, graded nightly against a published reference "
             "and ranked by quality-adjusted price.")
     h = [head(title, desc, url, abs_base + "/og/board.png", preview, depth), banner(preview), nav(base, "board")]
     h.append(f"""<section class="hero"><div class="wrap hero-wrap">
-<div><div class="kick">Endpoint leaderboard</div><h1>Who actually serves the model.</h1>
-<p class="sub">Every OpenRouter endpoint for each open-weight model, sent the same prompts at temperature zero every night, graded against a published reference, and ranked by what a correct answer costs.</p></div>
+<div><div class="kick">Updated nightly</div><h1>The leaderboard.</h1>
+<p class="sub">Every host of each open-weight model, rated A to D. Same prompts, every night. Pending means the host is still in its notice period.</p></div>
 <div class="asof">Last run <b>{_md(as_of)}, {as_of[:4]}</b><br>{nights} nights measured</div>
 </div></section>
 <div class="tiles"><div class="wrap tiles-wrap">
-<div class="tile"><div class="v">{n_ep}</div><div class="l">endpoints graded</div></div>
+<div class="tile"><div class="v">{n_ep}</div><div class="l">endpoints measured</div></div>
 <div class="tile"><div class="v">{len(ms)}</div><div class="l">open-weight models</div></div>
-<div class="tile"><div class="v">{n_out}</div><div class="l">endpoints outside the reference</div></div>
+<div class="tile"><div class="v">{n_rated}</div><div class="l">rated: {n_public} public and {n_rated - n_public} pending</div></div>
 </div></div>
 <main class="wrap body">""")
-    h.append(findings(ms, base, abs_base, as_of))
     # cheapest real endpoint per model
     cards = []
     for m in ms:
@@ -721,8 +748,6 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
         cards.append(f'<a class="mc" href="{base}/m/{slug_of(m)}"><div class="mh"><h3>{escape(nice_name(m))}</h3>'
                      f'<span>{len(m["endpoints"])} endpoints</span></div><p class="hl">{escape(headline(m))}</p>'
                      f'<ol>{lis}</ol><div class="more">Full table and charts &rarr;</div></a>')
-    h.append('<div class="sec"><div class="k">Cheapest real endpoint</div><h2>Per model, the best price for the right answer.</h2>'
-             f'<div class="mcards">{"".join(cards)}</div></div>')
     # tabs
     tabs = "".join(f'<button type="button" role="tab" data-tab="t-{slug_of(m)}"{" aria-selected=\"true\"" if i == 0 else ""}>{escape(nice_name(m))}</button>' for i, m in enumerate(ms))
     panels = []
@@ -733,8 +758,11 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
                       f'<div class="ph"><p class="hl">{escape(headline(m))}</p>{share(sid + "-tbl", nice_name(m) + " endpoint leaderboard", headline(m), murl, f"{abs_base}/og/{slug_of(m)}.png")}</div>'
                       f'<div id="{sid}-tbl">{table(m)}</div>{cite(murl, m.get("as_of", as_of))}'
                       f'<p class="src">Reference: {escape(m.get("reference_rule", ""))}. <a href="{base}/m/{slug_of(m)}">Open the {escape(nice_name(m))} page</a>.</p></div>')
-    h.append(f'<div class="sec" id="board"><div class="k">The board</div><h2>Every endpoint, named.</h2>'
+    h.append(f'<div class="sec" id="board"><div class="k">The board</div><h2>Pick a model.</h2>'
              f'<div class="tabs" role="tablist">{tabs}</div>{"".join(panels)}</div>')
+    h.append('<div class="sec"><div class="k">Cheapest real endpoint</div><h2>Per model, the best price for the right answer.</h2>'
+             f'<div class="mcards">{"".join(cards)}</div></div>')
+    h.append(findings(ms, base, abs_base, as_of))
     h.append(f'<div class="sec"><div class="k">Method</div><h2>How this board is measured.</h2>{method_cards()}</div>')
     h.append(f"""<div class="sec two-up">
 <div class="m dark"><h3>Get the data</h3><p>The same figures as JSON, one file per model, rewritten every night.</p><code>{SITE}/data/v1/index.json</code></div>
@@ -749,7 +777,7 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
 def findings(ms: list[dict[str, Any]], base: str, abs_base: str, as_of: str) -> str:
     """What the board found: the model with the most endpoints outside the reference, and the biggest drift."""
     out = []
-    lead = next((m for m in ms if not is_first_look(m) and rows(m)["outside"]), None)
+    lead = next((m for m in ms if not is_first_look(m) and lettered(rows(m)["outside"])), None)
     if lead:
         r = rows(lead)
         pc = primary(lead)
@@ -758,7 +786,7 @@ def findings(ms: list[dict[str, Any]], base: str, abs_base: str, as_of: str) -> 
             f'<div style="display:flex;gap:12px;padding:6px 0;border-bottom:1px solid {LINE}"><b style="flex:1">{escape(e["tag"])}</b>'
             + f'<span style="width:64px;text-align:right">{pct(agreement(lead, e))}</span>'
             + f'<span class="muted" style="width:170px">{"not listed since " + _md(delisted(lead, e)) if delisted(lead, e) else "still listed"}</span></div>'
-            for e in r["outside"])
+            for e in lettered(r["outside"]))
         sent = outside_sentence(lead)
         murl = f"{abs_base}/m/{slug_of(lead)}"
         out.append(f'<div class="card" id="f-out"><div class="ch"><h3>{escape(nice_name(lead))}: outside the reference</h3>'
@@ -959,8 +987,10 @@ def og_board(data: dict[str, Any], path: Path, preview: bool) -> None:
     d.text((64, 196), "the model.", font=_font("DejaVuSerif.ttf", 72), fill=CREAM)
     ms = data["models"]
     n_ep = sum(len(m["endpoints"]) for m in ms)
-    n_out = sum(1 for m in ms for e in m["endpoints"] if e.get("state") == "outside")
-    stats = [(str(n_ep), "endpoints graded"), (str(len(ms)), "open-weight models"), (str(n_out), "outside the reference")]
+    letters = [e.get("grade") for m in ms for e in m["endpoints"]]
+    n_public = sum(1 for g in letters if g in ("A", "B", "C", "D"))
+    n_rated = n_public + letters.count("pending")
+    stats = [(str(n_ep), "endpoints measured"), (str(len(ms)), "open-weight models"), (str(n_rated), "rated A to D")]
     x = 64
     for v, l in stats:
         d.text((x, 360), v, font=_font("Inter-SemiBold.otf", 64), fill=CREAM)
@@ -1099,7 +1129,7 @@ ICON = {
 
 HOME_TEMPLATE = ROOT / "probe" / "templates" / "home.html"
 HERO_MODEL = "deepseek/deepseek-v4-pro"
-GRADE_FILL = {"A": "#0B1F3A", "B": "#1E4FD8", "C": "#6F8FCF", "D": "#C2410C"}
+GRADE_FILL = {"A": "#1E3B2F", "B": "#5E8F78", "C": "#B8902A", "D": "#7A2A35"}
 
 
 def home_hero(data: dict[str, Any]) -> str:
@@ -1107,6 +1137,10 @@ def home_hero(data: dict[str, Any]) -> str:
     m = next((x for x in data["models"] if x.get("model") == HERO_MODEL), None)
     pts = [e for e in (m or {}).get("grade_distribution", [])
            if e.get("grade") in GRADE_FILL and e.get("price_out_per_m") is not None]
+    if len(pts) < 3:  # the usual model has no letters tonight: show the one with the most
+        m = max(data["models"], key=lambda x: len(x.get("grade_distribution", [])), default=None)
+        pts = [e for e in (m or {}).get("grade_distribution", [])
+               if e.get("grade") in GRADE_FILL and e.get("price_out_per_m") is not None]
     if not m or len(pts) < 3:
         return ""
     name = nice_name(m)
@@ -1121,7 +1155,7 @@ def home_hero(data: dict[str, Any]) -> str:
     svg = [f'<svg viewBox="0 0 460 250" width="100%" role="img" aria-label="{name} endpoints: rating against listed output price, '
            f'${lo:.2f} to ${hi:.2f} per million tokens" style="display: block; padding: 10px 6px 0">']
     for g, y in rows_y.items():
-        svg.append(f'<line x1="56" y1="{y}" x2="440" y2="{y}" stroke="#E3E8F0"></line>'
+        svg.append(f'<line x1="56" y1="{y}" x2="440" y2="{y}" stroke="#D9CFB8"></line>'
                    f'<text x="30" y="{y + 7}" font-size="20" font-weight="600" fill="{GRADE_FILL[g]}" font-family="Source Serif 4, Georgia, serif">{g}</text>')
     last: dict[str, tuple[float, int]] = {}
     for e in sorted(pts, key=lambda e: e["price_out_per_m"]):
@@ -1130,31 +1164,31 @@ def home_hero(data: dict[str, Any]) -> str:
         n = n + 1 if x - px_prev < 16 else 0
         last[e["grade"]] = (x, n)
         y = rows_y[e["grade"]] + (0 if n == 0 else (10 if n % 2 else -10))
-        svg.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{GRADE_FILL[e["grade"]]}" stroke="#FFFFFF" stroke-width="2"></circle>')
-    svg.append('<line x1="56" y1="214" x2="440" y2="214" stroke="#9AA8BC"></line>')
+        svg.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{GRADE_FILL[e["grade"]]}" stroke="#FBF8F1" stroke-width="2"></circle>')
+    svg.append('<line x1="56" y1="214" x2="440" y2="214" stroke="#A9A08C"></line>')
     for v in (lo, (lo + hi) / 2, hi):
-        svg.append(f'<text x="{px(v)}" y="232" font-size="11" fill="#5B6B82" text-anchor="middle" font-family="Inter, sans-serif">${v:.2f}</text>')
-    svg.append('<text x="248" y="248" font-size="11" fill="#5B6B82" text-anchor="middle" font-family="Inter, sans-serif">'
+        svg.append(f'<text x="{px(v)}" y="232" font-size="11" fill="#4E5B53" text-anchor="middle" font-family="Inter, sans-serif">${v:.2f}</text>')
+    svg.append('<text x="248" y="248" font-size="11" fill="#4E5B53" text-anchor="middle" font-family="Inter, sans-serif">'
                'Listed output price, $ per million tokens</text></svg>')
     best = [e for e in pts if e["grade"] == "A"]
     cheapest_a = min((e["price_out_per_m"] for e in best), default=None)
     stats = [("Endpoints rated", str(len(pts))), ("Price range", f"${lo:.2f}-{hi:.2f}"),
              ("Lowest A-rated", f"${cheapest_a:.2f}" if cheapest_a is not None else "none")]
     cells = "".join(
-        f'<div style="padding: 14px 20px;{" border-right: 1px solid #E3E8F0;" if i < 2 else ""}"><div style="font-size: 12px; color: #5B6B82">{k}</div>'
+        f'<div style="padding: 14px 20px;{" border-right: 1px solid #D9CFB8;" if i < 2 else ""}"><div style="font-size: 12px; color: #4E5B53">{k}</div>'
         f'<div style="font-family: \'JetBrains Mono\', monospace; font-size: 17px; font-weight: 500; white-space: nowrap">{v}</div></div>'
         for i, (k, v) in enumerate(stats))
-    return f"""<figure style="margin: 0; background: #FFFFFF; color: #0E1726; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,0.35); overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid #E3E8F0; gap: 12px; flex-wrap: wrap">
+    return f"""<figure style="margin: 0; background: #FBF8F1; color: #14291F; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,0.35); overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid #D9CFB8; gap: 12px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5B6B82">Ratings monitor</span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4E5B53">Ratings monitor</span>
 <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; font-weight: 600">{name}</span>
 </div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2E7D4F; background: #E8F5EC; padding: 5px 10px; border-radius: 20px">Updated nightly</span>
 </div>
 {"".join(svg)}
-<p style="margin: 0; padding: 4px 22px 14px; font-size: 13px; color: #4A5A70">Price does not predict the rating.</p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E3E8F0">{cells}</div>
+<p style="margin: 0; padding: 4px 22px 14px; font-size: 13px; color: #4E5B53">Price does not predict the rating.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #D9CFB8">{cells}</div>
 </figure>"""
 
 
@@ -1167,7 +1201,7 @@ def page_home(data: dict[str, Any], abs_base: str) -> str:
     t = HOME_TEMPLATE.read_text()
     for k, v in {"TITLE": title, "DESC": desc, "URL": abs_base + "/", "OG": abs_base + "/og/ratings.png",
                  "N_ENDPOINTS": str(sum(len(m["endpoints"]) for m in ms)), "N_MODELS": str(len(ms)),
-                 "HERO": home_hero(data)}.items():
+                 "HERO": home_hero(data), "NAV": nav("", "home"), "FOOTER": footer()}.items():
         t = t.replace("{{" + k + "}}", v)
     return t
 
@@ -1246,7 +1280,7 @@ def page_sample(abs_base: str) -> str:
 <p>You change one setting per job. If the report finds less than $50 a month to save, it says so and tells you not to bother.</p></div>
 <div class="dsec fine"><p>About this sample: five test jobs written by Bitdepth, short and without tool calls. It is a small test. Real jobs can pass at different rates, which is why your report runs on your own.</p></div>
 </div>
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/bill-savings#report">Get my free report</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1343,7 +1377,7 @@ def page_article(abs_base: str) -> str:
 <p class="art-by">The raw data for this test is public: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/routine/2026-11-13-pass2">data/routine/2026-11-13-pass2</a>. Numbers against a stated answer. Not a claim about why any host answers as it does.</p>
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/bill-savings#report">Get my free report</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1589,7 +1623,7 @@ def page_agent_article(abs_base: str) -> str:
 <p class="art-by">Counts and costs for this test are public: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/agentlogs/2026-11-19">data/agentlogs/2026-11-19</a>. Log text stays private. Numbers against a stated reference, not a claim about why any model answers as it does.</p>
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/bill-savings#report">Get my free report</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1653,7 +1687,7 @@ def page_host_article(abs_base: str) -> str:
 <p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1/or">data/public/v1/or</a>, as of {HOST_ARTICLE_DATE} (40 nights from Oct 27, 2026). Numbers against a stated reference. Not a claim about why any host answers as it does.</p>
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/leaderboard">See the leaderboard</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1722,7 +1756,7 @@ def page_price_article(abs_base: str) -> str:
 <p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/runs">data/runs/&lt;date&gt;/endpoints.json</a> for every night from Oct 27 to {PRICE_ARTICLE_DATE}, counted with <code>probe/pricewatch.py</code>. Numbers only. Not a claim about why any price moved.</p>
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/leaderboard">See the leaderboard</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1793,7 +1827,7 @@ def page_drift_article(abs_base: str) -> str:
 <p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1">data/public/v1/drift.json and data/public/v1/routes</a>, and <a href="https://github.com/unblinkr/bitdepth/tree/main/data/trend">data/trend/2026-12-20.json</a>, as of {DRIFT_ARTICLE_DATE} ({nights} nights from Oct 27, 2026). Numbers against a stated reference. Not a claim about why any host answers as it does.</p>
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/leaderboard">See the leaderboard</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1859,7 +1893,7 @@ def page_off_article(abs_base: str) -> str:
 <p class="art-by">Source: <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1/routes">data/public/v1/routes</a> and <a href="https://github.com/unblinkr/bitdepth/tree/main/data/public/v1">data/public/v1/drift.json</a>, as of {OFF_ARTICLE_AS_OF_LABEL} ({nights} nights from Oct 27, 2026). Numbers against a stated reference. Not a claim about why any host answers as it does.</p>
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/leaderboard">See the leaderboard</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1869,21 +1903,21 @@ def page_off_article(abs_base: str) -> str:
 
 def page_blog(abs_base: str) -> str:
     """/blog: every post, newest first."""
-    title = "Blog | Bitdepth"
-    desc = "Tests of real and sample AI jobs on cheaper models: what moved, what failed, and what it cost."
+    title = "Research | Bitdepth"
+    desc = "What the nightly tests show about AI hosts, prices and cheaper models."
     url = f"{abs_base}/blog"
     h = [head(title, desc, url, abs_base + "/og/home.png", False, "/"),
          '<link rel="stylesheet" href="/assets/home.css">\n<div class="home">\n', nav("", "article")]
     items = "".join(f'<h2><a href="/{p}">{escape(t)}</a></h2><p class="art-by">{escape(d)}</p><p>{escape(line)}</p>'
                     for p, d, t, line in BLOG_POSTS)
     h.append(f"""<section class="lhero shero"><div class="wrap"><div class="lhead">
-<h1>Blog</h1>
+<h1>Research</h1>
 <p class="sub">{escape(desc)}</p></div></div></section>
 <section class="hsec"><div class="wrap narrow"><article class="art">
 {items}
 </article>
 {NEWSLETTER_BOX}
-<div class="lcta" style="margin-top:36px"><a class="btn" href="/#report">Get my free report</a></div>
+<div class="lcta" style="margin-top:36px"><a class="btn" href="/leaderboard">See the leaderboard</a></div>
 </div></section>
 """)
     h.append(footer())
@@ -1915,24 +1949,24 @@ def og_home(path: Path) -> None:
 
 
 def og_ratings(path: Path) -> None:
-    """Share card for the ratings homepage: navy ground, the headline, the A to D scale."""
+    """Share card for the ratings homepage: pine ground, the headline, the A to D scale."""
     from PIL import Image, ImageDraw
 
     W, H = 1200, 630
-    im = Image.new("RGB", (W, H), "#0B1F3A")
+    im = Image.new("RGB", (W, H), "#1E3B2F")
     d = ImageDraw.Draw(im)
     for x in range(0, W, 22):
         for y in range(0, H, 22):
-            d.point((x, y), fill="#1A3152")
-    d.text((64, 60), "BITDEPTH", font=_font("Inter-SemiBold.otf", 24), fill="#8FB0FF")
-    d.text((64, 130), "The rating standard", font=_font("DejaVuSerif.ttf", 76), fill="#FFFFFF")
-    d.text((64, 222), "for AI inference.", font=_font("DejaVuSerif.ttf", 76), fill="#FFFFFF")
-    for i, (g, col) in enumerate([("A", "#FFFFFF"), ("B", "#8FB0FF"), ("C", "#6F8FCF"), ("D", "#E07A4A")]):
+            d.point((x, y), fill="#2A4A3C")
+    d.text((64, 60), "BITDEPTH", font=_font("Inter-SemiBold.otf", 24), fill="#D9B45A")
+    d.text((64, 130), "The rating standard", font=_font("DejaVuSerif.ttf", 76), fill="#F4EEE2")
+    d.text((64, 222), "for AI inference.", font=_font("DejaVuSerif.ttf", 76), fill="#F4EEE2")
+    for i, (g, col) in enumerate([("A", "#F4EEE2"), ("B", "#8FBFA6"), ("C", "#D9B45A"), ("D", "#E0949E")]):
         x = 64 + i * 150
         d.rectangle((x, 380, x + 120, 500), outline=col, width=3)
         d.text((x + 38, 400), g, font=_font("DejaVuSerif.ttf", 72), fill=col)
     d.text((64, H - 64), "Every endpoint serving an open-weight model, rated nightly.   bitdepth.dev",
-           font=_font("Inter-Regular.otf", 24), fill="#C8D4E6")
+           font=_font("Inter-Regular.otf", 24), fill="#BFCBC2")
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, optimize=True)
 
@@ -2006,7 +2040,6 @@ def sitemap(site: Path, data: dict[str, Any]) -> None:
                   for u in urls if f"<loc>{u}</loc>" not in text)
     text = text.replace(f"<loc>{SITE}/</loc><lastmod>", f"<loc>{SITE}/</loc><lastmod>{as_of}</lastmod><x>", 1)
     if "<x>" in text:
-        import re
         text = re.sub(r"<x>[0-9-]+</lastmod>", "", text)
     text = text.replace("</urlset>", add + "</urlset>")
     p.write_text(text)
@@ -2037,6 +2070,7 @@ def main(argv: list[str] | None = None) -> int:
             print("moved the hand-written home page to site/compare/index.html")
         written = build(data, site, "", False, SITE, home=True)
         sitemap(site, data)
+        written += sync_chrome(site)
     print(f"wrote {len(written)} files")
     return 0
 

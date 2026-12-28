@@ -17,13 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/board.css">
+<link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<div class="brand"><a class="wordmark" href="/">Bitdepth</a></div>
-<nav aria-label="Site"><a href="/#how">How it works</a><a href="/sample-report">Sample report</a><a href="/leaderboard" aria-current="page">The data</a><a class="nav-cta" href="/#report">Get a free report</a></nav>
-</div></header>
-<div class="subnav"><div class="wrap"><span>The data</span><a href="/leaderboard" aria-current="page">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/api-access">API</a><a href="/pricing">Data pricing</a><a href="/market">Market</a></div></div>
+<header class="bd-top"><div class="bd-w"><a class="bd-brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="#F4EEE2" stroke-width="1.5"></rect><rect x="6" y="16" width="3" height="6" fill="#F4EEE2"></rect><rect x="12.5" y="11" width="3" height="11" fill="#F4EEE2"></rect><rect x="19" y="6" width="3" height="16" fill="#D9B45A"></rect></svg>Bitdepth</a><nav class="bd-nav" aria-label="Site"><a href="/leaderboard" aria-current="page">Leaderboard</a><a href="/method">Method</a><a href="/blog">Research</a><a href="/about">About</a><a class="bd-cta" href="mailto:hello@bitdepth.dev?subject=Bitdepth%20ratings">Contact us</a></nav></div></header>
 <section class="hero"><div class="wrap hero-wrap">
 <div><div class="kick">google/gemma-4-31b-it &middot; 34 endpoints</div><h1>Gemma 4 31B</h1>
 <p class="sub big">On Gemma 4 31B, the cheapest endpoint that matches the reference is primeintellect/fp8 at $0.13 per million output tokens. 3 of 34 endpoints sit outside the reference.</p>
@@ -63,11 +60,11 @@
 <div class="m"><h3>Drift</h3><p>The mean of the last three nights against the first three. A move of more than 10 points reads as improving or worsening; anything smaller is stable.</p></div>
 <div class="m"><h3>How to cite</h3><p>Every chart and table carries a cite line with the date. Copy it with the figure. Wrong model name or missing endpoint? <a href="mailto:hello@bitdepth.dev?subject=Leaderboard%20correction">Tell us</a>.</p></div>
 </div></div>
-</main><footer><div class="wrap">
-<div><span class="fm">Bitdepth</span>Cut your AI bill. Keep the quality.<br><br>hello@bitdepth.dev<br>Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</div>
-<div><h4>Savings</h4><ul><li><a href="/#report">Free report</a></li><li><a href="/sample-report">Sample report</a></li><li><a href="/blog/five-routine-ai-jobs">The test, in full</a></li><li><a href="/blog">Blog</a></li><li><a href="/#how">How it works</a></li></ul></div>
-<div><h4>The data</h4><ul><li><a href="/leaderboard">Leaderboard</a></li><li><a href="/charts">Charts</a></li><li><a href="/method">Method</a></li><li><a href="/api-access">API</a></li><li><a href="/pricing">Data pricing</a></li><li><a href="/market">Market</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></li></ul></div>
-</div></footer>
-<div class="finelines"><div class="wrap"><span>Numbers against a stated reference. Not a claim about intent.</span><span>Listed prices from OpenRouter, read nightly; grades are Bitdepth's.</span></div></div>
+</main><footer class="bd-foot"><div class="bd-w"><div class="bd-cols">
+<div><b class="bd-fm">Bitdepth</b>Ratings for AI inference endpoints.</div>
+<div><b>Ratings</b><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/method#policy">Publication policy</a></div>
+<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
+<div><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></div>
+</div><div class="bd-fine"><p>Bitdepth ratings are opinions of measured output quality against a stated reference. They are not investment advice and do not describe the intent of any provider. Listed prices are read from OpenRouter.</p>
+<p>&copy; 2026 Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p></div></div></footer>
 <script src="/assets/share.js" defer></script></body></html>
