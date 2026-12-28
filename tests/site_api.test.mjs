@@ -147,7 +147,7 @@ test("row: 503 without payTo, bare probe 402, paid bare 400, 404, then 402 chall
 
   const idx = mockRes();
   await publicHandler(req({ query: { path: "or/deepseek/deepseek-v4-pro.json" } }), idx);
-  const tag = idx.parsed().endpoints[0].tag;
+  const tag = idx.parsed().endpoints.find((e) => !e.held).tag;
 
   res = mockRes();
   await rowHandler(req({ query: { model: "deepseek/deepseek-v4-pro", endpoint: tag } }), res);
@@ -167,6 +167,16 @@ test("row: 503 without payTo, bare probe 402, paid bare 400, 404, then 402 chall
   assert.equal(ch.resource.serviceName, "Bitdepth");
   assert.match(ch.resource.iconUrl, /\.png$/);
   assert.ok(ch.accepts[0].description.length <= 500);
+
+  // The example in the challenge has to be a row we can sell, and a held row is refused before any payment.
+  const eg = idx.parsed().endpoints.find((e) => e.tag === bz.info.input.queryParams.endpoint);
+  assert.ok(eg && !eg.held, "the documented example endpoint is public");
+  const held = idx.parsed().endpoints.find((e) => e.held);
+  if (held) {
+    res = mockRes();
+    await rowHandler(req({ query: { model: "deepseek/deepseek-v4-pro", endpoint: held.tag } }), res);
+    assert.equal(res.statusCode, 409);
+  }
 });
 
 test("row: paid flow with stubbed facilitator serves the full row", async () => {
@@ -184,7 +194,7 @@ test("row: paid flow with stubbed facilitator serves the full row", async () => 
 
   const idx = mockRes();
   await publicHandler(req({ query: { path: "or/deepseek/deepseek-v4-pro.json" } }), idx);
-  const tag = idx.parsed().endpoints[0].tag;
+  const tag = idx.parsed().endpoints.find((e) => !e.held).tag;
 
   const pay = (value, to) => Buffer.from(JSON.stringify({
     x402Version: 2,
@@ -289,7 +299,7 @@ test("watch key: same key as the email, unlocks the row only while the subscript
 
   const idx = mockRes();
   await publicHandler(req({ query: { path: "or/deepseek/deepseek-v4-pro.json" } }), idx);
-  const tag = idx.parsed().endpoints[0].tag;
+  const tag = idx.parsed().endpoints.find((e) => !e.held).tag;
   const q = { model: "deepseek/deepseek-v4-pro", endpoint: tag };
   const stripe = (status) => async () => new Response(JSON.stringify({ status }));
 
