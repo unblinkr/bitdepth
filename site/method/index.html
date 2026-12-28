@@ -160,7 +160,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
   <div class="wrap narrow">
     <div class="eyebrow">Rubric v1.1</div>
     <h2>Four columns, lowest wins, reason printed</h2>
-    <p class="muted">One grade per model, endpoint and window (7 nights by default). M: match on the model's stable families. T: task accuracy, pooled over the window, as points below the best rated endpoint for that model, read against its own noise. D: declared precision present and unchanged. R: reliability. Latency class and price are shown, not graded. All four column values print with the letter.</p>
+    <p class="muted">One grade per model, endpoint and window (7 nights by default). M: match on the model's stable families. T: task accuracy, pooled over the window, as points below the best rated endpoint for that model, read against its own noise. D: declared precision present and unchanged. R: reliability. Rate-limited requests are not counted as errors. Latency class and price are shown, not graded. All four column values print with the letter.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Grade</th><th>M: match against reference</th><th>T: task accuracy</th><th>D: declared precision</th><th>R: reliability</th></tr></thead>
