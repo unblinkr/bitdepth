@@ -114,10 +114,10 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
       <table>
         <thead><tr><th>Letter</th><th>Definition</th></tr></thead>
         <tbody>
-          <tr><td class="g">A</td><td>The endpoint's output matches the reference within noise every night, its task accuracy is not measurably below the best endpoint for the model, its precision is declared, and it almost never fails.</td></tr>
+          <tr><td class="g">A</td><td>The endpoint's output matches the reference within noise every night, its task accuracy is not measurably below the best rated endpoint for the model, its precision is declared, and it almost never fails.</td></tr>
           <tr><td class="g">B</td><td>Close to the reference, with one column short of A by a small, measured margin, most often an undeclared precision or a few points of accuracy.</td></tr>
-          <tr><td class="g">C</td><td>A measurable departure: accuracy clearly below the best endpoint, output outside the noise floor on some nights, a precision label that changed, or errors on 3% or more of requests.</td></tr>
-          <tr><td class="g">D</td><td>A material departure: accuracy far below the best endpoint, output outside the noise floor on most nights, or errors on 10% or more of requests.</td></tr>
+          <tr><td class="g">C</td><td>A measurable departure: accuracy clearly below the best rated endpoint, output outside the noise floor on some nights, a precision label that changed, or errors on 3% or more of requests.</td></tr>
+          <tr><td class="g">D</td><td>A material departure: accuracy far below the best rated endpoint, output outside the noise floor on most nights, or errors on 10% or more of requests.</td></tr>
           <tr><td class="g">U</td><td>Unrated: too few measured nights in the window to give a letter.</td></tr>
           <tr><td class="g">Pending</td><td>Rated, and held during the provider notice period before publication.</td></tr>
         </tbody>
@@ -160,12 +160,12 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
   <div class="wrap narrow">
     <div class="eyebrow">Rubric v1.1</div>
     <h2>Four columns, lowest wins, reason printed</h2>
-    <p class="muted">One grade per model, endpoint and window (7 nights by default). M: match on the model's stable families. T: task accuracy, pooled over the window, as points below the best endpoint for that model, read against its own noise. D: declared precision present and unchanged. R: reliability. Latency class and price are shown, not graded. All four column values print with the letter.</p>
+    <p class="muted">One grade per model, endpoint and window (7 nights by default). M: match on the model's stable families. T: task accuracy, pooled over the window, as points below the best rated endpoint for that model, read against its own noise. D: declared precision present and unchanged. R: reliability. Latency class and price are shown, not graded. All four column values print with the letter.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Grade</th><th>M: match against reference</th><th>T: task accuracy</th><th>D: declared precision</th><th>R: reliability</th></tr></thead>
         <tbody>
-          <tr><td class="g">A</td><td>Within the noise floor every night of the window</td><td>Not measurably below the best endpoint: within two standard errors of the difference, and at least 2 points</td><td>Present and unchanged</td><td>Errors under 1%, truncation under 2%, misrouted 0</td></tr>
+          <tr><td class="g">A</td><td>Within the noise floor every night of the window</td><td>Not measurably below the best rated endpoint: within two standard errors of the difference, and at least 2 points</td><td>Present and unchanged</td><td>Errors under 1%, truncation under 2%, misrouted 0</td></tr>
           <tr><td class="g">B</td><td>Within the noise floor every night</td><td>Within that allowance plus 3 points</td><td>Present or absent, unchanged</td><td>Errors under 3%</td></tr>
           <tr><td class="g">C</td><td>Outside the floor on 1 to 3 nights of 7</td><td>Within the allowance plus 8 points</td><td>Changed during the window, dated</td><td>Errors 3% to under 10%</td></tr>
           <tr><td class="g">D</td><td>Outside the floor on 4 or more nights of 7</td><td>Further below</td><td></td><td>Errors at or above 10%</td></tr>
