@@ -127,3 +127,45 @@ def test_rate_limits_are_not_errors():
             for s, e in [("ok", None)] * 8 + [("error", "http 429: limited")] * 3 + [("error", "http 502: bad")]]
     f = night_figures("x", rows, {}, {})
     assert (f["rows"], f["errors"], f["rate_limited"], f["ok"]) == (9, 1, 3, 8)
+
+
+def ratings_with_declared(per_date_label):
+    # one endpoint "x", all other columns A, with a per-date declared precision label
+    per_night = {d: {"x": fig()} for d in DATES}
+    decl = {d: {"x": per_date_label(d)} for d in DATES}
+    return rate_model(DATES, per_night, decl, FAMS, {d: 0.0 for d in DATES})["x"]
+
+
+def test_undeclared_then_declared_is_b_not_c():
+    # a host that starts declaring a precision partway is not penalised as if it changed
+    r = ratings_with_declared(lambda d: "unknown" if d <= "2026-12-03" else "fp8")
+    assert r["columns"]["D"]["letter"] == "B"
+    assert r["columns"]["D"]["changed"] is False
+    assert r["columns"]["D"]["declared_nights"] == 4
+    assert r["grade"] == "B"
+    assert "declared precision on 4 of 7 nights" in r["reason"]
+
+
+def test_declared_value_change_is_c():
+    # a real change between two declared precisions still reads C
+    r = ratings_with_declared(lambda d: "fp8" if d <= "2026-12-03" else "fp4")
+    assert r["columns"]["D"]["letter"] == "C"
+    assert r["columns"]["D"]["changed"] is True
+    assert r["grade"] == "C"
+
+
+def test_declared_whole_window_is_a():
+    r = ratings_with_declared(lambda d: "fp8")
+    assert r["columns"]["D"]["letter"] == "A" and r["grade"] == "A"
+
+
+def test_what_would_change_partial_declaration_reads_as_held_not_absent():
+    from probe.grade import what_would_change
+    rating = {"grade": "B", "columns": {
+        "M": {"letter": "A", "nights_outside": 0, "nights": 7},
+        "T": {"letter": "A", "task_pct": 90.0, "points_below_best": 1.0, "allowance": 6.5, "graded_prompts": 150},
+        "D": {"letter": "B", "declared": "fp8", "changed": False, "declared_nights": 4, "window_nights": 7},
+        "R": {"letter": "A", "error_pct": 0.0, "truncation_pct": 0.0, "misrouted": 0}}}
+    lines = what_would_change(rating)
+    assert len(lines) == 1 and lines[0].startswith("Declared precision: declared on 4 of 7 nights")
+    assert "—" not in " ".join(lines)

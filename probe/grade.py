@@ -161,6 +161,10 @@ def what_would_change(rating: dict[str, Any]) -> list[str]:
         if d["changed"]:
             lines.append("Declared precision: changed during the window. This column rates A after a full "
                          "window with one declared precision.")
+        elif d.get("declared_nights"):
+            lines.append(f"Declared precision: declared on {d['declared_nights']} of "
+                         f"{d.get('window_nights')} nights in the window. This column rates A after a full "
+                         "window with one declared precision.")
         else:
             lines.append("Declared precision: not declared on OpenRouter. This column rates A when a "
                          "precision is declared and stays the same for the window.")
@@ -232,9 +236,10 @@ def rate_model(
                  if gap is not None else T_MIN_ALLOWANCE)
         tl = _letter_t(gap, allow)
         labels = [declared.get(d, {}).get(t) for d in present]
-        changed = len(set(labels)) > 1
-        known = any(x and x != "unknown" for x in labels)
-        dl = "C" if changed else ("A" if known else "B")
+        decl_known = [x for x in labels if x and x != "unknown"]
+        changed = len(set(decl_known)) > 1
+        declared_all = bool(labels) and all(x and x != "unknown" for x in labels)
+        dl = "C" if changed else ("A" if declared_all else "B")
         rows = sum(per_night[d][t]["rows"] for d in present)
         okn = sum(per_night[d][t]["ok"] for d in present)
         err = 100.0 * sum(per_night[d][t]["errors"] for d in present) / rows if rows else 0.0
@@ -249,7 +254,8 @@ def rate_model(
         if tl not in ("A", "U"):
             reasons.append(f"task accuracy {gap} points below the best endpoint (noise allowance {allow})")
         if dl == "B":
-            reasons.append("declared precision absent")
+            reasons.append(f"declared precision on {len(decl_known)} of {len(present)} nights"
+                           if decl_known else "declared precision absent")
         if dl == "C":
             reasons.append("declared precision changed in the window")
         if rl != "A":
@@ -260,7 +266,8 @@ def rate_model(
                 "M": {"letter": m, "nights_outside": outside, "nights": len(present)},
                 "T": {"letter": tl, "task_pct": task_mean[t], "points_below_best": gap,
                       "allowance": allow, "graded_prompts": task_n[t]},
-                "D": {"letter": dl, "declared": labels[-1] if labels else None, "changed": changed},
+                "D": {"letter": dl, "declared": labels[-1] if labels else None, "changed": changed,
+                      "declared_nights": len(decl_known), "window_nights": len(present)},
                 "R": {"letter": rl, "error_pct": round(err, 2), "truncation_pct": round(trunc, 2), "misrouted": mis},
             },
             "reason": "; ".join(reasons) if reasons else "all columns A",
