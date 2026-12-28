@@ -198,7 +198,12 @@ def rate_model(
         else:  # figures from before method v1.1 carry only the nightly percentage
             vals = [x["task"] for x in nights if x["task"] is not None]
             task_mean[t], task_n[t] = (round(sum(vals) / len(vals), 1) if vals else None), 0
-    best_tag = max((t for t in tags if task_mean[t] is not None), key=lambda t: task_mean[t], default=None)
+    # Only an endpoint present on enough nights to be rated itself can set the bar for the rest.
+    # On 2026-12-27 an endpoint absent on 3 or more nights set it at 93.3 on few prompts.
+    def rateable(t: str) -> bool:
+        return sum(1 for d in window_dates if t in per_night.get(d, {}) and per_night[d][t]["ok"] > 0) > len(window_dates) - 3
+    best_tag = max((t for t in tags if task_mean[t] is not None and rateable(t)),
+                   key=lambda t: task_mean[t], default=None)
     best = task_mean[best_tag] if best_tag else None
 
     out: dict[str, dict[str, Any]] = {}

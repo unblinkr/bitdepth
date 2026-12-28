@@ -111,3 +111,11 @@ def test_what_would_change_names_the_binding_columns_only():
     assert len(lines) == 1 and lines[0].startswith("Declared precision: not declared")
     assert what_would_change({"grade": "A", "columns": rating["columns"]}) == []
     assert "—" not in " ".join(lines)
+
+
+def test_an_unrateable_endpoint_does_not_set_the_bar():
+    # y is present on 4 of 7 nights, so it is U; its high score must not lower x
+    r = run({"x": lambda d: fig(task=90.0),
+             "y": lambda d: fig(task=99.0) if d <= "2026-12-04" else fig(ok=0, task=None)})
+    assert r["y"]["grade"] == "U"
+    assert r["x"]["grade"] == "A" and r["x"]["columns"]["T"]["points_below_best"] == 0.0
