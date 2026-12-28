@@ -316,3 +316,59 @@ def test_drift_article_matches_the_nightly_files(tmp_path):
     assert "—" not in page and site.SUBSTACK_URL in page
     blog = (tmp_path / "blog" / "index.html").read_text()
     assert blog.index(site.DRIFT_ARTICLE_PATH) < blog.index(site.PRICE_ARTICLE_PATH)
+
+
+def test_off_article_matches_the_route_lists(tmp_path):
+    """Every number in the Dec 28 why-hosts-are-off post is rebuilt from the route lists for Dec 27, 2026."""
+    import collections
+    import re
+    from probe import emit
+    built = emit.build(ROOT / "data" / "trend", ROOT / "data" / "runs", site.OFF_ARTICLE_AS_OF)
+    nights, n_on, n_off = site.OFF_TOTALS
+    assert built["index"]["as_of"] == site.OFF_ARTICLE_AS_OF and built["index"]["nights"] == nights
+    assert len(built["routes"]) == len(site.OFF_MODELS) == 7
+    # Trust flags read the latest state on file, so a host flagged after the article's date may have
+    # moved category since. Those hosts are left out of the exact count and allowed as slack.
+    def late(why):
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", why)
+        return bool(m) and m.group(1) > site.OFF_ARTICLE_AS_OF and not why.startswith("would also match")
+    by_model = {r["model"]: r for r in built["routes"]}
+    reasons, slack, on, off = collections.Counter(), 0, 0, 0
+    for lbl, model, a, b in site.OFF_MODELS:
+        r = by_model[model]
+        lt = sum(1 for x in r["excluded"] if late(x["why"]))
+        slack += lt
+        assert len(r["allowed"]) <= a <= len(r["allowed"]) + lt and len(r["excluded"]) - lt <= b <= len(r["excluded"]), model
+        on += len(r["allowed"])
+        off += len(r["excluded"])
+        reasons.update(site.off_reason_key(x["why"]) for x in r["excluded"] if not late(x["why"]))
+    assert n_on + n_off == on + off
+    assert sum(n for _, _, n in site.OFF_REASONS) == n_off == sum(b for *_, b in site.OFF_MODELS)
+    assert n_on == sum(a for _, _, a, _ in site.OFF_MODELS)
+    share = {lbl: b / (a + b) for lbl, _, a, b in site.OFF_MODELS}
+    assert max(share, key=share.get) == site.OFF_MODELS[4][0] == "DeepSeek V4 Pro"
+    assert site.OFF_MODELS[6][0] == "Mistral Large 4" and site.OFF_MODELS[6][2] == 1
+    for key, _, n in site.OFF_REASONS:
+        assert reasons[key] <= n <= reasons[key] + slack, key
+    if slack == 0:
+        assert dict(reasons) == {k: n for k, _, n in site.OFF_REASONS}
+    # The published files on the article's date agree exactly.
+    pub = [json.loads(f.read_text()) for f in sorted((DATA / "routes").glob("*/*.json"))]
+    if all(p["as_of"] == site.OFF_ARTICLE_AS_OF for p in pub):
+        c = collections.Counter(site.off_reason_key(x["why"]) for p in pub for x in p["excluded"])
+        assert dict(c) == {k: n for k, _, n in site.OFF_REASONS}
+        assert sum(len(p["allowed"]) for p in pub) == n_on
+    # The 9 hosts that fell in the Dec 20 drift post: how many are on a route list now.
+    still = sum(1 for _, model, tag, *_ in site.DRIFT_DOWN if tag in by_model[model]["allow"])
+    assert len(site.DRIFT_DOWN) == 9
+    if slack == 0:
+        assert still == site.OFF_DRIFT_STILL_ON
+    data = site.load(DATA)
+    site.build(data, tmp_path, "", False, site.SITE, home=True)
+    page = (tmp_path / site.OFF_ARTICLE_PATH / "index.html").read_text()
+    for _, lbl, n in site.OFF_REASONS:
+        assert f"<td><b>{lbl}</b></td><td class=\"num\">{n}</td>" in page, lbl
+    assert site.OFF_ARTICLE_TITLE in page and f"{site.OFF_DRIFT_STILL_ON} of those 9" in page
+    assert "substack.com/@bitdepthdev" in page and "\u2014" not in page
+    blog = (tmp_path / "blog" / "index.html").read_text()
+    assert blog.index(site.OFF_ARTICLE_PATH) < blog.index(site.DRIFT_ARTICLE_PATH)
