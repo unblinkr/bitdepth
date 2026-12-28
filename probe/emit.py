@@ -99,6 +99,55 @@ NOTICED: dict[str, dict[str, tuple[str, ...]]] = {
             "inference-net/fp4", "inference-net/us", "modal/fp4", "parasail/fast", "parasail/fp8",
             "sail-research/fp4", "sail-research/us", "siliconflow/fp8"),
     },
+    # Batch 2: notices sent 2026-12-21 and 22, endpoints read from each sent email. SambaNova was in this
+    # batch and is left out: held on Mancy's decision of Dec 28 2026.
+    "2026-12-30": {
+        "deepseek/deepseek-v4-pro": (
+            "alibaba/fp8", "alibaba/fp8/us-east-1", "baidu/fp8", "relace/fp4",
+        ),
+        "deepseek/deepseek-v4.1-flash-1017": (
+            "alibaba", "ambient/fp4", "baidu/fp8", "cohere/fp8", "digitalocean", "doubleword/fp8",
+            "inceptron/fp4", "makora/fp8", "morph/fast", "morph/fp8", "near-ai", "nebius/fp4",
+            "pareto-inference/fp8", "primalabs", "primeintellect", "reka", "relace/fp4", "river",
+            "wafer/mxfp4", "wafer/us",
+        ),
+        "google/gemma-4-31b-it": (
+            "akashml/fp4", "friendli/zdr", "kt", "makora/fp8", "primeintellect/fp8",
+        ),
+        "openai/gpt-oss-120b": (
+            "digitalocean", "near-ai/fp4", "nebius/fp4", "primeintellect/fp4",
+        ),
+        "xiaomi/mimo-v2.6-pro": (
+            "primalabs/fp8",
+        ),
+        "z-ai/glm-5.3-flash": (
+            "baidu/fp8", "cohere/nvfp4", "digitalocean", "doubleword/fp4", "friendli/zdr",
+            "inceptron/fp8", "kt", "makora/fp4", "near-ai/fp8", "nebius/fp4", "pareto-inference/nvfp4",
+            "reka", "relace/fp4", "river", "wafer/nvfp4", "wafer/us",
+        ),
+    },
+    # Batch 3: notices sent 2026-12-27 and 28, endpoints read from each sent email.
+    "2027-01-04": {
+        "deepseek/deepseek-v4.1-flash-1017": (
+            "cloudflare", "featherless/fp8", "google-vertex/global", "ionstream", "mistral/fp8",
+            "pearl-research/fp4", "stepfun/fp8", "streamlake/fp8", "tenstorrent/fp8",
+        ),
+        "google/gemma-4-31b-it": (
+            "chutes/fp4", "nextbit/fp4", "open-inference/bf16",
+        ),
+        "mistralai/mistral-large-4-0": (
+            "mistral/zdr",
+        ),
+        "openai/gpt-oss-120b": (
+            "cerebras/fp16", "google-vertex/global",
+        ),
+        "xiaomi/mimo-v2.6-pro": (
+            "xiaomi/fp8",
+        ),
+        "z-ai/glm-5.3-flash": (
+            "darkbloom/fp4", "mistral/fp8", "modelrun/fp4", "z-ai/fp8",
+        ),
+    },
 }
 
 

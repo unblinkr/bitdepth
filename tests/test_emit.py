@@ -197,3 +197,12 @@ def test_live_files_carry_no_score_for_a_held_endpoint():
         public = [e for e in d["endpoints"] if e.get("grade") in ("A", "B", "C", "D") and e["price_out_per_m"] is not None]
         assert len(d["grade_distribution"]) == len(public), d["model"]
     assert n > 0
+
+
+def test_notice_dates_leave_sambanova_held_and_name_each_endpoint_once():
+    seen = [(m, t) for by_model in emit.NOTICED.values() for m, tags in by_model.items() for t in tags]
+    assert len(seen) == len(set(seen))
+    assert not any(t.split("/")[0] == "sambanova" for _, t in seen)
+    assert emit.public_from("deepseek/deepseek-v4.1-flash-1017", "inceptron/fp4") == "2026-12-30"
+    assert emit.public_from("openai/gpt-oss-120b", "cerebras/fp16") == "2027-01-04"
+    assert emit.public_from("openai/gpt-oss-120b", "groq") == emit.GRADES_PUBLIC_FROM
