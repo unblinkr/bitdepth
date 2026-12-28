@@ -119,3 +119,11 @@ def test_an_unrateable_endpoint_does_not_set_the_bar():
              "y": lambda d: fig(task=99.0) if d <= "2026-12-04" else fig(ok=0, task=None)})
     assert r["y"]["grade"] == "U"
     assert r["x"]["grade"] == "A" and r["x"]["columns"]["T"]["points_below_best"] == 0.0
+
+
+def test_rate_limits_are_not_errors():
+    from probe.grade import night_figures
+    rows = [{"pinned_tag": "x", "status": s, "error": e, "prompt_id": "p", "output": "1"}
+            for s, e in [("ok", None)] * 8 + [("error", "http 429: limited")] * 3 + [("error", "http 502: bad")]]
+    f = night_figures("x", rows, {}, {})
+    assert (f["rows"], f["errors"], f["rate_limited"], f["ok"]) == (9, 1, 3, 8)

@@ -11,7 +11,7 @@ Four columns, lowest wins, reason printed:
   allowance (not measurably below the best); B: within the allowance plus 3; C: plus 8;
   D: further. Method v1.1, from 2026-12-15.
 - D, declared precision. A: present and unchanged; B: absent and unchanged; C: changed.
-- R, reliability. A: errors under 1%, truncation under 2%, misrouted 0; B: errors under 3%;
+- R, reliability. Rate limits (http 429) are counted apart and are not errors. A: errors under 1%, truncation under 2%, misrouted 0; B: errors under 3%;
   C: 3% to under 10%; D: 10% or more.
 U (unrated) when the endpoint has fewer than WINDOW measured nights in the window, was
 absent on 3 or more of them, or the model had no reference on more than 20% of prompts.
@@ -52,6 +52,9 @@ def night_figures(
 ) -> dict[str, Any]:
     """One endpoint on one night: match by family, task accuracy, error, truncation, misroute."""
     mine = [r for r in rows if r["pinned_tag"] == tag and r["status"] != "skipped_budget"]
+    # A 429 is a capacity limit on the shared OpenRouter pool, not a failed answer. It is counted
+    # apart and leaves the reliability column; an endpoint limited all night still reads as absent.
+    limited = [r for r in mine if r["status"] == "error" and str(r.get("error") or "").startswith("http 429")]
     ok = [r for r in mine if r["status"] == "ok"]
     m_hit: Counter = Counter()
     m_n: Counter = Counter()
@@ -76,8 +79,9 @@ def night_figures(
         "task": _pct(t_hit, t_n),
         "task_hit": t_hit,
         "task_n": t_n,
-        "rows": len(mine),
-        "errors": sum(1 for r in mine if r["status"] == "error"),
+        "rows": len(mine) - len(limited),
+        "rate_limited": len(limited),
+        "errors": sum(1 for r in mine if r["status"] == "error") - len(limited),
         "misrouted": sum(1 for r in mine if r["status"] == "misrouted"),
         "truncated": sum(1 for r in ok if r.get("finish_reason") == "length"),
         "ok": len(ok),
