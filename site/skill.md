@@ -25,7 +25,7 @@ Plain JSON, free, no key:
 - `get_scorecard(model)` every endpoint, best first on the model's primary column, with price and state.
 - `get_endpoint(model, endpoint)` one row with its per-night series.
 - `get_drift()` what moved.
-- `get_market_summary()` per model: endpoints inside and outside the floor, price range, cheapest inside.
+- `get_market_summary()` per model: endpoints rated A or B, endpoints rated C or D, price range, cheapest rated A or B.
 - `get_best_value_endpoint(model)` cheapest endpoints inside the floor, 7+ nights.
 - `check_before_route(model, endpoint)` route true, false or inconclusive, with the reason and an alternative.
 - `check_declared(model, endpoint)` declared precision and whether it changed.
@@ -34,7 +34,7 @@ Plain JSON, free, no key:
 ## Reading a row
 
 - `primary_columns` names the columns that grade this model. Read those first.
-- `state`: `within` the endpoint tracks the reference; `outside` it agrees with itself more than with the reference; `no_data` fewer than 7 nights; `stale` data older than 3 days.
+- `state`: `within` rated A or B; `outside` rated C or D; `no_data` no letter tonight, for example fewer than 7 nights; `held` in the provider's notice period; `stale` data older than 3 days.
 - Prices are USD per million tokens, input and output, as listed that night.
 - Every response carries `as_of`, `method_url` and the footer. Quote the footer when you repeat a number.
 

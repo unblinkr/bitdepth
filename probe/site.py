@@ -53,7 +53,7 @@ SAGE = "#BFCBC2"
 
 STATE_LABEL = {
     "within": "Matches reference",
-    "outside": "Outside reference",
+    "outside": "Below B",
     "no_data": "First look",
     "stale": "Stale",
     "held": "In notice period",
@@ -294,7 +294,7 @@ def drift_sentence(m: dict[str, Any], e: dict[str, Any]) -> str:
     last3 = [p["exact"] for p in pts[-3:]]
     a, b = sum(first3) / len(first3), sum(last3) / len(last3)
     return (f"On {nice_name(m)}, {e['tag']} matched the reference on {a:.0f}% of prompts over its first three nights "
-            f"and {b:.0f}% over its last three. It now sits outside the reference.")
+            f"and {b:.0f}% over its last three. It is now rated {e.get('grade') or 'below B'}.")
 
 
 def lettered(es: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -309,7 +309,7 @@ def outside_sentence(m: dict[str, Any]) -> str:
     inside = [agreement(m, e) for e in r["ranked"] if agreement(m, e) is not None]
     tags = ", ".join(e["tag"] for e in lettered(r["outside"]))
     n = len(r["ranked"]) + len(r["outside"]) if r["held"] else len(m["endpoints"])
-    s = (f"On {nice_name(m)}, {len(r['outside'])} of {n} endpoints{' with public results' if r['held'] else ''} sit outside the reference{': ' + tags if tags else ''}.")
+    s = (f"On {nice_name(m)}, {len(r['outside'])} of {n} endpoints{' with public results' if r['held'] else ''} are rated C or D{': ' + tags if tags else ''}.")
     if inside:
         s += f" Ranked endpoints run {min(inside):.0f} to {max(inside):.0f}% on {label}."
     return s
@@ -352,14 +352,14 @@ def headline(m: dict[str, Any]) -> str:
     if r["held"] and public == 1:
         return f"One {name} endpoint has public results so far: {best['tag']}, {price}. It matches the reference."
     among = f"Of the {public} {name} endpoints with public results" if r["held"] else f"On {name}"
-    s = f"{among}, the best value that matches the reference is {best['tag']}, {price}."
+    s = f"{among}, the best value rated A or B is {best['tag']}, {price}."
     if cheapest is not best and cheapest.get("state") == "outside" and lettered([cheapest]):
         s += (f" The cheapest listed, {cheapest['tag']} at {money(cheapest.get('price_out_per_m'))}, "
-              f"sits outside the reference.")
+              f"is rated {cheapest.get('grade') or 'C or D'}.")
     elif r["outside"]:
-        s += f" {len(r['outside'])} of {public if r['held'] else n} sit{'s' if len(r['outside']) == 1 else ''} outside the reference."
+        s += f" {len(r['outside'])} of {public if r['held'] else n} {'is' if len(r['outside']) == 1 else 'are'} rated C or D."
     else:
-        s += f" All {len(r['ranked'])} match it."
+        s += f" All {len(r['ranked'])} are rated A or B."
     return s
 
 
@@ -630,7 +630,9 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
     def tr(e: dict[str, Any], rank: str) -> str:
         st = e.get("state", "no_data")
         label = STATE_LABEL.get(st, st)
-        if st == "no_data":
+        if st == "no_data" and (e.get("nights") or 0) >= MIN_NIGHTS:
+            label = "No rating tonight"
+        elif st == "no_data":
             label = f"First look, {e.get('nights') or 0} night{'s' if (e.get('nights') or 0) != 1 else ''}"
         gone = delisted(m, e)
         if gone:
@@ -649,10 +651,10 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
         body.append(tr(e, str(i)))
     if limit is None:
         if r["first"]:
-            body.append(f'<tr class="div"><td colspan="11">First look: fewer than {MIN_NIGHTS} nights, not ranked</td></tr>')
+            body.append(f'<tr class="div"><td colspan="11">Not rated tonight</td></tr>')
             body.extend(tr(e, "") for e in r["first"])
         if r["outside"]:
-            body.append('<tr class="div out"><td colspan="11">Outside the reference</td></tr>')
+            body.append('<tr class="div out"><td colspan="11">Rated C or D</td></tr>')
             body.extend(tr(e, "") for e in r["outside"])
         if r["held"]:
             body.append('<tr class="div"><td colspan="11">In notice period: the letter and scores publish once the provider has had five business days</td></tr>')
@@ -722,7 +724,7 @@ def method_cards() -> str:
     return f"""<div class="method">
 <div class="m"><h3>The reference</h3><p>For each model, the answer most endpoints declaring full precision (bf16 or fp16) give at temperature zero. Where fewer than two declare it, the plurality answer across all endpoints. <a href="/method">Method</a>.</p></div>
 <div class="m"><h3>Agreement and self-agreement</h3><p>Agreement is how often an endpoint gives the reference answer. Self-agreement is how often it gives its own answer twice. An endpoint that agrees with itself far more than with the reference is serving something different.</p></div>
-<div class="m"><h3>How rank works</h3><p>Endpoints that match the reference are ranked by quality-adjusted price: the blended price, (3 &times; input + output) &divide; 4 per million tokens, divided by agreement. A cheap endpoint that misses the reference is never shown as the cheapest.</p></div>
+<div class="m"><h3>How rank works</h3><p>Endpoints rated A or B are ranked by quality-adjusted price: the blended price, (3 &times; input + output) &divide; 4 per million tokens, divided by agreement. A cheap endpoint rated C or D is never shown as the cheapest.</p></div>
 <div class="m"><h3>First look</h3><p>An endpoint needs {MIN_NIGHTS} nights before it is ranked. Until then it shows its night count and its numbers, with no rank.</p></div>
 <div class="m"><h3>Drift</h3><p>The mean of the last three nights against the first three. A move of more than 10 points reads as improving or worsening; anything smaller is stable.</p></div>
 <div class="m"><h3>How to cite</h3><p>Every chart and table carries a cite line with the date. Copy it with the figure. Wrong model name or missing endpoint? <a href="mailto:hello@bitdepth.dev?subject=Leaderboard%20correction">Tell us</a>.</p></div>
@@ -805,8 +807,8 @@ def findings(ms: list[dict[str, Any]], base: str, abs_base: str, as_of: str) -> 
             for e in lettered(r["outside"]))
         sent = outside_sentence(lead)
         murl = f"{abs_base}/m/{slug_of(lead)}"
-        out.append(f'<div class="card" id="f-out"><div class="ch"><h3>{escape(nice_name(lead))}: outside the reference</h3>'
-                   f'{share("f-out", nice_name(lead) + ": outside the reference", sent, murl, f"{abs_base}/og/{slug_of(lead)}.png")}</div>'
+        out.append(f'<div class="card" id="f-out"><div class="ch"><h3>{escape(nice_name(lead))}: rated C or D</h3>'
+                   f'{share("f-out", nice_name(lead) + ": rated C or D", sent, murl, f"{abs_base}/og/{slug_of(lead)}.png")}</div>'
                    f'<p class="hl">{escape(sent)}</p><div style="margin:12px 0">{lis}</div><p class="muted">{label}, mean over every night listed.</p>'
                    f'{cite(murl, lead.get("as_of", as_of))}<div class="more"><a href="{base}/m/{slug_of(lead)}">Full table &rarr;</a></div></div>')
     pick = drift_pick(ms)
@@ -839,9 +841,9 @@ def page_model(data: dict[str, Any], m: dict[str, Any], base: str, depth: str, p
 <div class="asof">Last run <b>{_md(as_of)}, {as_of[:4]}</b><br>{model_nights(m)} nights measured</div>
 </div></section>
 <div class="tiles"><div class="wrap tiles-wrap">
-<div class="tile"><div class="v">{len(r["ranked"])}</div><div class="l">match the reference</div></div>
-<div class="tile"><div class="v">{len(r["first"]) + len(r["held"])}</div><div class="l">new, or in a notice period</div></div>
-<div class="tile"><div class="v">{len(r["outside"])}</div><div class="l">outside the reference</div></div>
+<div class="tile"><div class="v">{len(r["ranked"])}</div><div class="l">rated A or B</div></div>
+<div class="tile"><div class="v">{len(r["first"]) + len(r["held"])}</div><div class="l">not rated, or in a notice period</div></div>
+<div class="tile"><div class="v">{len(r["outside"])}</div><div class="l">rated C or D</div></div>
 </div></div>
 <main class="wrap body">
 <div class="sec" id="table"><div class="k">The board</div><h2>Every endpoint, named.</h2>
@@ -852,12 +854,12 @@ def page_model(data: dict[str, Any], m: dict[str, Any], base: str, depth: str, p
 <div class="sec" id="price"><div class="k">Price against agreement</div><h2>Cheap and wrong sits low on the left.</h2>
 <div class="card chart"><div class="ch"><p class="muted">Each dot is one endpoint. Across: blended price per million tokens. Up: agreement with the reference.</p>
 {share("sc-" + s, name + ": price against agreement", hl, url + "#price")}</div>
-<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Outside reference</div>
+<div class="legend"><span class="lg pine"></span>Rated A or B<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Rated C or D</div>
 {chart_scatter(m, "sc-" + s)}{cite(url + "#price", as_of)}</div></div>
 <div class="sec" id="nightly"><div class="k">Night by night</div><h2>Does an endpoint change?</h2>
 <div class="card chart"><div class="ch"><p class="muted">Exact match with the reference each night, one line per endpoint. &#215; marks a night with no row.</p>
 {share("ag-" + s, name + ": agreement night by night", hl, url + "#nightly")}</div>
-<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Outside reference</div>
+<div class="legend"><span class="lg pine"></span>Rated A or B<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Rated C or D</div>
 {chart_agreement(m, "ag-" + s)}{cite(url + "#nightly", as_of)}</div></div>
 <div class="sec" id="badge"><div class="k">For providers</div><h2>Graded by Bitdepth.</h2>
 <div class="two-up"><div class="m"><p>An endpoint that matches the reference can show this badge on its docs or pricing page. It links back to its row here, and it updates every night.</p>
@@ -906,7 +908,7 @@ def page_charts(data: dict[str, Any], base: str, depth: str, preview: bool, abs_
     h.append(f'<div class="sec"><div class="k">All models</div><div class="grid2">'
              f'<div class="card chart" id="c-quant"><div class="ch"><h3>Declared quantization against measured state</h3>'
              f'{share("cq", "Declared quantization against measured state", "What endpoints declare, against how they measure.", url + "#c-quant")}</div>'
-             f'<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Outside reference</div>'
+             f'<div class="legend"><span class="lg pine"></span>Rated A or B<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Rated C or D</div>'
              f'{chart_quant(ms, "cq", 560)}{cite(url, as_of)}</div>'
              f'<div class="card chart" id="c-drift"><div class="ch"><h3>Moved this period</h3></div>'
              f'<p class="muted">Mean exact match of the last three nights against the first three.</p><ul class="drift">{dl}</ul>{cite(url, as_of)}</div>'

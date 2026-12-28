@@ -208,7 +208,7 @@ footer .fm{font-family:var(--display);font-size:16px;color:var(--ink)}
     var cb = document.createElement("input"); cb.type = "checkbox"; cb.value = spec;
     cb.addEventListener("change", function(){ if (cb.checked) picked.set(spec, label + " / " + e.tag); else picked.delete(spec); render(); });
     var t = document.createElement("span"); t.className = "t"; t.textContent = e.tag;
-    var st = document.createElement("span"); st.className = "st " + (e.state || ""); st.textContent = e.state === "within" ? "Matches reference" : (e.state === "outside" ? "Off reference" : (e.held ? "In notice period" : "New, still measuring"));
+    var st = document.createElement("span"); st.className = "st " + (e.state || ""); st.textContent = e.state === "within" ? "Rated A or B" : (e.state === "outside" ? "Rated C or D" : (e.held ? "In notice period" : (e.nights >= 7 ? "No rating tonight" : "New, still measuring")));
     var m = document.createElement("span"); m.className = "meta";
     m.textContent = "Declared " + fmt(e.declared_quant) + " · " + (e.price_out_per_m != null ? "$" + e.price_out_per_m + " per million output tokens" : "price not listed");
     el.appendChild(cb); el.appendChild(t); el.appendChild(st); el.appendChild(m);

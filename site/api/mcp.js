@@ -11,7 +11,7 @@ const SERVER = { name: "bitdepth", title: "Bitdepth", version: "0.2.0" };
 const INSTRUCTIONS =
   "Bitdepth grades every OpenRouter endpoint serving the same open-weight model, nightly, against a published reference, " +
   "and shows each beside its price. Start with list_models, then get_scorecard. Every number is against the stated reference; " +
-  "state 'outside' means the endpoint agrees with itself more than with the reference. Method: " + METHOD_URL;
+  "state 'within' means rated A or B, 'outside' means rated C or D. Method: " + METHOD_URL;
 
 const str = (description) => ({ type: "string", description });
 const TOOLS = [
@@ -172,8 +172,8 @@ async function callTool(name, args = {}) {
     const { doc, row } = await needEndpoint(args);
     let route, reason;
     if (routable(row)) { route = true; reason = `inside the noise floor over ${row.nights} nights`; }
-    else if (row.state === "outside") { route = false; reason = "outside the noise floor: agrees with itself more than with the reference"; }
-    else { route = "inconclusive"; reason = row.state === "stale" ? "data older than 3 nights" : row.trust_reason ? row.trust_reason : row.held ? "in its provider notice period; no public result yet" : `only ${row.nights ?? 0} nights; ${MIN_ROUTE_NIGHTS} needed`; }
+    else if (row.state === "outside") { route = false; reason = row.grade === "C" || row.grade === "D" ? `rated ${row.grade}: ${row.grade_reason || "see the method page"}` : "outside the noise floor: agrees with itself more than with the reference"; }
+    else { route = "inconclusive"; reason = row.state === "stale" ? "data older than 3 nights" : row.trust_reason ? row.trust_reason : row.held ? "in its provider notice period; no public result yet" : (row.nights ?? 0) >= MIN_ROUTE_NIGHTS ? "no rating tonight" : `only ${row.nights ?? 0} nights; ${MIN_ROUTE_NIGHTS} needed`; }
     return envelope(doc, {
       model: doc.model, endpoint: row.tag, route, reason, state: row.state, nights: row.nights, declared_quant: row.declared_quant,
       alternative: route === true ? null : bestValue(doc, 1)[0] ?? null,

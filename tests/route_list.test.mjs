@@ -63,7 +63,7 @@ test("routes: every model has a route list that agrees with check_before_route",
     const trustWhy = new Map((doc.untrusted || []).map((u) => [u.tag, u.reason]));
     for (const e of r.excluded) {
       if (trustWhy.has(e.tag)) assert.equal(e.why, trustWhy.get(e.tag));
-      else assert.match(e.why, /^(outside|stale|only \d+ nights; 7 needed|would also match .+|in its provider notice period)$/);
+      else assert.match(e.why, /^(outside|stale|only \d+ nights; 7 needed|would also match .+|in its provider notice period|rated [CD]|no rating tonight)$/);
     }
     if (r.allow.length) assert.deepEqual(r.openrouter, { provider: { only: r.allow, sort: "price", allow_fallbacks: true } });
     else assert.equal(r.openrouter, null);

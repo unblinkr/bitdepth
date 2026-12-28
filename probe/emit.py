@@ -179,6 +179,13 @@ STATE_RULE = (
 )
 
 
+PUBLIC_STATE_RULE = (
+    "the letter decides: within when rated A or B, outside when rated C or D; no_data when there is no letter; "
+    "delisted, zdr_lost or incident when a trust check fails; stale when the data is more than "
+    f"{STALE_DAYS} days old; held while the provider is in its notice period"
+)
+
+
 def primary_columns(slug: str, families: dict[str, Any]) -> list[str]:
     if slug in PRIMARY_COLUMNS:
         return PRIMARY_COLUMNS[slug]
@@ -334,12 +341,16 @@ def exclusion_reason(r: dict[str, Any]) -> str:
     if r.get("trust_reason"):
         return r["trust_reason"]
     s = r.get("state")
+    if r.get("grade") in ("C", "D"):
+        return f"rated {r['grade']}"
     if s == "outside":
         return "outside"
     if s == "stale":
         return "stale"
     if r.get("held"):
         return "in its provider notice period"
+    if (r.get("nights") or 0) >= MIN_ROUTE_NIGHTS:
+        return "no rating tonight"
     return f"only {r.get('nights') or 0} nights; {MIN_ROUTE_NIGHTS} needed"
 
 
@@ -431,6 +442,19 @@ def build(trend_dir: Path, runs_dir: Path, date: str | None, today: str | None =
     return {"models": models, "routes": [route_doc(d) for d in models], "index": index, "drift": drift_doc(models, as_of, t["window"])}
 
 
+def letter_state(r: dict[str, Any]) -> str | None:
+    """Published state of an endpoint past its notice date: the letter decides. A or B is within, C or D
+    is outside. With no letter there is no verdict. Trust flags, stale data and new endpoints keep theirs."""
+    if r.get("state") not in ("within", "outside", "no_data"):
+        return r.get("state")
+    g = r.get("grade")
+    if g in ("A", "B"):
+        return "within"
+    if g in ("C", "D"):
+        return "outside"
+    return "no_data" if r["state"] == "outside" else r["state"]
+
+
 def hold_scores(built: dict[str, Any]) -> dict[str, Any]:
     """The published view: no score, state or letter for an endpoint until its provider's notice date.
 
@@ -446,7 +470,7 @@ def hold_scores(built: dict[str, Any]) -> dict[str, Any]:
         for r in d["endpoints"]:
             publishes = public_from(d["model"], r["tag"])
             if as_of >= publishes:
-                eps.append(r)
+                eps.append({**r, "state": letter_state(r)})
                 continue
             held.add((d["model"], r["tag"]))
             r = {k: v for k, v in r.items() if k not in ("graded_state", "graded_grade")}
@@ -464,6 +488,8 @@ def hold_scores(built: dict[str, Any]) -> dict[str, Any]:
                        key=lambda x: (x["price_out_per_m"], x["grade"]))
         models.append({**d, "endpoints": eps, "grade_distribution": shown})
     items = [i for i in built["drift"]["items"] if (i["model"], i["tag"]) not in held]
+    for d in models:
+        d["state_rule"] = PUBLIC_STATE_RULE
     return {**built, "models": models, "routes": [route_doc(d) for d in models], "drift": {**built["drift"], "items": items}}
 
 

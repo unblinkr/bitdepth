@@ -206,3 +206,13 @@ def test_notice_dates_leave_sambanova_held_and_name_each_endpoint_once():
     assert emit.public_from("deepseek/deepseek-v4.1-flash-1017", "inceptron/fp4") == "2026-12-30"
     assert emit.public_from("openai/gpt-oss-120b", "cerebras/fp16") == "2027-01-04"
     assert emit.public_from("openai/gpt-oss-120b", "groq") == emit.GRADES_PUBLIC_FROM
+
+
+def test_public_state_follows_the_letter():
+    f = emit.letter_state
+    assert f({"state": "outside", "grade": "A"}) == "within"
+    assert f({"state": "within", "grade": "C"}) == "outside"
+    assert f({"state": "outside", "grade": "pending"}) == "no_data"
+    assert f({"state": "within", "grade": "U"}) == "within"
+    assert f({"state": "stale", "grade": "A"}) == "stale"
+    assert f({"state": "incident", "grade": "U"}) == "incident"

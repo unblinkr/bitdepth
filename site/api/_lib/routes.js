@@ -10,7 +10,7 @@ export const blended = (e) => (e.price_in_per_m == null || e.price_out_per_m == 
 export const routable = (e) => e.state === "within" && (e.nights ?? 0) >= MIN_ROUTE_NIGHTS;
 export const USAGE = "Put openrouter.provider in the request body. Fallbacks stay on and move only among the allowed endpoints. An account-wide allowed providers list in OpenRouter settings also applies; if the two do not overlap, requests fail.";
 
-const why = (e) => (e.state === "outside" ? "outside" : e.state === "stale" ? "stale" : e.held ? "in its provider notice period" : `only ${e.nights ?? 0} nights; ${MIN_ROUTE_NIGHTS} needed`);
+const why = (e) => (e.grade === "C" || e.grade === "D" ? `rated ${e.grade}` : e.state === "outside" ? "outside" : e.state === "stale" ? "stale" : e.held ? "in its provider notice period" : (e.nights ?? 0) >= MIN_ROUTE_NIGHTS ? "no rating tonight" : `only ${e.nights ?? 0} nights; ${MIN_ROUTE_NIGHTS} needed`);
 
 export function routeListFrom(doc) {
   // OpenRouter treats a slug as a prefix ("venice" matches every Venice endpoint), so an

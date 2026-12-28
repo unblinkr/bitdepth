@@ -29,7 +29,7 @@ def test_rank_is_quality_adjusted_and_outside_is_never_ranked():
     assert [e["tag"] for e in r["outside"]] == ["cheap/fp4"]
     assert [e["tag"] for e in r["first"]] == ["new/fp8"]
     h = site.headline(m)
-    assert "good/fp8" in h and "cheap/fp4" in h and "sits outside the reference" in h
+    assert "good/fp8" in h and "cheap/fp4" in h and "is rated C or D" in h
 
 
 def test_first_look_model_headline_has_no_rank():
