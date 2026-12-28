@@ -3,77 +3,28 @@
   "model": "deepseek/deepseek-v4.1-flash-1017",
   "label": "deepseek-v4.1-flash-1017",
   "as_of": "2026-12-28",
-  "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first",
+  "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident), once the provider's notice period has ended; allowed endpoints ordered by blended price, cheapest first",
   "allow": [
-    "ambient/fp4",
-    "cohere/fp8",
-    "wafer/us",
-    "modelrun/fp4",
     "deepinfra/fp8/flex",
-    "hyperbolic/fp8",
     "fireworks/spot/flex",
-    "stepfun/fp8",
     "sail-research/fp4",
     "sail-research/fp4/us",
-    "alibaba",
-    "doubleword/fp8",
-    "streamlake/fp8",
-    "wafer/mxfp4",
     "inference-net/fp8",
     "inference-net/us",
-    "reka",
-    "river",
-    "venice/fp8",
-    "anyscale",
     "fireworks/flex",
     "fireworks/spot",
     "siliconflow/fp8",
-    "inceptron/fp4",
-    "particle-ai/fp8",
-    "primeintellect",
-    "digitalocean",
     "coreweave/fp8",
     "crusoe/fp8",
     "fireworks/us/spot",
-    "baseten",
-    "baseten/us",
     "modal",
-    "fireworks",
-    "google-vertex/global",
-    "mistral/fp8",
     "parasail/fp8",
     "fireworks/us",
     "modal/fast",
     "crusoe/fp8/fast",
-    "particle-ai/fp8/fast",
-    "baseten/fast",
-    "fireworks/ultrafast"
+    "baseten/fast"
   ],
   "allowed": [
-    {
-      "tag": "ambient/fp4",
-      "declared_quant": "fp4",
-      "nights": 42,
-      "blended_price_per_m": 0.0963
-    },
-    {
-      "tag": "cohere/fp8",
-      "declared_quant": "fp8",
-      "nights": 51,
-      "blended_price_per_m": 0.1013
-    },
-    {
-      "tag": "wafer/us",
-      "declared_quant": "mxfp4",
-      "nights": 54,
-      "blended_price_per_m": 0.105
-    },
-    {
-      "tag": "modelrun/fp4",
-      "declared_quant": "fp4",
-      "nights": 37,
-      "blended_price_per_m": 0.115
-    },
     {
       "tag": "deepinfra/fp8/flex",
       "declared_quant": "fp8",
@@ -81,21 +32,9 @@
       "blended_price_per_m": 0.1176
     },
     {
-      "tag": "hyperbolic/fp8",
-      "declared_quant": "fp8",
-      "nights": 13,
-      "blended_price_per_m": 0.1225
-    },
-    {
       "tag": "fireworks/spot/flex",
       "declared_quant": "unknown",
       "nights": 20,
-      "blended_price_per_m": 0.1312
-    },
-    {
-      "tag": "stepfun/fp8",
-      "declared_quant": "fp8",
-      "nights": 37,
       "blended_price_per_m": 0.1312
     },
     {
@@ -111,30 +50,6 @@
       "blended_price_per_m": 0.1425
     },
     {
-      "tag": "alibaba",
-      "declared_quant": "unknown",
-      "nights": 54,
-      "blended_price_per_m": 0.1575
-    },
-    {
-      "tag": "doubleword/fp8",
-      "declared_quant": "fp8",
-      "nights": 29,
-      "blended_price_per_m": 0.1575
-    },
-    {
-      "tag": "streamlake/fp8",
-      "declared_quant": "fp8",
-      "nights": 54,
-      "blended_price_per_m": 0.1575
-    },
-    {
-      "tag": "wafer/mxfp4",
-      "declared_quant": "mxfp4",
-      "nights": 54,
-      "blended_price_per_m": 0.1745
-    },
-    {
       "tag": "inference-net/fp8",
       "declared_quant": "fp8",
       "nights": 54,
@@ -145,30 +60,6 @@
       "declared_quant": "fp8",
       "nights": 54,
       "blended_price_per_m": 0.1942
-    },
-    {
-      "tag": "reka",
-      "declared_quant": "unknown",
-      "nights": 50,
-      "blended_price_per_m": 0.2
-    },
-    {
-      "tag": "river",
-      "declared_quant": "unknown",
-      "nights": 47,
-      "blended_price_per_m": 0.21
-    },
-    {
-      "tag": "venice/fp8",
-      "declared_quant": "fp8",
-      "nights": 54,
-      "blended_price_per_m": 0.2325
-    },
-    {
-      "tag": "anyscale",
-      "declared_quant": "unknown",
-      "nights": 14,
-      "blended_price_per_m": 0.252
     },
     {
       "tag": "fireworks/flex",
@@ -189,30 +80,6 @@
       "blended_price_per_m": 0.2625
     },
     {
-      "tag": "inceptron/fp4",
-      "declared_quant": "fp4",
-      "nights": 41,
-      "blended_price_per_m": 0.2625
-    },
-    {
-      "tag": "particle-ai/fp8",
-      "declared_quant": "fp8",
-      "nights": 11,
-      "blended_price_per_m": 0.2625
-    },
-    {
-      "tag": "primeintellect",
-      "declared_quant": "unknown",
-      "nights": 54,
-      "blended_price_per_m": 0.2768
-    },
-    {
-      "tag": "digitalocean",
-      "declared_quant": "unknown",
-      "nights": 54,
-      "blended_price_per_m": 0.3412
-    },
-    {
       "tag": "coreweave/fp8",
       "declared_quant": "fp8",
       "nights": 53,
@@ -231,40 +98,10 @@
       "blended_price_per_m": 0.3938
     },
     {
-      "tag": "baseten",
-      "declared_quant": "unknown",
-      "nights": 54,
-      "blended_price_per_m": 0.4042
-    },
-    {
-      "tag": "baseten/us",
-      "declared_quant": "unknown",
-      "nights": 12,
-      "blended_price_per_m": 0.4042
-    },
-    {
       "tag": "modal",
       "declared_quant": "unknown",
       "nights": 54,
       "blended_price_per_m": 0.4375
-    },
-    {
-      "tag": "fireworks",
-      "declared_quant": "unknown",
-      "nights": 54,
-      "blended_price_per_m": 0.525
-    },
-    {
-      "tag": "google-vertex/global",
-      "declared_quant": "unknown",
-      "nights": 36,
-      "blended_price_per_m": 0.525
-    },
-    {
-      "tag": "mistral/fp8",
-      "declared_quant": "fp8",
-      "nights": 54,
-      "blended_price_per_m": 0.525
     },
     {
       "tag": "parasail/fp8",
@@ -291,28 +128,28 @@
       "blended_price_per_m": 1.035
     },
     {
-      "tag": "particle-ai/fp8/fast",
-      "declared_quant": "fp8",
-      "nights": 11,
-      "blended_price_per_m": 1.05
-    },
-    {
       "tag": "baseten/fast",
       "declared_quant": "unknown",
       "nights": 53,
       "blended_price_per_m": 1.365
-    },
-    {
-      "tag": "fireworks/ultrafast",
-      "declared_quant": "unknown",
-      "nights": 14,
-      "blended_price_per_m": 2.1
     }
   ],
   "excluded": [
     {
+      "tag": "alibaba",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "ambient/fp4",
+      "why": "in its provider notice period"
+    },
+    {
       "tag": "antdigital/fp8",
       "why": "delisted 2026-11-27"
+    },
+    {
+      "tag": "anyscale",
+      "why": "in its provider notice period"
     },
     {
       "tag": "atlas-cloud/fp8",
@@ -320,7 +157,15 @@
     },
     {
       "tag": "baidu/fp8",
-      "why": "outside"
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "baseten",
+      "why": "would also match baseten/us"
+    },
+    {
+      "tag": "baseten/us",
+      "why": "in its provider notice period"
     },
     {
       "tag": "chutes/fp8",
@@ -333,6 +178,10 @@
     {
       "tag": "cohere",
       "why": "delisted 2026-11-07"
+    },
+    {
+      "tag": "cohere/fp8",
+      "why": "in its provider notice period"
     },
     {
       "tag": "confidential-ai/fp8",
@@ -363,12 +212,40 @@
       "why": "delisted 2026-11-23"
     },
     {
+      "tag": "digitalocean",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "doubleword/fp8",
+      "why": "in its provider notice period"
+    },
+    {
       "tag": "featherless/fp8",
       "why": "delisted 2026-12-15"
     },
     {
+      "tag": "fireworks",
+      "why": "would also match fireworks/ultrafast"
+    },
+    {
+      "tag": "fireworks/ultrafast",
+      "why": "in its provider notice period"
+    },
+    {
       "tag": "gmicloud/fp8",
       "why": "open incident: GMICloud 2026-11-21 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+    },
+    {
+      "tag": "google-vertex/global",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "hyperbolic/fp8",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "inceptron/fp4",
+      "why": "in its provider notice period"
     },
     {
       "tag": "inworld",
@@ -396,7 +273,15 @@
     },
     {
       "tag": "mistral/contributor",
-      "why": "only 11 nights; 7 needed"
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "mistral/fp8",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "modelrun/fp4",
+      "why": "in its provider notice period"
     },
     {
       "tag": "morph/fast",
@@ -408,7 +293,7 @@
     },
     {
       "tag": "near-ai",
-      "why": "outside"
+      "why": "in its provider notice period"
     },
     {
       "tag": "nebius/fp4",
@@ -431,6 +316,14 @@
       "why": "delisted 2026-12-17"
     },
     {
+      "tag": "particle-ai/fp8",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "particle-ai/fp8/fast",
+      "why": "in its provider notice period"
+    },
+    {
       "tag": "particle-ai/global",
       "why": "lost ZDR 2026-12-17"
     },
@@ -448,7 +341,7 @@
     },
     {
       "tag": "pearl-research/fp4",
-      "why": "outside"
+      "why": "in its provider notice period"
     },
     {
       "tag": "pearl-research/fp8",
@@ -461,6 +354,14 @@
     {
       "tag": "primalabs",
       "why": "delisted 2026-12-17; listed again 2026-12-18, 5 of 7 fresh nights"
+    },
+    {
+      "tag": "primeintellect",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "reka",
+      "why": "in its provider notice period"
     },
     {
       "tag": "relace",
@@ -476,11 +377,23 @@
     },
     {
       "tag": "relace/fp8",
-      "why": "only 3 nights; 7 needed"
+      "why": "in its provider notice period"
     },
     {
       "tag": "relace/prime",
       "why": "lost ZDR 2026-12-26"
+    },
+    {
+      "tag": "river",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "stepfun/fp8",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "streamlake/fp8",
+      "why": "in its provider notice period"
     },
     {
       "tag": "tenstorrent/fp8",
@@ -503,56 +416,43 @@
       "why": "open incident: Together 2026-11-22 https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
     },
     {
+      "tag": "venice/fp8",
+      "why": "in its provider notice period"
+    },
+    {
       "tag": "venice/ultrafast",
       "why": "lost ZDR 2026-12-01"
+    },
+    {
+      "tag": "wafer/mxfp4",
+      "why": "in its provider notice period"
+    },
+    {
+      "tag": "wafer/us",
+      "why": "in its provider notice period"
     }
   ],
   "openrouter": {
     "provider": {
       "only": [
-        "ambient/fp4",
-        "cohere/fp8",
-        "wafer/us",
-        "modelrun/fp4",
         "deepinfra/fp8/flex",
-        "hyperbolic/fp8",
         "fireworks/spot/flex",
-        "stepfun/fp8",
         "sail-research/fp4",
         "sail-research/fp4/us",
-        "alibaba",
-        "doubleword/fp8",
-        "streamlake/fp8",
-        "wafer/mxfp4",
         "inference-net/fp8",
         "inference-net/us",
-        "reka",
-        "river",
-        "venice/fp8",
-        "anyscale",
         "fireworks/flex",
         "fireworks/spot",
         "siliconflow/fp8",
-        "inceptron/fp4",
-        "particle-ai/fp8",
-        "primeintellect",
-        "digitalocean",
         "coreweave/fp8",
         "crusoe/fp8",
         "fireworks/us/spot",
-        "baseten",
-        "baseten/us",
         "modal",
-        "fireworks",
-        "google-vertex/global",
-        "mistral/fp8",
         "parasail/fp8",
         "fireworks/us",
         "modal/fast",
         "crusoe/fp8/fast",
-        "particle-ai/fp8/fast",
-        "baseten/fast",
-        "fireworks/ultrafast"
+        "baseten/fast"
       ],
       "sort": "price",
       "allow_fallbacks": true

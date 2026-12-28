@@ -164,3 +164,33 @@ def test_floor_exempt_tag_keeps_state_and_still_counts_toward_median():
 def test_flash_digitalocean_is_floor_exempt_and_nothing_else():
     from probe.emit import FLOOR_EXEMPT
     assert FLOOR_EXEMPT == {"deepseek/deepseek-v4.1-flash-1017": frozenset({"digitalocean"})}
+
+
+def test_published_files_hold_everything_measured_until_the_notice_date(tmp_path, monkeypatch):
+    root = _write(tmp_path)
+    built = emit.build(root / "trend", root / "runs", None)
+    monkeypatch.setattr(emit, "NOTICED", {DATE: {"o/m": ("a/bf16",)}})
+    pub = emit.hold_scores(built)
+    rows = {e["tag"]: e for e in pub["models"][0]["endpoints"]}
+    assert rows["a/bf16"]["state"] == "within" and rows["a/bf16"]["exact"] is not None and "held" not in rows["a/bf16"]
+    c = rows["c/fp8"]
+    assert c["held"] and c["state"] == "held" and c["nights"] and c["declared_quant"]
+    assert all(c[k] is None for k in ("exact", "exact_sd", "string", "self_agree", "movement", "grade_columns"))
+    assert c["nightly_exact"] == [] and not c["movement_flag"] and "graded_state" not in c
+    assert pub["routes"][0]["allow"] == ["a/bf16"]
+    assert {x["tag"]: x["why"] for x in pub["routes"][0]["excluded"]}["c/fp8"] == "in its provider notice period"
+    assert pub["drift"]["items"] == []
+    assert built["models"][0]["endpoints"][2]["exact"] is not None  # the private build keeps the numbers
+
+
+def test_live_files_carry_no_score_for_a_held_endpoint():
+    root = Path(__file__).resolve().parents[1] / "data" / "public" / "v1"
+    n = 0
+    for f in (root / "or").glob("*/*.json"):
+        d = json.loads(f.read_text())
+        for e in d["endpoints"]:
+            if d["as_of"] < emit.public_from(d["model"], e["tag"]):
+                n += 1
+                assert e["held"] and e["exact"] is None and e["nightly_exact"] == [] and e["state"] not in ("within", "outside"), e["tag"]
+                assert e["grade"] in ("pending", "U") and "graded_grade" not in e
+    assert n > 0

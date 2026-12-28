@@ -71,7 +71,8 @@ export async function getEndpoint(model, tag) {
 export async function getFullRow(model, tag) {
   const { doc, row } = await getEndpoint(model, tag);
   if (!row) return null;
-  const trend = await getTrend();
+  // Inside a provider notice period the trend detail stays private too.
+  const trend = row.held ? null : await getTrend();
   const slug = model.split("/")[1];
   const tm = trend?.models?.find((m) => m.slug === model || m.slug === slug || m.label === doc.label);
   const te = tm?.endpoints?.find((e) => e.tag === tag) || null;

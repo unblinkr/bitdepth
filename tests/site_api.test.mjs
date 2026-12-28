@@ -90,7 +90,7 @@ test("mcp: initialize, tools/list, every tool, errors", async () => {
 
   res = await rpc("tools/call", { name: "get_market_summary", arguments: {} });
   const ms = res.parsed().result.structuredContent.models;
-  assert.ok(ms.length >= 2 && ms.every((m) => m.endpoints === m.within + m.outside + m.no_data + m.stale));
+  assert.ok(ms.length >= 2 && ms.every((m) => m.endpoints === m.within + m.outside + m.no_data + m.stale + m.held + m.untrusted));
 
   res = await rpc("tools/call", { name: "get_best_value_endpoint", arguments: { model: "deepseek/deepseek-v4-pro" } });
   const bv = res.parsed().result.structuredContent.endpoints;

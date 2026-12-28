@@ -90,6 +90,8 @@ def diff(prev: dict[str, dict[str, Any]], cur: dict[str, dict[str, Any]]) -> lis
             out.append({**head, "field": "listed", "from": "listed", "to": "removed"})
             continue
         for field in ("state", "declared_quant"):
+            if field == "state" and "held" in (p.get(field), c.get(field)):
+                continue  # the notice period starting or ending is not a change at the endpoint
             if p.get(field) != c.get(field):
                 out.append({**head, "field": field, "from": p.get(field), "to": c.get(field)})
         for field in ("price_in_per_m", "price_out_per_m"):
@@ -141,6 +143,7 @@ def changes_for(specs: list[str], quantity: int, changes: list[dict[str, Any]]) 
 
 
 STATE_WORDS = {"within": "within the pack", "outside": "outside the pack", "no_data": "no grade yet", "stale": "stale (no fresh night)",
+               "held": "in its provider notice period, no public result yet",
                "untrusted": "trust flag (delisted, lost ZDR or open incident), not routed"}
 MIN_NIGHTS = 7
 

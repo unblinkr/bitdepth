@@ -110,6 +110,8 @@ export default async function handler(req, res, deps = {}) {
   if (row === undefined) return send(res, 502, { error: "upstream_unavailable" });
   if (!row) return send(res, 404, { error: "not_found", model, endpoint: tag });
 
+  if (row.held) return send(res, 409, { error: "in_notice_period", model, endpoint: tag, detail: "This provider is still inside its notice period. Its results are not public yet, so there is nothing to sell." });
+
   // Watch subscribers: a valid key returns the row with no payment.
   if (keyFrom(req)) {
     const k = await checkKey(req, deps.fetch);

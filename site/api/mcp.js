@@ -25,7 +25,7 @@ const TOOLS = [
   {
     name: "get_scorecard",
     title: "Scorecard for one model",
-    description: "Every endpoint serving the model: declared quant, nights, primary columns, price in and out per million tokens, and state (within, outside, no_data, stale). Sorted by the model's first primary column, best first.",
+    description: "Every endpoint serving the model: declared quant, nights, primary columns, price in and out per million tokens, and state (within, outside, no_data, stale, untrusted, or held while the provider is in its notice period). Sorted by the model's first primary column, best first.",
     inputSchema: { type: "object", properties: { model: str("Model id, e.g. deepseek/deepseek-v4-pro") }, required: ["model"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -156,7 +156,7 @@ async function callTool(name, args = {}) {
       const best = bestValue(doc, 1)[0] ?? null;
       models.push({
         model: doc.model, as_of: doc.as_of, nights: doc.nights, endpoints: doc.endpoints.length,
-        within: count("within"), outside: count("outside"), no_data: count("no_data"), stale: count("stale"),
+        within: count("within"), outside: count("outside"), no_data: count("no_data"), stale: count("stale"), held: count("held"), untrusted: count("untrusted"),
         price_out_per_m: outs.length ? { min: Math.min(...outs), median: median(outs), max: Math.max(...outs) } : null,
         cheapest_within: best,
       });
@@ -173,7 +173,7 @@ async function callTool(name, args = {}) {
     let route, reason;
     if (routable(row)) { route = true; reason = `inside the noise floor over ${row.nights} nights`; }
     else if (row.state === "outside") { route = false; reason = "outside the noise floor: agrees with itself more than with the reference"; }
-    else { route = "inconclusive"; reason = row.state === "stale" ? "data older than 3 nights" : `only ${row.nights ?? 0} nights; ${MIN_ROUTE_NIGHTS} needed`; }
+    else { route = "inconclusive"; reason = row.state === "stale" ? "data older than 3 nights" : row.trust_reason ? row.trust_reason : row.held ? "in its provider notice period; no public result yet" : `only ${row.nights ?? 0} nights; ${MIN_ROUTE_NIGHTS} needed`; }
     return envelope(doc, {
       model: doc.model, endpoint: row.tag, route, reason, state: row.state, nights: row.nights, declared_quant: row.declared_quant,
       alternative: route === true ? null : bestValue(doc, 1)[0] ?? null,

@@ -56,6 +56,7 @@ STATE_LABEL = {
     "outside": "Outside reference",
     "no_data": "First look",
     "stale": "Stale",
+    "held": "In notice period",
 }
 
 # ---------------------------------------------------------------- data
@@ -169,7 +170,7 @@ def is_first_look(m: dict[str, Any]) -> bool:
 
 
 def rows(m: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
-    ranked, first, outside = [], [], []
+    ranked, first, outside, held = [], [], [], []
     for e in m["endpoints"]:
         st = e.get("state")
         if st == "untrusted":
@@ -178,13 +179,16 @@ def rows(m: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
             ranked.append(e)
         elif st == "outside":
             outside.append(e)
+        elif st == "held":
+            held.append(e)
         else:
             first.append(e)
     big = float("inf")
     ranked.sort(key=lambda e: (qa_price(m, e) or big))
     first.sort(key=lambda e: (qa_price(m, e) or big))
     outside.sort(key=lambda e: (qa_price(m, e) or big))
-    return {"ranked": ranked, "first": first, "outside": outside}
+    held.sort(key=lambda e: e["tag"])
+    return {"ranked": ranked, "first": first, "outside": outside, "held": held}
 
 
 def last_listed(e: dict[str, Any]) -> str | None:
@@ -234,7 +238,7 @@ def chart_drift(m: dict[str, Any], e: dict[str, Any], cid: str, w: int = 760, h:
                 others.setdefault(p["date"], []).append(p["exact"])
     days = sorted(set(mine) | set(others))
     if len(days) < 2:
-        return '<p class="muted">No nightly series yet.</p>'
+        return '<p class="muted">No public results yet. They publish as each provider\'s notice period ends.</p>'
     days = _dates(days[0], days[-1])
     med = {d: median(v) for d, v in others.items() if v}
     vals = list(mine.values()) + list(med.values())
@@ -304,7 +308,8 @@ def outside_sentence(m: dict[str, Any]) -> str:
     label = {"exact": "exact match", "string": "string match"}.get(pc, pc)
     inside = [agreement(m, e) for e in r["ranked"] if agreement(m, e) is not None]
     tags = ", ".join(e["tag"] for e in lettered(r["outside"]))
-    s = (f"On {nice_name(m)}, {len(r['outside'])} of {len(m['endpoints'])} endpoints sit outside the reference{': ' + tags if tags else ''}.")
+    n = len(r["ranked"]) + len(r["outside"]) if r["held"] else len(m["endpoints"])
+    s = (f"On {nice_name(m)}, {len(r['outside'])} of {n} endpoints{' with public results' if r['held'] else ''} sit outside the reference{': ' + tags if tags else ''}.")
     if inside:
         s += f" Ranked endpoints run {min(inside):.0f} to {max(inside):.0f}% on {label}."
     return s
@@ -327,6 +332,9 @@ def headline(m: dict[str, Any]) -> str:
     name = nice_name(m)
     r = rows(m)
     n = len(m["endpoints"])
+    if not is_first_look(m) and not r["ranked"] and r["held"]:
+        return (f"{name}: {n} endpoints measured on OpenRouter, {model_nights(m)} nights. "
+                f"Results publish as each provider's notice period ends.")
     if is_first_look(m) or not r["ranked"]:
         k = model_nights(m)
         if m.get("first_look_until"):
@@ -339,15 +347,19 @@ def headline(m: dict[str, Any]) -> str:
     best = r["ranked"][0]
     priced = [e for e in r["ranked"] + r["outside"] if blended(e) is not None]
     cheapest = min(priced, key=lambda e: blended(e)) if priced else best
-    s = (f"On {name}, the cheapest endpoint that matches the reference is {best['tag']} "
-         f"at {money(best.get('price_out_per_m'))} per million output tokens.")
+    public = len(r["ranked"]) + len(r["outside"])
+    price = f"at {money(best.get('price_out_per_m'))} per million output tokens"
+    if r["held"] and public == 1:
+        return f"One {name} endpoint has public results so far: {best['tag']}, {price}. It matches the reference."
+    among = f"Of the {public} {name} endpoints with public results" if r["held"] else f"On {name}"
+    s = f"{among}, the best value that matches the reference is {best['tag']}, {price}."
     if cheapest is not best and cheapest.get("state") == "outside" and lettered([cheapest]):
         s += (f" The cheapest listed, {cheapest['tag']} at {money(cheapest.get('price_out_per_m'))}, "
               f"sits outside the reference.")
     elif r["outside"]:
-        s += f" {len(r['outside'])} of {n} endpoints sit outside the reference."
+        s += f" {len(r['outside'])} of {public if r['held'] else n} sit{'s' if len(r['outside']) == 1 else ''} outside the reference."
     else:
-        s += f" All {len(r['ranked'])} graded endpoints match it."
+        s += f" All {len(r['ranked'])} match it."
     return s
 
 
@@ -369,7 +381,7 @@ def chart_agreement(m: dict[str, Any], cid: str, w: int = 760, h: int = 300) -> 
     series = [(e, {p["date"]: p["exact"] for p in (e.get("nightly_exact") or []) if p.get("exact") is not None}) for e in m["endpoints"]]
     all_d = sorted({d for _, s in series for d in s})
     if not all_d:
-        return '<p class="muted">No nightly series yet.</p>'
+        return '<p class="muted">No public results yet. They publish as each provider\'s notice period ends.</p>'
     days = _dates(all_d[0], m.get("as_of", all_d[-1]))
     vals = [v for _, s in series for v in s.values()]
     lo = max(0, int(min(vals) // 10 * 10) - 10)
@@ -421,6 +433,7 @@ def chart_agreement(m: dict[str, Any], cid: str, w: int = 760, h: int = 300) -> 
                          f'opacity="{op}"{dash}><title>{escape(e["tag"])}</title></polyline>')
     for i in sorted(gaps):
         g.append(f'<text x="{X(i):.1f}" y="{pt + ih + 13}" text-anchor="middle" font-size="11" fill="{BURG}">&#215;</text>')
+    series = [x for x in series if x[1]]
     desc = f"Exact match with the reference each night for {len(series)} endpoints serving {nice_name(m)}."
     return (f'<svg id="{cid}" viewBox="0 0 {w} {h}" width="100%" role="img" aria-labelledby="{cid}-d" '
             f'xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">'
@@ -432,7 +445,7 @@ def chart_scatter(m: dict[str, Any], cid: str, w: int = 760, h: int = 340) -> st
     pts = [(e, blended(e), agreement(m, e)) for e in m["endpoints"]]
     pts = [p for p in pts if p[1] is not None and p[2] is not None]
     if not pts:
-        return '<p class="muted">No priced rows yet.</p>'
+        return '<p class="muted">No public results yet. They publish as each provider\'s notice period ends.</p>'
     xs = [p[1] for p in pts]
     ys = [p[2] for p in pts]
     xmax = max(xs) * 1.12
@@ -641,6 +654,9 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
         if r["outside"]:
             body.append('<tr class="div out"><td colspan="11">Outside the reference</td></tr>')
             body.extend(tr(e, "") for e in r["outside"])
+        if r["held"]:
+            body.append('<tr class="div"><td colspan="11">In notice period: the letter and scores publish once the provider has had five business days</td></tr>')
+            body.extend(tr(e, "") for e in r["held"])
     return f'<div class="tw"><table class="board">{head_}<tbody>{"".join(body)}</tbody></table></div>'
 
 
@@ -666,7 +682,7 @@ def footer() -> str:
     return """<footer class="bd-foot"><div class="bd-w"><div class="bd-cols">
 <div><b class="bd-fm">Bitdepth</b>Ratings for AI inference endpoints.</div>
 <div><b>Ratings</b><a href="/leaderboard">Leaderboard</a><a href="/charts">Charts</a><a href="/method">Method</a><a href="/method#policy">Publication policy</a></div>
-<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
+<div><b>Resources</b><a href="/blog">Research</a><a href="/questions">Questions</a><a href="/market">Market</a><a href="/api-access">Data and API</a><a href="/bill-savings">Bill savings</a></div>
 <div><b>Company</b><a href="/about">About</a><a href="/privacy">Privacy</a><a href="mailto:hello@bitdepth.dev">hello@bitdepth.dev</a></div>
 </div><div class="bd-fine"><p>Bitdepth ratings are opinions of measured output quality against a stated reference. They are not investment advice and do not describe the intent of any provider. Listed prices are read from OpenRouter.</p>
 <p>&copy; 2026 Autumn Sun LLC, 30 N Gould St, Ste R, Sheridan, WY 82801</p></div></div></footer>
@@ -728,7 +744,7 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
     h = [head(title, desc, url, abs_base + "/og/board.png", preview, depth), banner(preview), nav(base, "board")]
     h.append(f"""<section class="hero"><div class="wrap hero-wrap">
 <div><div class="kick">Updated nightly</div><h1>The leaderboard.</h1>
-<p class="sub">Every host of each open-weight model, rated A to D. Same prompts, every night. Pending means the host is still in its notice period.</p></div>
+<p class="sub">Every host of each open-weight model, rated A to D. Same prompts, every night. Pending means the host is still in its notice period. Its letter and scores stay private until then.</p></div>
 <div class="asof">Last run <b>{_md(as_of)}, {as_of[:4]}</b><br>{nights} nights measured</div>
 </div></section>
 <div class="tiles"><div class="wrap tiles-wrap">
@@ -744,7 +760,7 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
         top = r["ranked"][:3]
         lis = "".join(f'<li><span>{i}</span><b>{escape(e["tag"])}</b><em>{money(qa_price(m, e))}</em></li>' for i, e in enumerate(top, 1))
         if not lis:
-            lis = f'<li class="fl">First look, {model_nights(m)} night{"s" if model_nights(m) != 1 else ""}. Ranked from {MIN_NIGHTS}.</li>'
+            lis = '<li class="fl">In notice period.</li>' if r["held"] else f'<li class="fl">First look, {model_nights(m)} night{"s" if model_nights(m) != 1 else ""}. Ranked from {MIN_NIGHTS}.</li>'
         cards.append(f'<a class="mc" href="{base}/m/{slug_of(m)}"><div class="mh"><h3>{escape(nice_name(m))}</h3>'
                      f'<span>{len(m["endpoints"])} endpoints</span></div><p class="hl">{escape(headline(m))}</p>'
                      f'<ol>{lis}</ol><div class="more">Full table and charts &rarr;</div></a>')
@@ -760,7 +776,7 @@ def page_board(data: dict[str, Any], base: str, depth: str, preview: bool, abs_b
                       f'<p class="src">Reference: {escape(m.get("reference_rule", ""))}. <a href="{base}/m/{slug_of(m)}">Open the {escape(nice_name(m))} page</a>.</p></div>')
     h.append(f'<div class="sec" id="board"><div class="k">The board</div><h2>Pick a model.</h2>'
              f'<div class="tabs" role="tablist">{tabs}</div>{"".join(panels)}</div>')
-    h.append('<div class="sec"><div class="k">Cheapest real endpoint</div><h2>Per model, the best price for the right answer.</h2>'
+    h.append('<div class="sec"><div class="k">Best value</div><h2>Per model, the best price for the right answer.</h2>'
              f'<div class="mcards">{"".join(cards)}</div></div>')
     h.append(findings(ms, base, abs_base, as_of))
     h.append(f'<div class="sec"><div class="k">Method</div><h2>How this board is measured.</h2>{method_cards()}</div>')
@@ -824,7 +840,7 @@ def page_model(data: dict[str, Any], m: dict[str, Any], base: str, depth: str, p
 </div></section>
 <div class="tiles"><div class="wrap tiles-wrap">
 <div class="tile"><div class="v">{len(r["ranked"])}</div><div class="l">match the reference</div></div>
-<div class="tile"><div class="v">{len(r["first"])}</div><div class="l">first look, not yet ranked</div></div>
+<div class="tile"><div class="v">{len(r["first"]) + len(r["held"])}</div><div class="l">new, or in a notice period</div></div>
 <div class="tile"><div class="v">{len(r["outside"])}</div><div class="l">outside the reference</div></div>
 </div></div>
 <main class="wrap body">
@@ -836,12 +852,12 @@ def page_model(data: dict[str, Any], m: dict[str, Any], base: str, depth: str, p
 <div class="sec" id="price"><div class="k">Price against agreement</div><h2>Cheap and wrong sits low on the left.</h2>
 <div class="card chart"><div class="ch"><p class="muted">Each dot is one endpoint. Across: blended price per million tokens. Up: agreement with the reference.</p>
 {share("sc-" + s, name + ": price against agreement", hl, url + "#price")}</div>
-<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look<span class="lg burg"></span>Outside reference</div>
+<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Outside reference</div>
 {chart_scatter(m, "sc-" + s)}{cite(url + "#price", as_of)}</div></div>
 <div class="sec" id="nightly"><div class="k">Night by night</div><h2>Does an endpoint change?</h2>
 <div class="card chart"><div class="ch"><p class="muted">Exact match with the reference each night, one line per endpoint. &#215; marks a night with no row.</p>
 {share("ag-" + s, name + ": agreement night by night", hl, url + "#nightly")}</div>
-<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look<span class="lg burg"></span>Outside reference</div>
+<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Outside reference</div>
 {chart_agreement(m, "ag-" + s)}{cite(url + "#nightly", as_of)}</div></div>
 <div class="sec" id="badge"><div class="k">For providers</div><h2>Graded by Bitdepth.</h2>
 <div class="two-up"><div class="m"><p>An endpoint that matches the reference can show this badge on its docs or pricing page. It links back to its row here, and it updates every night.</p>
@@ -890,7 +906,7 @@ def page_charts(data: dict[str, Any], base: str, depth: str, preview: bool, abs_
     h.append(f'<div class="sec"><div class="k">All models</div><div class="grid2">'
              f'<div class="card chart" id="c-quant"><div class="ch"><h3>Declared quantization against measured state</h3>'
              f'{share("cq", "Declared quantization against measured state", "What endpoints declare, against how they measure.", url + "#c-quant")}</div>'
-             f'<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look<span class="lg burg"></span>Outside reference</div>'
+             f'<div class="legend"><span class="lg pine"></span>Matches reference<span class="lg gold"></span>First look or in notice period<span class="lg burg"></span>Outside reference</div>'
              f'{chart_quant(ms, "cq", 560)}{cite(url, as_of)}</div>'
              f'<div class="card chart" id="c-drift"><div class="ch"><h3>Moved this period</h3></div>'
              f'<p class="muted">Mean exact match of the last three nights against the first three.</p><ul class="drift">{dl}</ul>{cite(url, as_of)}</div>'
@@ -2006,6 +2022,8 @@ def build(data: dict[str, Any], out: Path, base: str, preview: bool, abs_base: s
             og_ratings(out / "og" / "ratings.png")
             written.append(out / "og" / "ratings.png")
     w("charts/index.html", page_charts(data, base, "/", preview, abs_base))
+    if not preview and (out / "badge").exists():
+        shutil.rmtree(out / "badge")  # a badge says "matches the reference", so only tonight's list has one
     for m in data["models"]:
         s = slug_of(m)
         w(f"m/{s}/index.html", page_model(data, m, base, "/", preview, abs_base))

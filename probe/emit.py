@@ -22,6 +22,9 @@ nights (it is far from the pack and may also be inconsistent with itself, which 
 gap test alone cannot see). Otherwise `within`. Fewer than MIN_NIGHTS nights is
 `no_data`. A trend date more than STALE_DAYS older than the emit date is `stale`.
 
+Notice gate (hold_scores): in the published files an endpoint whose provider is still inside its
+notice period carries `held`, no scores, and state `held` in place of `within` or `outside`.
+
 Trust gate (probe/trust.py): an endpoint that is delisted, lost ZDR, or whose provider
 has an open incident gets state `untrusted`, keeps its past grade under `graded_state`,
 carries `trust_reason` and `trust_source_url`, and is never routable. The model file
@@ -263,7 +266,7 @@ def model_doc(m: dict[str, Any], prices: dict[str, tuple[float, float]], as_of: 
 ROUTE_SCHEMA = "bitdepth.routelist.v1"
 MIN_ROUTE_NIGHTS = 7  # same rule as check_before_route in site/api/mcp.js
 ROUTE_RULE = (f"state within and {MIN_ROUTE_NIGHTS}+ nights (the check_before_route rule) "
-              "and no trust flag (delisted, lost ZDR, open incident); allowed endpoints ordered by blended price, cheapest first")
+              "and no trust flag (delisted, lost ZDR, open incident), once the provider's notice period has ended; allowed endpoints ordered by blended price, cheapest first")
 
 
 def blended(r: dict[str, Any]) -> float | None:
@@ -286,6 +289,8 @@ def exclusion_reason(r: dict[str, Any]) -> str:
         return "outside"
     if s == "stale":
         return "stale"
+    if r.get("held"):
+        return "in its provider notice period"
     return f"only {r.get('nights') or 0} nights; {MIN_ROUTE_NIGHTS} needed"
 
 
@@ -377,6 +382,36 @@ def build(trend_dir: Path, runs_dir: Path, date: str | None, today: str | None =
     return {"models": models, "routes": [route_doc(d) for d in models], "index": index, "drift": drift_doc(models, as_of, t["window"])}
 
 
+def hold_scores(built: dict[str, Any]) -> dict[str, Any]:
+    """The published view: no score, state or letter for an endpoint until its provider's notice date.
+
+    Mancy, Dec 28 2026: the notice emails say results are shared before they publish, so nothing measured
+    about a named endpoint goes out early. Price, declared precision, nights and trust flags are the
+    router's own public facts and stay. Route lists and drift are rebuilt from the held rows. main() calls
+    this on the way to disk; build() keeps every number for the code that reads it directly."""
+    as_of = built["index"]["as_of"]
+    held: set[tuple[str, str]] = set()
+    models = []
+    for d in built["models"]:
+        eps = []
+        for r in d["endpoints"]:
+            publishes = public_from(d["model"], r["tag"])
+            if as_of >= publishes:
+                eps.append(r)
+                continue
+            held.add((d["model"], r["tag"]))
+            r = {k: v for k, v in r.items() if k not in ("graded_state", "graded_grade")}
+            r.update(exact=None, exact_sd=None, string=None, self_agree=None, families={f: None for f in FAMILIES},
+                     movement=None, movement_flag=False, nightly_exact=[], grade_columns=None,
+                     grade_what_would_change=[], held=True)
+            if r["state"] in ("within", "outside"):
+                r["state"] = "held"
+            eps.append(r)
+        models.append({**d, "endpoints": eps})
+    items = [i for i in built["drift"]["items"] if (i["model"], i["tag"]) not in held]
+    return {**built, "models": models, "routes": [route_doc(d) for d in models], "drift": {**built["drift"], "items": items}}
+
+
 def write(out: Path, built: dict[str, Any]) -> list[Path]:
     written = []
     for d in built["models"]:
@@ -403,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--runs", default="data/runs")
     ap.add_argument("--out", default="data/public/v1")
     a = ap.parse_args(argv)
-    for p in write(Path(a.out), build(Path(a.trend), Path(a.runs), a.date)):
+    for p in write(Path(a.out), hold_scores(build(Path(a.trend), Path(a.runs), a.date))):
         print(p)
     return 0
 
