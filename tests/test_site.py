@@ -336,8 +336,9 @@ def test_off_article_matches_the_route_lists(tmp_path):
     # Trust flags read the latest state on file, so a host flagged after the article's date may have
     # moved category since. Those hosts are left out of the exact count and allowed as slack.
     def late(why):
-        m = re.search(r"(\d{4}-\d{2}-\d{2})", why)
-        return bool(m) and m.group(1) > site.OFF_ARTICLE_AS_OF and not why.startswith("would also match")
+        # A host delisted before the date and listed again after it carries both dates; the last one counts.
+        dates = re.findall(r"\d{4}-\d{2}-\d{2}", why)
+        return bool(dates) and max(dates) > site.OFF_ARTICLE_AS_OF and not why.startswith("would also match")
     by_model = {r["model"]: r for r in built["routes"]}
     reasons, slack, on, off = collections.Counter(), 0, 0, 0
     for lbl, model, a, b in site.OFF_MODELS:
@@ -405,3 +406,26 @@ def test_findings_never_name_a_host_in_its_notice_period():
     assert "told/fp8" in site.outside_sentence(m) and "held/fp8" not in site.outside_sentence(m)
     assert "held/fp8" not in site.headline(m)
     assert "held/fp8" not in site.findings([m], "", site.SITE, "2026-11-04")
+
+
+def test_board_shows_right_answers_for_the_window_beside_the_long_run_match():
+    e = _ep("moved/fp8", "outside", 73.6, 0.15, 0.6, nights=62)
+    e.update(grade="D", grade_window=["2026-12-22", "2026-12-28"],
+             grade_columns={"T": {"letter": "D", "task_pct": 59.3, "graded_prompts": 150}})
+    held = _ep("quiet/fp8", "held", None, 0.1, 0.2)
+    held.update(grade="pending", grade_columns=None)
+    html = site.table(_model([e, held], primary="exact"))
+    assert "Right answers,<br>last 7 nights" in html and "Exact match,<br>all nights" in html
+    assert '<span title="Dec 22 to Dec 28, 150 graded prompts">59.3%</span>' in html
+    assert "73.6%" in html
+    row = html.split('class="ep">quiet/fp8')[1].split("</tr>")[0]
+    assert "%" not in row
+    assert html.split("<tbody>")[0].count("<th") - 1 == row.count("<td") + 2  # <thead> itself matches; two cells sit before the split
+
+
+def test_placeholder_replaces_the_right_answers_figure():
+    data = site.load(DATA)
+    real = [site.right_answers(e) for m in data["models"] for e in m["endpoints"]]
+    ph = [site.right_answers(e) for m in site.placeholder(data)["models"] for e in m["endpoints"]]
+    pairs = [(a, b) for a, b in zip(real, ph) if a is not None]
+    assert pairs and sum(a == b for a, b in pairs) < len(pairs) / 5

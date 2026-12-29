@@ -98,6 +98,8 @@ def placeholder(data: dict[str, Any], seed: int = 7) -> dict[str, Any]:
                 e["movement_flag"] = abs(e["movement"]) > 10
             if e["state"] in ("within", "outside"):
                 e["state"] = "outside" if rnd.random() < 0.22 else "within"
+            if task_col(e).get("task_pct") is not None:
+                e["grade_columns"]["T"]["task_pct"] = round(rnd.uniform(55, 97), 1)
             series = e.get("nightly_exact") or []
             for pt in series:
                 pt["exact"] = round(max(30.0, min(100.0, base + rnd.uniform(-6, 6))), 1)
@@ -143,6 +145,26 @@ def blended(e: dict[str, Any]) -> float | None:
 def agreement(m: dict[str, Any], e: dict[str, Any]) -> float | None:
     v = e.get(primary(m))
     return None if v is None else float(v)
+
+
+def task_col(e: dict[str, Any]) -> dict[str, Any]:
+    return (e.get("grade_columns") or {}).get("T") or {}
+
+
+def right_answers(e: dict[str, Any]) -> float | None:
+    """Share of prompts answered correctly against the answer key over the rating window."""
+    v = task_col(e).get("task_pct")
+    return None if v is None else float(v)
+
+
+def right_cell(e: dict[str, Any]) -> str:
+    """The figure, with the window dates and prompt count on hover."""
+    v = right_answers(e)
+    if v is None:
+        return "n/a"
+    win, n = e.get("grade_window"), task_col(e).get("graded_prompts")
+    tip = (f"{_md(win[0])} to {_md(win[1])}" if win else "") + (f", {n} graded prompts" if n else "")
+    return f'<span title="{escape(tip.lstrip(", "))}">{pct(v)}</span>'
 
 
 def qa_price(m: dict[str, Any], e: dict[str, Any]) -> float | None:
@@ -622,7 +644,7 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
     r = rows(m)
     pc = primary(m)
     pc_label = {"exact": "Exact match", "string": "String match"}.get(pc, pc)
-    head_ = (f'<thead><tr><th class="n">#</th><th>Endpoint</th><th><a href="/method#definitions">Rating</a></th><th>Declared</th><th class="r">{pc_label}</th>'
+    head_ = (f'<thead><tr><th class="n">#</th><th>Endpoint</th><th><a href="/method#definitions">Rating</a></th><th class="r">Right answers,<br>last 7 nights</th><th>Declared</th><th class="r">{pc_label},<br>all nights</th>'
              f'<th class="r">Self-agree</th><th class="r">Nights</th><th>Drift</th><th class="r">$ in / out per M</th>'
              f'<th class="r">Quality-adjusted</th><th>State</th></tr></thead>')
     body = []
@@ -639,7 +661,7 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
             label += f", not listed since {_md(gone)}"
         changed = ' <span class="chg" title="Declared quantization changed during the period">changed</span>' if e.get("declared_changed") else ""
         return (f'<tr class="s-{st}"><td class="n">{rank}</td><td class="ep">{escape(e["tag"])}</td>'
-                f'<td>{grade_cell(e)}</td>'
+                f'<td>{grade_cell(e)}</td><td class="r b">{right_cell(e)}</td>'
                 f'<td>{escape(e.get("declared_quant") or "unknown")}{changed}</td>'
                 f'<td class="r">{pct(agreement(m, e))}</td><td class="r">{pct(e.get("self_agree"))}</td>'
                 f'<td class="r">{e.get("nights") or 0}</td><td>{drift_word(e)}</td>'
@@ -651,13 +673,13 @@ def table(m: dict[str, Any], limit: int | None = None) -> str:
         body.append(tr(e, str(i)))
     if limit is None:
         if r["first"]:
-            body.append(f'<tr class="div"><td colspan="11">Not rated tonight</td></tr>')
+            body.append(f'<tr class="div"><td colspan="12">Not rated tonight</td></tr>')
             body.extend(tr(e, "") for e in r["first"])
         if r["outside"]:
-            body.append('<tr class="div out"><td colspan="11">Rated C or D</td></tr>')
+            body.append('<tr class="div out"><td colspan="12">Rated C or D</td></tr>')
             body.extend(tr(e, "") for e in r["outside"])
         if r["held"]:
-            body.append('<tr class="div"><td colspan="11">In notice period: the letter and scores publish once the provider has had five business days</td></tr>')
+            body.append('<tr class="div"><td colspan="12">In notice period: the letter and scores publish once the provider has had five business days</td></tr>')
             body.extend(tr(e, "") for e in r["held"])
     return f'<div class="tw"><table class="board">{head_}<tbody>{"".join(body)}</tbody></table></div>'
 
@@ -723,6 +745,7 @@ def sync_chrome(site: Path) -> list[Path]:
 def method_cards() -> str:
     return f"""<div class="method">
 <div class="m"><h3>The reference</h3><p>For each model, the answer most endpoints declaring full precision (bf16 or fp16) give at temperature zero. Where fewer than two declare it, the plurality answer across all endpoints. <a href="/method">Method</a>.</p></div>
+<div class="m"><h3>Right answers</h3><p>The share of prompts answered correctly against a fixed answer key over the last 7 measured nights. This is the task accuracy column behind each letter. Exact match is a different measure: how often an endpoint gives the reference answer, averaged over every night since it was first listed. The two can be far apart when an endpoint has changed.</p></div>
 <div class="m"><h3>Agreement and self-agreement</h3><p>Agreement is how often an endpoint gives the reference answer. Self-agreement is how often it gives its own answer twice. An endpoint that agrees with itself far more than with the reference is serving something different.</p></div>
 <div class="m"><h3>How rank works</h3><p>Endpoints rated A or B are ranked by quality-adjusted price: the blended price, (3 &times; input + output) &divide; 4 per million tokens, divided by agreement. A cheap endpoint rated C or D is never shown as the cheapest.</p></div>
 <div class="m"><h3>First look</h3><p>An endpoint needs {MIN_NIGHTS} nights before it is ranked. Until then it shows its night count and its numbers, with no rank.</p></div>
@@ -798,18 +821,16 @@ def findings(ms: list[dict[str, Any]], base: str, abs_base: str, as_of: str) -> 
     lead = next((m for m in ms if not is_first_look(m) and lettered(rows(m)["outside"])), None)
     if lead:
         r = rows(lead)
-        pc = primary(lead)
-        label = {"exact": "Exact match", "string": "String match"}.get(pc, pc)
         lis = "".join(
             f'<div style="display:flex;gap:12px;padding:6px 0;border-bottom:1px solid {LINE}"><b style="flex:1">{escape(e["tag"])}</b>'
-            + f'<span style="width:64px;text-align:right">{pct(agreement(lead, e))}</span>'
+            + f'<span style="width:64px;text-align:right">{right_cell(e)}</span>'
             + f'<span class="muted" style="width:170px">{"not listed since " + _md(delisted(lead, e)) if delisted(lead, e) else "still listed"}</span></div>'
             for e in lettered(r["outside"]))
         sent = outside_sentence(lead)
         murl = f"{abs_base}/m/{slug_of(lead)}"
         out.append(f'<div class="card" id="f-out"><div class="ch"><h3>{escape(nice_name(lead))}: rated C or D</h3>'
                    f'{share("f-out", nice_name(lead) + ": rated C or D", sent, murl, f"{abs_base}/og/{slug_of(lead)}.png")}</div>'
-                   f'<p class="hl">{escape(sent)}</p><div style="margin:12px 0">{lis}</div><p class="muted">{label}, mean over every night listed.</p>'
+                   f'<p class="hl">{escape(sent)}</p><div style="margin:12px 0">{lis}</div><p class="muted">Right answers against the answer key, last 7 nights.</p>'
                    f'{cite(murl, lead.get("as_of", as_of))}<div class="more"><a href="{base}/m/{slug_of(lead)}">Full table &rarr;</a></div></div>')
     pick = drift_pick(ms)
     if pick:
