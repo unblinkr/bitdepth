@@ -1,23 +1,29 @@
 {
   "schema": "bitdepth.or.v1",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "items": [
     {
       "model": "openai/gpt-oss-120b",
       "tag": "siliconflow/fp8",
-      "movement": -31.7,
+      "movement": -27.2,
+      "compared": "mean exact of the last 3 nights minus the first 3"
+    },
+    {
+      "model": "deepseek/deepseek-v4-pro",
+      "tag": "deepinfra/fp8/priority",
+      "movement": 14.6,
+      "compared": "mean exact of the last 3 nights minus the first 3"
+    },
+    {
+      "model": "deepseek/deepseek-v4-pro",
+      "tag": "deepinfra/fp8",
+      "movement": 13.2,
       "compared": "mean exact of the last 3 nights minus the first 3"
     },
     {
       "model": "deepseek/deepseek-v4-pro",
       "tag": "siliconflow/fp8",
-      "movement": -16.0,
-      "compared": "mean exact of the last 3 nights minus the first 3"
-    },
-    {
-      "model": "google/gemma-4-31b-it",
-      "tag": "modal",
-      "movement": -10.0,
+      "movement": -19.9,
       "compared": "mean exact of the last 3 nights minus the first 3"
     }
   ],

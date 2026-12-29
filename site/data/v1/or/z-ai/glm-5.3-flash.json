@@ -2,9 +2,9 @@
   "schema": "bitdepth.or.v1",
   "model": "z-ai/glm-5.3-flash",
   "label": "glm-5.3-flash",
-  "as_of": "2026-12-28",
-  "nights": 62,
-  "endpoint_count": 71,
+  "as_of": "2026-12-29",
+  "nights": 63,
+  "endpoint_count": 72,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
   "primary_columns": [
@@ -20,7 +20,7 @@
       "price_out_per_m": 0.25
     },
     {
-      "grade": "B",
+      "grade": "C",
       "price_out_per_m": 0.25
     },
     {
@@ -33,23 +33,23 @@
     },
     {
       "grade": "A",
-      "price_out_per_m": 0.385
+      "price_out_per_m": 0.4
     },
     {
-      "grade": "A",
+      "grade": "C",
+      "price_out_per_m": 0.4
+    },
+    {
+      "grade": "C",
+      "price_out_per_m": 0.4
+    },
+    {
+      "grade": "C",
       "price_out_per_m": 0.4
     },
     {
       "grade": "A",
-      "price_out_per_m": 0.4
-    },
-    {
-      "grade": "B",
-      "price_out_per_m": 0.4
-    },
-    {
-      "grade": "B",
-      "price_out_per_m": 0.4
+      "price_out_per_m": 0.5
     },
     {
       "grade": "A",
@@ -60,11 +60,7 @@
       "price_out_per_m": 0.5
     },
     {
-      "grade": "B",
-      "price_out_per_m": 0.5
-    },
-    {
-      "grade": "B",
+      "grade": "C",
       "price_out_per_m": 0.5
     },
     {
@@ -80,23 +76,61 @@
       "price_out_per_m": 0.625
     },
     {
-      "grade": "B",
+      "grade": "A",
+      "price_out_per_m": 0.65
+    },
+    {
+      "grade": "C",
       "price_out_per_m": 0.75
     }
   ],
   "noise_floor": {
     "math": 97.5,
-    "json": 88.6,
+    "json": 88.8,
     "string": 87.1,
     "needle": 100.0,
     "echo": 100.0
   },
   "stable_families": [
     "math",
+    "json",
     "needle",
     "echo"
   ],
   "endpoints": [
+    {
+      "tag": "ornn/fp8",
+      "provider_slug": "ornn",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 1,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.058,
+      "price_out_per_m": 0.2,
+      "state": "no_data",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "absent on 3 or more nights",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "held": true
+    },
     {
       "tag": "particle-ai/global/flex",
       "provider_slug": "particle-ai",
@@ -155,10 +189,7 @@
       "grade_columns": null,
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-23",
       "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
+      "grade_window": null,
       "nightly_exact": [],
       "trust_reason": "lost ZDR 2026-12-23",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
@@ -169,7 +200,7 @@
       "provider_slug": "hyperbolic",
       "declared_quant": "bf16",
       "declared_changed": false,
-      "nights": 11,
+      "nights": 12,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -191,41 +222,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "held": true
-    },
-    {
-      "tag": "dekallm",
-      "provider_slug": "dekallm",
-      "declared_quant": "unknown",
-      "declared_changed": false,
-      "nights": 15,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.08,
-      "price_out_per_m": 0.4,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "held": true
@@ -235,7 +233,7 @@
       "provider_slug": "inworld",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 7,
+      "nights": 8,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -257,8 +255,41 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "held": true
+    },
+    {
+      "tag": "dekallm",
+      "provider_slug": "dekallm",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 16,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.08,
+      "price_out_per_m": 0.4,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "held": true
@@ -300,7 +331,7 @@
       "provider_slug": "mistral",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 20,
+      "nights": 21,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -322,11 +353,44 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2027-01-04",
+      "held": true
+    },
+    {
+      "tag": "streamlake/fp8",
+      "provider_slug": "streamlake",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 18,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.0885,
+      "price_out_per_m": 0.295,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
       "held": true
     },
     {
@@ -362,78 +426,11 @@
       "held": true
     },
     {
-      "tag": "streamlake/fp8",
-      "provider_slug": "streamlake",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 17,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.0885,
-      "price_out_per_m": 0.295,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "held": true
-    },
-    {
-      "tag": "river",
-      "provider_slug": "river",
-      "declared_quant": "unknown",
-      "declared_changed": false,
-      "nights": 29,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.12,
-      "price_out_per_m": 0.4,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "grade_publishes_on": "2026-12-30",
-      "held": true
-    },
-    {
       "tag": "pareto-inference/nvfp4",
       "provider_slug": "pareto-inference",
       "declared_quant": "nvfp4",
       "declared_changed": false,
-      "nights": 24,
+      "nights": 25,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -455,8 +452,76 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "grade_publishes_on": "2026-12-30",
+      "held": true
+    },
+    {
+      "tag": "river",
+      "provider_slug": "river",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 30,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.12,
+      "price_out_per_m": 0.4,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "grade_publishes_on": "2026-12-30",
+      "held": true
+    },
+    {
+      "tag": "inceptron/fp8",
+      "provider_slug": "inceptron",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 32,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.16,
+      "price_out_per_m": 0.5,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
@@ -467,15 +532,15 @@
       "provider_slug": "sail-research",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 98.0,
       "exact_sd": 2.5,
-      "string": 91.0,
-      "self_agree": 96.9,
+      "string": 91.3,
+      "self_agree": 97.0,
       "families": {
         "math": 99.4,
         "json": 100.0,
-        "string": 91.0,
+        "string": 91.3,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -515,8 +580,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -642,57 +707,27 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
-    },
-    {
-      "tag": "inceptron/fp8",
-      "provider_slug": "inceptron",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 31,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.16,
-      "price_out_per_m": 0.5,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "grade_publishes_on": "2026-12-30",
-      "held": true
     },
     {
       "tag": "parasail/fast",
       "provider_slug": "parasail",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 97.9,
-      "exact_sd": 2.5,
-      "string": 90.9,
-      "self_agree": 96.2,
+      "exact_sd": 2.4,
+      "string": 91.2,
+      "self_agree": 96.3,
       "families": {
-        "math": 98.3,
+        "math": 98.4,
         "json": 100.0,
-        "string": 90.9,
+        "string": 91.2,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -734,8 +769,8 @@
         "Task accuracy: 97.3% on 150 graded prompts, 2.7 points below the best endpoint. This column rates A within 2.6 points."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -861,6 +896,10 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
     },
@@ -915,263 +954,36 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.11,
-      "price_out_per_m": 0.6,
-      "state": "held",
-      "grade": "pending",
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
+      "grade": "U",
       "grade_columns": null,
-      "grade_reason": "provider notice period",
+      "grade_reason": "not rated while flagged: lost ZDR 2026-12-29",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
-      "held": true
-    },
-    {
-      "tag": "hyperbolic/bf16",
-      "provider_slug": "hyperbolic",
-      "declared_quant": "bf16",
-      "declared_changed": false,
-      "nights": 3,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": null,
-      "price_out_per_m": null,
-      "state": "untrusted",
-      "grade": "U",
-      "grade_columns": null,
-      "grade_reason": "not rated while flagged: delisted 2026-12-18",
-      "grade_what_would_change": [],
-      "grade_window": null,
-      "nightly_exact": [],
-      "trust_reason": "delisted 2026-12-18",
-      "trust_source_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
-      "held": true
-    },
-    {
-      "tag": "morph/turbo",
-      "provider_slug": "morph",
-      "declared_quant": "nvfp4",
-      "declared_changed": false,
-      "nights": 4,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": null,
-      "price_out_per_m": null,
-      "state": "untrusted",
-      "grade": "U",
-      "grade_columns": null,
-      "grade_reason": "not rated while flagged: lost ZDR 2026-12-18",
-      "grade_what_would_change": [],
-      "grade_window": null,
-      "nightly_exact": [],
-      "trust_reason": "lost ZDR 2026-12-18",
+      "trust_reason": "lost ZDR 2026-12-29",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
       "held": true
-    },
-    {
-      "tag": "parasail/fp8",
-      "provider_slug": "parasail",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 26,
-      "exact": 97.8,
-      "exact_sd": 2.6,
-      "string": 87.8,
-      "self_agree": 96.7,
-      "families": {
-        "math": 99.5,
-        "json": 100.0,
-        "string": 87.8,
-        "needle": 100.0,
-        "echo": 100.0
-      },
-      "movement": 0.4,
-      "movement_flag": false,
-      "price_in_per_m": 0.15,
-      "price_out_per_m": 0.5,
-      "state": "within",
-      "grade": "B",
-      "grade_columns": {
-        "M": {
-          "letter": "A",
-          "nights_outside": 0,
-          "nights": 7
-        },
-        "T": {
-          "letter": "B",
-          "task_pct": 97.3,
-          "points_below_best": 2.7,
-          "allowance": 2.6,
-          "graded_prompts": 150
-        },
-        "D": {
-          "letter": "A",
-          "declared": "fp8",
-          "changed": false,
-          "declared_nights": 7,
-          "window_nights": 7
-        },
-        "R": {
-          "letter": "A",
-          "error_pct": 0.0,
-          "truncation_pct": 0.0,
-          "misrouted": 0
-        }
-      },
-      "grade_reason": "task accuracy 2.7 points below the best endpoint (noise allowance 2.6)",
-      "grade_what_would_change": [
-        "Task accuracy: 97.3% on 150 graded prompts, 2.7 points below the best endpoint. This column rates A within 2.6 points."
-      ],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [
-        {
-          "date": "2026-11-19",
-          "exact": 98.6
-        },
-        {
-          "date": "2026-11-23",
-          "exact": 97.9
-        },
-        {
-          "date": "2026-11-26",
-          "exact": 97.2
-        },
-        {
-          "date": "2026-11-30",
-          "exact": null
-        },
-        {
-          "date": "2026-12-03",
-          "exact": 95.8
-        },
-        {
-          "date": "2026-12-07",
-          "exact": 97.9
-        },
-        {
-          "date": "2026-12-09",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-10",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-11",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-12",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-13",
-          "exact": 96.7
-        },
-        {
-          "date": "2026-12-14",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-15",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-16",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-17",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-18",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-19",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-20",
-          "exact": 98.3
-        },
-        {
-          "date": "2026-12-21",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-22",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-23",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-24",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-25",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-26",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-27",
-          "exact": 95.0
-        },
-        {
-          "date": "2026-12-28",
-          "exact": 100.0
-        }
-      ]
     },
     {
       "tag": "deepinfra/fp4",
       "provider_slug": "deepinfra",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
-      "exact": 97.7,
+      "nights": 32,
+      "exact": 97.8,
       "exact_sd": 3.1,
-      "string": 92.1,
+      "string": 92.3,
       "self_agree": 97.8,
       "families": {
-        "math": 99.5,
+        "math": 99.6,
         "json": 100.0,
-        "string": 92.1,
+        "string": 92.3,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -1211,8 +1023,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -1338,6 +1150,241 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
+        }
+      ]
+    },
+    {
+      "tag": "hyperbolic/bf16",
+      "provider_slug": "hyperbolic",
+      "declared_quant": "bf16",
+      "declared_changed": false,
+      "nights": 3,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: delisted 2026-12-18",
+      "grade_what_would_change": [],
+      "grade_window": null,
+      "nightly_exact": [],
+      "trust_reason": "delisted 2026-12-18",
+      "trust_source_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
+      "held": true
+    },
+    {
+      "tag": "morph/turbo",
+      "provider_slug": "morph",
+      "declared_quant": "nvfp4",
+      "declared_changed": false,
+      "nights": 4,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "not rated while flagged: lost ZDR 2026-12-18",
+      "grade_what_would_change": [],
+      "grade_window": null,
+      "nightly_exact": [],
+      "trust_reason": "lost ZDR 2026-12-18",
+      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
+      "held": true
+    },
+    {
+      "tag": "parasail/fp8",
+      "provider_slug": "parasail",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 27,
+      "exact": 97.8,
+      "exact_sd": 2.6,
+      "string": 88.3,
+      "self_agree": 96.8,
+      "families": {
+        "math": 99.6,
+        "json": 100.0,
+        "string": 88.3,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": 0.4,
+      "movement_flag": false,
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.5,
+      "state": "within",
+      "grade": "A",
+      "grade_columns": {
+        "M": {
+          "letter": "A",
+          "nights_outside": 0,
+          "nights": 7
+        },
+        "T": {
+          "letter": "A",
+          "task_pct": 98.0,
+          "points_below_best": 2.0,
+          "allowance": 2.3,
+          "graded_prompts": 150
+        },
+        "D": {
+          "letter": "A",
+          "declared": "fp8",
+          "changed": false,
+          "declared_nights": 7,
+          "window_nights": 7
+        },
+        "R": {
+          "letter": "A",
+          "error_pct": 0.0,
+          "truncation_pct": 0.0,
+          "misrouted": 0
+        }
+      },
+      "grade_reason": "all columns A",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [
+        {
+          "date": "2026-11-19",
+          "exact": 98.6
+        },
+        {
+          "date": "2026-11-23",
+          "exact": 97.9
+        },
+        {
+          "date": "2026-11-26",
+          "exact": 97.2
+        },
+        {
+          "date": "2026-11-30",
+          "exact": null
+        },
+        {
+          "date": "2026-12-03",
+          "exact": 95.8
+        },
+        {
+          "date": "2026-12-07",
+          "exact": 97.9
+        },
+        {
+          "date": "2026-12-09",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-10",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-11",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-12",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-13",
+          "exact": 96.7
+        },
+        {
+          "date": "2026-12-14",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-15",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-16",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-17",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-18",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-19",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-20",
+          "exact": 98.3
+        },
+        {
+          "date": "2026-12-21",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-22",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-23",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-24",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-25",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-26",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-27",
+          "exact": 95.0
+        },
+        {
+          "date": "2026-12-28",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
     },
@@ -1346,7 +1393,7 @@
       "provider_slug": "pearl-research",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 15,
+      "nights": 16,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -1368,8 +1415,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "held": true
@@ -1379,15 +1426,15 @@
       "provider_slug": "sail-research",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 97.7,
       "exact_sd": 2.6,
-      "string": 87.3,
+      "string": 87.7,
       "self_agree": 97.5,
       "families": {
         "math": 99.5,
         "json": 100.0,
-        "string": 87.3,
+        "string": 87.7,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -1405,8 +1452,8 @@
         },
         "T": {
           "letter": "A",
-          "task_pct": 98.7,
-          "points_below_best": 1.3,
+          "task_pct": 99.3,
+          "points_below_best": 0.7,
           "allowance": 2.0,
           "graded_prompts": 150
         },
@@ -1427,8 +1474,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -1554,70 +1601,40 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
-    },
-    {
-      "tag": "doubleword/fp4",
-      "provider_slug": "doubleword",
-      "declared_quant": "fp4",
-      "declared_changed": false,
-      "nights": 20,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.1,
-      "price_out_per_m": 0.34,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "grade_publishes_on": "2026-12-30",
-      "held": true
     },
     {
       "tag": "fireworks/flex",
       "provider_slug": "fireworks",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 24,
-      "exact": 97.5,
+      "nights": 25,
+      "exact": 97.6,
       "exact_sd": 2.9,
-      "string": 88.8,
-      "self_agree": 96.0,
+      "string": 89.3,
+      "self_agree": 96.1,
       "families": {
         "math": 99.6,
         "json": 100.0,
-        "string": 88.8,
+        "string": 89.3,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -1.0,
+      "movement": 1.3,
       "movement_flag": false,
       "price_in_per_m": 0.075,
       "price_out_per_m": 0.25,
-      "state": "within",
-      "grade": "B",
+      "state": "outside",
+      "grade": "C",
       "grade_columns": {
         "M": {
-          "letter": "A",
-          "nights_outside": 0,
+          "letter": "C",
+          "nights_outside": 1,
           "nights": 7
         },
         "T": {
@@ -1641,13 +1658,13 @@
           "misrouted": 0
         }
       },
-      "grade_reason": "declared precision absent",
+      "grade_reason": "match outside the floor on 1 of 7 nights; declared precision absent",
       "grade_what_would_change": [
-        "Declared precision: not declared on OpenRouter. This column rates A when a precision is declared and stays the same for the window."
+        "Match: outside the noise floor on 1 of 7 nights. This column rates A when every night in the window is within the floor."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -1745,6 +1762,10 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
     },
@@ -1813,6 +1834,39 @@
       "held": true
     },
     {
+      "tag": "fireworks/spot/flex",
+      "provider_slug": "fireworks",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 20,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.0375,
+      "price_out_per_m": 0.125,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "held": true
+    },
+    {
       "tag": "morph/fp8",
       "provider_slug": "morph",
       "declared_quant": "fp8",
@@ -1877,199 +1931,26 @@
       "held": true
     },
     {
-      "tag": "fireworks/spot",
-      "provider_slug": "fireworks",
-      "declared_quant": "unknown",
-      "declared_changed": false,
-      "nights": 20,
-      "exact": 97.3,
-      "exact_sd": 3.1,
-      "string": 86.0,
-      "self_agree": 100.0,
-      "families": {
-        "math": 100.0,
-        "json": 100.0,
-        "string": 86.0,
-        "needle": 100.0,
-        "echo": 100.0
-      },
-      "movement": 1.1,
-      "movement_flag": false,
-      "price_in_per_m": 0.075,
-      "price_out_per_m": 0.25,
-      "state": "within",
-      "grade": "B",
-      "grade_columns": {
-        "M": {
-          "letter": "A",
-          "nights_outside": 0,
-          "nights": 7
-        },
-        "T": {
-          "letter": "A",
-          "task_pct": 98.0,
-          "points_below_best": 2.0,
-          "allowance": 2.3,
-          "graded_prompts": 150
-        },
-        "D": {
-          "letter": "B",
-          "declared": "unknown",
-          "changed": false,
-          "declared_nights": 0,
-          "window_nights": 7
-        },
-        "R": {
-          "letter": "A",
-          "error_pct": 0.0,
-          "truncation_pct": 0.0,
-          "misrouted": 0
-        }
-      },
-      "grade_reason": "declared precision absent",
-      "grade_what_would_change": [
-        "Declared precision: not declared on OpenRouter. This column rates A when a precision is declared and stays the same for the window."
-      ],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [
-        {
-          "date": "2026-12-09",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-10",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-11",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-12",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-13",
-          "exact": 95.0
-        },
-        {
-          "date": "2026-12-14",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-15",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-16",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-17",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-18",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-19",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-20",
-          "exact": 95.0
-        },
-        {
-          "date": "2026-12-21",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-22",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-23",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-24",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-25",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-26",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-27",
-          "exact": 96.7
-        },
-        {
-          "date": "2026-12-28",
-          "exact": 100.0
-        }
-      ]
-    },
-    {
-      "tag": "open-inference/fp4",
-      "provider_slug": "open-inference",
-      "declared_quant": "fp4",
-      "declared_changed": false,
-      "nights": 9,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": null,
-      "price_out_per_m": null,
-      "state": "untrusted",
-      "grade": "U",
-      "grade_columns": null,
-      "grade_reason": "not rated while flagged: lost ZDR 2026-12-13",
-      "grade_what_would_change": [],
-      "grade_window": null,
-      "nightly_exact": [],
-      "trust_reason": "lost ZDR 2026-12-13",
-      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
-      "held": true
-    },
-    {
       "tag": "baseten/fp8",
       "provider_slug": "baseten",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 31,
-      "exact": 97.2,
+      "nights": 32,
+      "exact": 97.3,
       "exact_sd": 2.6,
-      "string": 88.5,
-      "self_agree": 97.1,
+      "string": 88.9,
+      "self_agree": 97.2,
       "families": {
         "math": 97.9,
         "json": 100.0,
-        "string": 88.5,
+        "string": 88.9,
         "needle": 100.0,
         "echo": 100.0
       },
       "movement": 3.3,
       "movement_flag": false,
-      "price_in_per_m": 0.1155,
-      "price_out_per_m": 0.385,
+      "price_in_per_m": 0.195,
+      "price_out_per_m": 0.65,
       "state": "within",
       "grade": "A",
       "grade_columns": {
@@ -2080,8 +1961,8 @@
         },
         "T": {
           "letter": "A",
-          "task_pct": 98.7,
-          "points_below_best": 1.3,
+          "task_pct": 99.3,
+          "points_below_best": 0.7,
           "allowance": 2.0,
           "graded_prompts": 150
         },
@@ -2102,8 +1983,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -2229,6 +2110,10 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
     },
@@ -2237,7 +2122,7 @@
       "provider_slug": "cohere",
       "declared_quant": "nvfp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -2259,19 +2144,19 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
       "held": true
     },
     {
-      "tag": "fireworks/spot/flex",
-      "provider_slug": "fireworks",
-      "declared_quant": "unknown",
+      "tag": "open-inference/fp4",
+      "provider_slug": "open-inference",
+      "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 19,
+      "nights": 9,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -2285,18 +2170,17 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.0375,
-      "price_out_per_m": 0.125,
-      "state": "held",
-      "grade": "pending",
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
+      "grade": "U",
       "grade_columns": null,
-      "grade_reason": "provider notice period",
+      "grade_reason": "not rated while flagged: lost ZDR 2026-12-13",
       "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
+      "grade_window": null,
       "nightly_exact": [],
+      "trust_reason": "lost ZDR 2026-12-13",
+      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
       "held": true
     },
     {
@@ -2396,86 +2280,164 @@
       "held": true
     },
     {
-      "tag": "particle-ai/nvfp4/fast",
-      "provider_slug": "particle-ai",
-      "declared_quant": "nvfp4",
+      "tag": "fireworks/spot",
+      "provider_slug": "fireworks",
+      "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 20,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
+      "nights": 21,
+      "exact": 97.1,
+      "exact_sd": 3.1,
+      "string": 86.7,
+      "self_agree": 100.0,
       "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
+        "math": 100.0,
+        "json": 100.0,
+        "string": 86.7,
+        "needle": 100.0,
+        "echo": 100.0
       },
-      "movement": null,
+      "movement": -1.1,
       "movement_flag": false,
-      "price_in_per_m": 0.4,
-      "price_out_per_m": 1.3,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "held": true
-    },
-    {
-      "tag": "near-ai/fp8",
-      "provider_slug": "near-ai",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 31,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
+      "price_in_per_m": 0.075,
+      "price_out_per_m": 0.25,
+      "state": "within",
+      "grade": "B",
+      "grade_columns": {
+        "M": {
+          "letter": "A",
+          "nights_outside": 0,
+          "nights": 7
+        },
+        "T": {
+          "letter": "A",
+          "task_pct": 98.7,
+          "points_below_best": 1.3,
+          "allowance": 2.0,
+          "graded_prompts": 150
+        },
+        "D": {
+          "letter": "B",
+          "declared": "unknown",
+          "changed": false,
+          "declared_nights": 0,
+          "window_nights": 7
+        },
+        "R": {
+          "letter": "A",
+          "error_pct": 0.0,
+          "truncation_pct": 0.0,
+          "misrouted": 0
+        }
       },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.08,
-      "price_out_per_m": 0.5,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+      "grade_reason": "declared precision absent",
+      "grade_what_would_change": [
+        "Declared precision: not declared on OpenRouter. This column rates A when a precision is declared and stays the same for the window."
       ],
-      "nightly_exact": [],
-      "grade_publishes_on": "2026-12-30",
-      "held": true
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [
+        {
+          "date": "2026-12-09",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-10",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-11",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-12",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-13",
+          "exact": 95.0
+        },
+        {
+          "date": "2026-12-14",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-15",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-16",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-17",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-18",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-19",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-20",
+          "exact": 95.0
+        },
+        {
+          "date": "2026-12-21",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-22",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-23",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-24",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-25",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-26",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-27",
+          "exact": 96.7
+        },
+        {
+          "date": "2026-12-28",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 93.3
+        }
+      ]
     },
     {
       "tag": "coreweave/nvfp4",
       "provider_slug": "coreweave",
       "declared_quant": "nvfp4",
       "declared_changed": false,
-      "nights": 31,
-      "exact": 96.9,
+      "nights": 32,
+      "exact": 97.0,
       "exact_sd": 2.7,
-      "string": 90.2,
-      "self_agree": 95.8,
+      "string": 90.5,
+      "self_agree": 95.9,
       "families": {
         "math": 98.3,
         "json": 100.0,
-        "string": 90.2,
+        "string": 90.5,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -2493,8 +2455,8 @@
         },
         "T": {
           "letter": "A",
-          "task_pct": 99.3,
-          "points_below_best": 0.7,
+          "task_pct": 100.0,
+          "points_below_best": 0.0,
           "allowance": 2.0,
           "graded_prompts": 150
         },
@@ -2515,8 +2477,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -2642,8 +2604,46 @@
         {
           "date": "2026-12-28",
           "exact": 93.3
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
+    },
+    {
+      "tag": "doubleword/fp4",
+      "provider_slug": "doubleword",
+      "declared_quant": "fp4",
+      "declared_changed": false,
+      "nights": 21,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.1,
+      "price_out_per_m": 0.34,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "grade_publishes_on": "2026-12-30",
+      "held": true
     },
     {
       "tag": "nebius/fp4",
@@ -2672,12 +2672,45 @@
       "grade_reason": "not rated while flagged: lost ZDR 2026-12-25",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "trust_reason": "lost ZDR 2026-12-25",
       "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
+      "held": true
+    },
+    {
+      "tag": "particle-ai/nvfp4/fast",
+      "provider_slug": "particle-ai",
+      "declared_quant": "nvfp4",
+      "declared_changed": false,
+      "nights": 21,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.4,
+      "price_out_per_m": 1.3,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
       "held": true
     },
     {
@@ -2713,11 +2746,11 @@
       "held": true
     },
     {
-      "tag": "kt/fp8",
-      "provider_slug": "kt",
+      "tag": "near-ai/fp8",
+      "provider_slug": "near-ai",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 7,
+      "nights": 32,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -2731,26 +2764,27 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.075,
-      "price_out_per_m": 0.25,
+      "price_in_per_m": 0.08,
+      "price_out_per_m": 0.5,
       "state": "held",
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
+      "grade_publishes_on": "2026-12-30",
       "held": true
     },
     {
-      "tag": "reka",
-      "provider_slug": "reka",
-      "declared_quant": "unknown",
+      "tag": "baidu/fp8",
+      "provider_slug": "baidu",
+      "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 27,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -2764,16 +2798,16 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.225,
-      "price_out_per_m": 0.75,
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.5,
       "state": "held",
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
@@ -2784,7 +2818,7 @@
       "provider_slug": "friendli",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 22,
+      "nights": 23,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -2806,44 +2840,10 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
-      "held": true
-    },
-    {
-      "tag": "baidu/fp8",
-      "provider_slug": "baidu",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 26,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.15,
-      "price_out_per_m": 0.5,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "grade_publishes_on": "2026-12-30",
       "held": true
     },
     {
@@ -2851,19 +2851,19 @@
       "provider_slug": "fireworks",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 31,
-      "exact": 96.2,
+      "nights": 32,
+      "exact": 96.3,
       "exact_sd": 3.4,
-      "string": 83.8,
-      "self_agree": 94.4,
+      "string": 84.3,
+      "self_agree": 94.5,
       "families": {
         "math": 99.6,
         "json": 100.0,
-        "string": 83.8,
+        "string": 84.3,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -0.9,
+      "movement": 3.5,
       "movement_flag": false,
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.5,
@@ -2901,8 +2901,8 @@
         "Declared precision: not declared on OpenRouter. This column rates A when a precision is declared and stays the same for the window."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -3028,15 +3028,19 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
     },
     {
-      "tag": "modelrun/fp4",
-      "provider_slug": "modelrun",
-      "declared_quant": "fp4",
+      "tag": "reka",
+      "provider_slug": "reka",
+      "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 20,
+      "nights": 32,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -3050,19 +3054,19 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.15,
-      "price_out_per_m": 0.5,
+      "price_in_per_m": 0.225,
+      "price_out_per_m": 0.75,
       "state": "held",
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
-      "grade_publishes_on": "2027-01-04",
+      "grade_publishes_on": "2026-12-30",
       "held": true
     },
     {
@@ -3070,15 +3074,15 @@
       "provider_slug": "siliconflow",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 31,
-      "exact": 96.2,
+      "nights": 32,
+      "exact": 96.3,
       "exact_sd": 3.8,
-      "string": 83.7,
-      "self_agree": 93.8,
+      "string": 84.3,
+      "self_agree": 93.9,
       "families": {
-        "math": 99.6,
+        "math": 99.7,
         "json": 100.0,
-        "string": 83.7,
+        "string": 84.3,
         "needle": 100.0,
         "echo": 99.7
       },
@@ -3118,8 +3122,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -3245,30 +3249,34 @@
         {
           "date": "2026-12-28",
           "exact": 100.0
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
         }
       ]
     },
     {
-      "tag": "fireworks/us",
+      "tag": "fireworks/us/spot",
       "provider_slug": "fireworks",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 28,
-      "exact": 96.0,
-      "exact_sd": 3.1,
-      "string": 83.5,
-      "self_agree": 95.6,
+      "nights": 21,
+      "exact": 96.2,
+      "exact_sd": 3.4,
+      "string": 86.2,
+      "self_agree": 100.0,
       "families": {
-        "math": 99.7,
+        "math": 100.0,
         "json": 100.0,
-        "string": 83.5,
+        "string": 86.2,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": 0.8,
+      "movement": -2.2,
       "movement_flag": false,
-      "price_in_per_m": 0.225,
-      "price_out_per_m": 0.75,
+      "price_in_per_m": 0.1125,
+      "price_out_per_m": 0.375,
       "state": "within",
       "grade": "B",
       "grade_columns": {
@@ -3279,9 +3287,9 @@
         },
         "T": {
           "letter": "B",
-          "task_pct": 96.7,
-          "points_below_best": 3.3,
-          "allowance": 2.9,
+          "task_pct": 97.3,
+          "points_below_best": 2.7,
+          "allowance": 2.6,
           "graded_prompts": 150
         },
         "D": {
@@ -3298,14 +3306,159 @@
           "misrouted": 0
         }
       },
-      "grade_reason": "task accuracy 3.3 points below the best endpoint (noise allowance 2.9); declared precision absent",
+      "grade_reason": "task accuracy 2.7 points below the best endpoint (noise allowance 2.6); declared precision absent",
       "grade_what_would_change": [
-        "Task accuracy: 96.7% on 150 graded prompts, 3.3 points below the best endpoint. This column rates A within 2.9 points.",
+        "Task accuracy: 97.3% on 150 graded prompts, 2.7 points below the best endpoint. This column rates A within 2.6 points.",
         "Declared precision: not declared on OpenRouter. This column rates A when a precision is declared and stays the same for the window."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [
+        {
+          "date": "2026-12-09",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-10",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-11",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-12",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-13",
+          "exact": 91.7
+        },
+        {
+          "date": "2026-12-14",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-15",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-16",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-17",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-18",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-19",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-20",
+          "exact": 95.0
+        },
+        {
+          "date": "2026-12-21",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-22",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-23",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-24",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-25",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-26",
+          "exact": 100.0
+        },
+        {
+          "date": "2026-12-27",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-28",
+          "exact": 93.3
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 100.0
+        }
+      ]
+    },
+    {
+      "tag": "fireworks/us",
+      "provider_slug": "fireworks",
+      "declared_quant": "unknown",
+      "declared_changed": false,
+      "nights": 29,
+      "exact": 96.1,
+      "exact_sd": 3.1,
+      "string": 84.1,
+      "self_agree": 95.6,
+      "families": {
+        "math": 99.7,
+        "json": 100.0,
+        "string": 84.1,
+        "needle": 100.0,
+        "echo": 100.0
+      },
+      "movement": 0.8,
+      "movement_flag": false,
+      "price_in_per_m": 0.225,
+      "price_out_per_m": 0.75,
+      "state": "outside",
+      "grade": "C",
+      "grade_columns": {
+        "M": {
+          "letter": "C",
+          "nights_outside": 1,
+          "nights": 7
+        },
+        "T": {
+          "letter": "B",
+          "task_pct": 97.3,
+          "points_below_best": 2.7,
+          "allowance": 2.6,
+          "graded_prompts": 150
+        },
+        "D": {
+          "letter": "B",
+          "declared": "unknown",
+          "changed": false,
+          "declared_nights": 0,
+          "window_nights": 7
+        },
+        "R": {
+          "letter": "A",
+          "error_pct": 0.0,
+          "truncation_pct": 0.0,
+          "misrouted": 0
+        }
+      },
+      "grade_reason": "match outside the floor on 1 of 7 nights; task accuracy 2.7 points below the best endpoint (noise allowance 2.6); declared precision absent",
+      "grade_what_would_change": [
+        "Match: outside the noise floor on 1 of 7 nights. This column rates A when every night in the window is within the floor."
+      ],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -3419,148 +3572,10 @@
         {
           "date": "2026-12-28",
           "exact": 93.3
-        }
-      ]
-    },
-    {
-      "tag": "fireworks/us/spot",
-      "provider_slug": "fireworks",
-      "declared_quant": "unknown",
-      "declared_changed": false,
-      "nights": 20,
-      "exact": 96.0,
-      "exact_sd": 3.3,
-      "string": 85.5,
-      "self_agree": 100.0,
-      "families": {
-        "math": 100.0,
-        "json": 100.0,
-        "string": 85.5,
-        "needle": 100.0,
-        "echo": 100.0
-      },
-      "movement": -2.2,
-      "movement_flag": false,
-      "price_in_per_m": 0.1125,
-      "price_out_per_m": 0.375,
-      "state": "within",
-      "grade": "B",
-      "grade_columns": {
-        "M": {
-          "letter": "A",
-          "nights_outside": 0,
-          "nights": 7
-        },
-        "T": {
-          "letter": "B",
-          "task_pct": 96.7,
-          "points_below_best": 3.3,
-          "allowance": 2.9,
-          "graded_prompts": 150
-        },
-        "D": {
-          "letter": "B",
-          "declared": "unknown",
-          "changed": false,
-          "declared_nights": 0,
-          "window_nights": 7
-        },
-        "R": {
-          "letter": "A",
-          "error_pct": 0.0,
-          "truncation_pct": 0.0,
-          "misrouted": 0
-        }
-      },
-      "grade_reason": "task accuracy 3.3 points below the best endpoint (noise allowance 2.9); declared precision absent",
-      "grade_what_would_change": [
-        "Task accuracy: 96.7% on 150 graded prompts, 3.3 points below the best endpoint. This column rates A within 2.9 points.",
-        "Declared precision: not declared on OpenRouter. This column rates A when a precision is declared and stays the same for the window."
-      ],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [
-        {
-          "date": "2026-12-09",
-          "exact": 93.3
         },
         {
-          "date": "2026-12-10",
+          "date": "2026-12-29",
           "exact": 100.0
-        },
-        {
-          "date": "2026-12-11",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-12",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-13",
-          "exact": 91.7
-        },
-        {
-          "date": "2026-12-14",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-15",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-16",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-17",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-18",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-19",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-20",
-          "exact": 95.0
-        },
-        {
-          "date": "2026-12-21",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-22",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-23",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-24",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-25",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-26",
-          "exact": 100.0
-        },
-        {
-          "date": "2026-12-27",
-          "exact": 93.3
-        },
-        {
-          "date": "2026-12-28",
-          "exact": 93.3
         }
       ]
     },
@@ -3633,7 +3648,7 @@
       "provider_slug": "makora",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -3655,8 +3670,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
@@ -3727,38 +3742,72 @@
       "held": true
     },
     {
+      "tag": "modelrun/fp4",
+      "provider_slug": "modelrun",
+      "declared_quant": "fp4",
+      "declared_changed": false,
+      "nights": 21,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.5,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "grade_publishes_on": "2027-01-04",
+      "held": true
+    },
+    {
       "tag": "crusoe/fp4",
       "provider_slug": "crusoe",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 95.3,
       "exact_sd": 3.4,
-      "string": 87.8,
-      "self_agree": 95.7,
+      "string": 88.3,
+      "self_agree": 95.8,
       "families": {
         "math": 99.4,
         "json": 100.0,
-        "string": 87.8,
+        "string": 88.3,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -0.5,
+      "movement": -2.8,
       "movement_flag": false,
       "price_in_per_m": 0.12,
       "price_out_per_m": 0.4,
-      "state": "within",
-      "grade": "A",
+      "state": "outside",
+      "grade": "C",
       "grade_columns": {
         "M": {
-          "letter": "A",
-          "nights_outside": 0,
+          "letter": "C",
+          "nights_outside": 2,
           "nights": 7
         },
         "T": {
           "letter": "A",
-          "task_pct": 98.7,
-          "points_below_best": 1.3,
+          "task_pct": 99.3,
+          "points_below_best": 0.7,
           "allowance": 2.0,
           "graded_prompts": 150
         },
@@ -3776,11 +3825,13 @@
           "misrouted": 0
         }
       },
-      "grade_reason": "all columns A",
-      "grade_what_would_change": [],
+      "grade_reason": "match outside the floor on 2 of 7 nights",
+      "grade_what_would_change": [
+        "Match: outside the noise floor on 2 of 7 nights. This column rates A when every night in the window is within the floor."
+      ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -3906,8 +3957,45 @@
         {
           "date": "2026-12-28",
           "exact": 93.3
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 93.3
         }
       ]
+    },
+    {
+      "tag": "kt/fp8",
+      "provider_slug": "kt",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 8,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.075,
+      "price_out_per_m": 0.25,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "held": true
     },
     {
       "tag": "tenstorrent/fp8",
@@ -4038,74 +4126,40 @@
       "held": true
     },
     {
-      "tag": "z-ai/fp8",
-      "provider_slug": "z-ai",
-      "declared_quant": "fp8",
-      "declared_changed": false,
-      "nights": 31,
-      "exact": null,
-      "exact_sd": null,
-      "string": null,
-      "self_agree": null,
-      "families": {
-        "math": null,
-        "json": null,
-        "string": null,
-        "needle": null,
-        "echo": null
-      },
-      "movement": null,
-      "movement_flag": false,
-      "price_in_per_m": 0.15,
-      "price_out_per_m": 0.5,
-      "state": "held",
-      "grade": "pending",
-      "grade_columns": null,
-      "grade_reason": "provider notice period",
-      "grade_what_would_change": [],
-      "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
-      ],
-      "nightly_exact": [],
-      "grade_publishes_on": "2027-01-04",
-      "held": true
-    },
-    {
       "tag": "modal/fp4",
       "provider_slug": "modal",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 92.5,
-      "exact_sd": 8.0,
-      "string": 81.5,
+      "exact_sd": 7.9,
+      "string": 82.1,
       "self_agree": 91.9,
       "families": {
-        "math": 94.3,
+        "math": 94.5,
         "json": 99.9,
-        "string": 81.5,
+        "string": 82.1,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": 2.0,
+      "movement": -0.2,
       "movement_flag": false,
       "price_in_per_m": 0.15,
       "price_out_per_m": 0.5,
-      "state": "within",
-      "grade": "B",
+      "state": "outside",
+      "grade": "C",
       "grade_columns": {
         "M": {
-          "letter": "A",
-          "nights_outside": 0,
+          "letter": "C",
+          "nights_outside": 1,
           "nights": 7
         },
         "T": {
-          "letter": "B",
-          "task_pct": 96.3,
-          "points_below_best": 3.7,
-          "allowance": 3.3,
-          "graded_prompts": 134
+          "letter": "A",
+          "task_pct": 97.9,
+          "points_below_best": 2.1,
+          "allowance": 2.4,
+          "graded_prompts": 141
         },
         "D": {
           "letter": "A",
@@ -4121,13 +4175,13 @@
           "misrouted": 0
         }
       },
-      "grade_reason": "task accuracy 3.7 points below the best endpoint (noise allowance 3.3)",
+      "grade_reason": "match outside the floor on 1 of 7 nights",
       "grade_what_would_change": [
-        "Task accuracy: 96.3% on 134 graded prompts, 3.7 points below the best endpoint. This column rates A within 3.3 points."
+        "Match: outside the noise floor on 1 of 7 nights. This column rates A when every night in the window is within the floor."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -4253,8 +4307,46 @@
         {
           "date": "2026-12-28",
           "exact": 93.3
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 93.3
         }
       ]
+    },
+    {
+      "tag": "z-ai/fp8",
+      "provider_slug": "z-ai",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 32,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.5,
+      "state": "held",
+      "grade": "pending",
+      "grade_columns": null,
+      "grade_reason": "provider notice period",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
+      "nightly_exact": [],
+      "grade_publishes_on": "2027-01-04",
+      "held": true
     },
     {
       "tag": "kt",
@@ -4293,7 +4385,7 @@
       "provider_slug": "wafer",
       "declared_quant": "nvfp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -4307,16 +4399,16 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.065,
-      "price_out_per_m": 0.24,
+      "price_in_per_m": 0.15,
+      "price_out_per_m": 0.5,
       "state": "held",
       "grade": "pending",
       "grade_columns": null,
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
@@ -4327,7 +4419,7 @@
       "provider_slug": "digitalocean",
       "declared_quant": "unknown",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -4349,8 +4441,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
@@ -4361,28 +4453,28 @@
       "provider_slug": "inference-net",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 91.5,
       "exact_sd": 3.6,
-      "string": 79.0,
-      "self_agree": 89.0,
+      "string": 79.7,
+      "self_agree": 88.9,
       "families": {
-        "math": 98.0,
+        "math": 98.1,
         "json": 100.0,
-        "string": 79.0,
+        "string": 79.7,
         "needle": 100.0,
-        "echo": 98.4
+        "echo": 98.5
       },
       "movement": -0.9,
       "movement_flag": false,
       "price_in_per_m": 0.13,
       "price_out_per_m": 0.4,
-      "state": "within",
-      "grade": "B",
+      "state": "outside",
+      "grade": "C",
       "grade_columns": {
         "M": {
-          "letter": "A",
-          "nights_outside": 0,
+          "letter": "C",
+          "nights_outside": 1,
           "nights": 7
         },
         "T": {
@@ -4406,13 +4498,13 @@
           "misrouted": 0
         }
       },
-      "grade_reason": "task accuracy 4.7 points below the best endpoint (noise allowance 3.5)",
+      "grade_reason": "match outside the floor on 1 of 7 nights; task accuracy 4.7 points below the best endpoint (noise allowance 3.5)",
       "grade_what_would_change": [
-        "Task accuracy: 95.3% on 150 graded prompts, 4.7 points below the best endpoint. This column rates A within 3.5 points."
+        "Match: outside the noise floor on 1 of 7 nights. This column rates A when every night in the window is within the floor."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -4538,6 +4630,10 @@
         {
           "date": "2026-12-28",
           "exact": 93.3
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 93.3
         }
       ]
     },
@@ -4546,28 +4642,28 @@
       "provider_slug": "inference-net",
       "declared_quant": "fp4",
       "declared_changed": false,
-      "nights": 31,
+      "nights": 32,
       "exact": 91.5,
-      "exact_sd": 5.0,
-      "string": 77.1,
-      "self_agree": 86.6,
+      "exact_sd": 4.9,
+      "string": 77.9,
+      "self_agree": 86.4,
       "families": {
         "math": 98.0,
         "json": 99.7,
-        "string": 77.1,
+        "string": 77.9,
         "needle": 100.0,
         "echo": 98.6
       },
-      "movement": 1.6,
+      "movement": -0.6,
       "movement_flag": false,
       "price_in_per_m": 0.13,
       "price_out_per_m": 0.4,
-      "state": "within",
-      "grade": "B",
+      "state": "outside",
+      "grade": "C",
       "grade_columns": {
         "M": {
-          "letter": "A",
-          "nights_outside": 0,
+          "letter": "C",
+          "nights_outside": 1,
           "nights": 7
         },
         "T": {
@@ -4591,13 +4687,13 @@
           "misrouted": 0
         }
       },
-      "grade_reason": "task accuracy 4.7 points below the best endpoint (noise allowance 3.5)",
+      "grade_reason": "match outside the floor on 1 of 7 nights; task accuracy 4.7 points below the best endpoint (noise allowance 3.5)",
       "grade_what_would_change": [
-        "Task accuracy: 95.3% on 150 graded prompts, 4.7 points below the best endpoint. This column rates A within 3.5 points."
+        "Match: outside the noise floor on 1 of 7 nights. This column rates A when every night in the window is within the floor."
       ],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [
         {
@@ -4723,6 +4819,10 @@
         {
           "date": "2026-12-28",
           "exact": 86.7
+        },
+        {
+          "date": "2026-12-29",
+          "exact": 93.3
         }
       ]
     },
@@ -4731,7 +4831,7 @@
       "provider_slug": "wafer",
       "declared_quant": "nvfp4",
       "declared_changed": false,
-      "nights": 30,
+      "nights": 31,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -4753,8 +4853,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2026-12-30",
@@ -4765,7 +4865,7 @@
       "provider_slug": "ionstream",
       "declared_quant": "nvfp4",
       "declared_changed": false,
-      "nights": 5,
+      "nights": 6,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -4779,17 +4879,20 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": null,
-      "price_out_per_m": null,
+      "price_in_per_m": 0.07,
+      "price_out_per_m": 0.25,
       "state": "untrusted",
       "grade": "U",
       "grade_columns": null,
-      "grade_reason": "not rated while flagged: lost ZDR 2026-12-22",
+      "grade_reason": "not rated while flagged: delisted 2026-12-22; listed again 2026-12-23, 1 of 7 fresh nights",
       "grade_what_would_change": [],
-      "grade_window": null,
+      "grade_window": [
+        "2026-12-23",
+        "2026-12-29"
+      ],
       "nightly_exact": [],
-      "trust_reason": "lost ZDR 2026-12-22",
-      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
+      "trust_reason": "delisted 2026-12-22; listed again 2026-12-23, 1 of 7 fresh nights",
+      "trust_source_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
       "held": true
     },
     {
@@ -4829,7 +4932,7 @@
       "provider_slug": "mistral",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 11,
+      "nights": 12,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -4851,8 +4954,8 @@
       "grade_reason": "absent on 3 or more nights",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-22",
-        "2026-12-28"
+        "2026-12-23",
+        "2026-12-29"
       ],
       "nightly_exact": [],
       "held": true
@@ -4897,8 +5000,8 @@
     },
     {
       "tag": "ionstream/nvfp4",
-      "reason": "lost ZDR 2026-12-22",
-      "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
+      "reason": "delisted 2026-12-22; listed again 2026-12-23, 1 of 7 fresh nights",
+      "source_url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints"
     },
     {
       "tag": "kt",
@@ -4963,6 +5066,11 @@
     {
       "tag": "particle-ai/nvfp4/flex",
       "reason": "lost ZDR 2026-11-25",
+      "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
+    },
+    {
+      "tag": "particle-ai/nvfp4/us",
+      "reason": "lost ZDR 2026-12-29",
       "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {

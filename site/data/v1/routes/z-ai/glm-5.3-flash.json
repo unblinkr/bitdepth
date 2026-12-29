@@ -2,108 +2,66 @@
   "schema": "bitdepth.routelist.v1",
   "model": "z-ai/glm-5.3-flash",
   "label": "glm-5.3-flash",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident), once the provider's notice period has ended; allowed endpoints ordered by blended price, cheapest first",
   "allow": [
-    "fireworks/flex",
     "siliconflow/fp8",
     "fireworks/us/spot",
     "coreweave/nvfp4",
-    "crusoe/fp4",
-    "inference-net/fp4",
-    "inference-net/us",
     "deepinfra/fp4",
-    "modal/fp4",
     "parasail/fp8",
     "sail-research/fp4",
     "sail-research/us",
-    "parasail/fast",
-    "fireworks/us"
+    "parasail/fast"
   ],
   "allowed": [
     {
-      "tag": "fireworks/flex",
-      "declared_quant": "unknown",
-      "nights": 24,
-      "blended_price_per_m": 0.1187
-    },
-    {
       "tag": "siliconflow/fp8",
       "declared_quant": "fp8",
-      "nights": 31,
+      "nights": 32,
       "blended_price_per_m": 0.175
     },
     {
       "tag": "fireworks/us/spot",
       "declared_quant": "unknown",
-      "nights": 20,
+      "nights": 21,
       "blended_price_per_m": 0.1781
     },
     {
       "tag": "coreweave/nvfp4",
       "declared_quant": "nvfp4",
-      "nights": 31,
+      "nights": 32,
       "blended_price_per_m": 0.185
-    },
-    {
-      "tag": "crusoe/fp4",
-      "declared_quant": "fp4",
-      "nights": 31,
-      "blended_price_per_m": 0.19
-    },
-    {
-      "tag": "inference-net/fp4",
-      "declared_quant": "fp4",
-      "nights": 31,
-      "blended_price_per_m": 0.1975
-    },
-    {
-      "tag": "inference-net/us",
-      "declared_quant": "fp4",
-      "nights": 31,
-      "blended_price_per_m": 0.1975
     },
     {
       "tag": "deepinfra/fp4",
       "declared_quant": "fp4",
-      "nights": 31,
-      "blended_price_per_m": 0.2375
-    },
-    {
-      "tag": "modal/fp4",
-      "declared_quant": "fp4",
-      "nights": 31,
+      "nights": 32,
       "blended_price_per_m": 0.2375
     },
     {
       "tag": "parasail/fp8",
       "declared_quant": "fp8",
-      "nights": 26,
+      "nights": 27,
       "blended_price_per_m": 0.2375
     },
     {
       "tag": "sail-research/fp4",
       "declared_quant": "fp4",
-      "nights": 31,
+      "nights": 32,
       "blended_price_per_m": 0.2875
     },
     {
       "tag": "sail-research/us",
       "declared_quant": "fp4",
-      "nights": 31,
+      "nights": 32,
       "blended_price_per_m": 0.2875
     },
     {
       "tag": "parasail/fast",
       "declared_quant": "fp4",
-      "nights": 31,
+      "nights": 32,
       "blended_price_per_m": 0.2969
-    },
-    {
-      "tag": "fireworks/us",
-      "declared_quant": "unknown",
-      "nights": 28,
-      "blended_price_per_m": 0.3563
     }
   ],
   "excluded": [
@@ -128,6 +86,10 @@
       "why": "in its provider notice period"
     },
     {
+      "tag": "crusoe/fp4",
+      "why": "rated C"
+    },
+    {
       "tag": "darkbloom/fp4",
       "why": "delisted 2026-12-16"
     },
@@ -145,7 +107,11 @@
     },
     {
       "tag": "fireworks",
-      "why": "would also match fireworks/spot/flex"
+      "why": "would also match fireworks/flex, fireworks/spot/flex, fireworks/us"
+    },
+    {
+      "tag": "fireworks/flex",
+      "why": "rated C"
     },
     {
       "tag": "fireworks/spot",
@@ -154,6 +120,10 @@
     {
       "tag": "fireworks/spot/flex",
       "why": "in its provider notice period"
+    },
+    {
+      "tag": "fireworks/us",
+      "why": "rated C"
     },
     {
       "tag": "friendli",
@@ -180,6 +150,14 @@
       "why": "in its provider notice period"
     },
     {
+      "tag": "inference-net/fp4",
+      "why": "rated C"
+    },
+    {
+      "tag": "inference-net/us",
+      "why": "rated C"
+    },
+    {
       "tag": "inworld",
       "why": "lost ZDR 2026-12-22"
     },
@@ -189,7 +167,7 @@
     },
     {
       "tag": "ionstream/nvfp4",
-      "why": "lost ZDR 2026-12-22"
+      "why": "delisted 2026-12-22; listed again 2026-12-23, 1 of 7 fresh nights"
     },
     {
       "tag": "kt",
@@ -214,6 +192,10 @@
     {
       "tag": "mistral/fp8",
       "why": "in its provider notice period"
+    },
+    {
+      "tag": "modal/fp4",
+      "why": "rated C"
     },
     {
       "tag": "modelrun/fp4",
@@ -248,6 +230,10 @@
       "why": "lost ZDR 2026-12-13"
     },
     {
+      "tag": "ornn/fp8",
+      "why": "in its provider notice period"
+    },
+    {
       "tag": "parasail/fp4",
       "why": "delisted 2026-11-19"
     },
@@ -277,7 +263,7 @@
     },
     {
       "tag": "particle-ai/nvfp4/us",
-      "why": "in its provider notice period"
+      "why": "lost ZDR 2026-12-29"
     },
     {
       "tag": "pearl-research/fp4",
@@ -343,20 +329,14 @@
   "openrouter": {
     "provider": {
       "only": [
-        "fireworks/flex",
         "siliconflow/fp8",
         "fireworks/us/spot",
         "coreweave/nvfp4",
-        "crusoe/fp4",
-        "inference-net/fp4",
-        "inference-net/us",
         "deepinfra/fp4",
-        "modal/fp4",
         "parasail/fp8",
         "sail-research/fp4",
         "sail-research/us",
-        "parasail/fast",
-        "fireworks/us"
+        "parasail/fast"
       ],
       "sort": "price",
       "allow_fallbacks": true
