@@ -2,9 +2,10 @@
   "schema": "bitdepth.routelist.v1",
   "model": "google/gemma-4-31b-it",
   "label": "gemma-4-31b-it",
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident), once the provider's notice period has ended; allowed endpoints ordered by blended price, cheapest first",
   "allow": [
+    "primeintellect/fp8",
     "coreweave/fp4",
     "deepinfra/fp8/flex",
     "parasail/fp8",
@@ -15,52 +16,58 @@
   ],
   "allowed": [
     {
+      "tag": "primeintellect/fp8",
+      "declared_quant": "fp8",
+      "nights": 29,
+      "blended_price_per_m": 0.0715
+    },
+    {
       "tag": "coreweave/fp4",
       "declared_quant": "fp4",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.16
     },
     {
       "tag": "deepinfra/fp8/flex",
       "declared_quant": "fp8",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.2
     },
     {
       "tag": "parasail/fp8",
       "declared_quant": "fp8",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.2125
     },
     {
       "tag": "deepinfra/turbo",
       "declared_quant": "fp4",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.2288
     },
     {
       "tag": "deepinfra/fp8",
       "declared_quant": "fp8",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.25
     },
     {
       "tag": "deepinfra/fp8/priority",
       "declared_quant": "fp8",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.375
     },
     {
       "tag": "siliconflow/fp8",
       "declared_quant": "fp8",
-      "nights": 32,
+      "nights": 33,
       "blended_price_per_m": 0.8125
     }
   ],
   "excluded": [
     {
       "tag": "akashml/fp4",
-      "why": "in its provider notice period"
+      "why": "rated C"
     },
     {
       "tag": "amazon-bedrock/us-east-2",
@@ -155,10 +162,6 @@
       "why": "delisted 2026-11-16"
     },
     {
-      "tag": "primeintellect/fp8",
-      "why": "in its provider notice period"
-    },
-    {
       "tag": "sambanova",
       "why": "in its provider notice period"
     },
@@ -170,6 +173,7 @@
   "openrouter": {
     "provider": {
       "only": [
+        "primeintellect/fp8",
         "coreweave/fp4",
         "deepinfra/fp8/flex",
         "parasail/fp8",
