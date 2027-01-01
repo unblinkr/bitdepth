@@ -2,14 +2,14 @@
   "schema": "bitdepth.routelist.v1",
   "model": "openai/gpt-oss-120b",
   "label": "gpt-oss-120b",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "rule": "state within and 7+ nights (the check_before_route rule) and no trust flag (delisted, lost ZDR, open incident), once the provider's notice period has ended; allowed endpoints ordered by blended price, cheapest first",
   "allow": [
     "near-ai/fp4",
     "coreweave/fp4",
     "deepinfra/bf16",
-    "crusoe/bf16",
     "primeintellect/fp4",
+    "crusoe/bf16",
     "digitalocean",
     "baseten/fp4",
     "baseten/fp4/us",
@@ -20,61 +20,61 @@
     {
       "tag": "near-ai/fp4",
       "declared_quant": "fp4",
-      "nights": 64,
+      "nights": 65,
       "blended_price_per_m": 0.06
     },
     {
       "tag": "coreweave/fp4",
       "declared_quant": "fp4",
-      "nights": 64,
+      "nights": 65,
       "blended_price_per_m": 0.065
     },
     {
       "tag": "deepinfra/bf16",
       "declared_quant": "bf16",
-      "nights": 64,
+      "nights": 65,
       "blended_price_per_m": 0.0703
-    },
-    {
-      "tag": "crusoe/bf16",
-      "declared_quant": "bf16",
-      "nights": 64,
-      "blended_price_per_m": 0.1
     },
     {
       "tag": "primeintellect/fp4",
       "declared_quant": "fp4",
-      "nights": 59,
-      "blended_price_per_m": 0.1285
+      "nights": 60,
+      "blended_price_per_m": 0.095
+    },
+    {
+      "tag": "crusoe/bf16",
+      "declared_quant": "bf16",
+      "nights": 65,
+      "blended_price_per_m": 0.1
     },
     {
       "tag": "digitalocean",
       "declared_quant": "unknown",
-      "nights": 64,
+      "nights": 65,
       "blended_price_per_m": 0.15
     },
     {
       "tag": "baseten/fp4",
       "declared_quant": "fp4",
-      "nights": 64,
-      "blended_price_per_m": 0.154
+      "nights": 65,
+      "blended_price_per_m": 0.26
     },
     {
       "tag": "baseten/fp4/us",
       "declared_quant": "fp4",
-      "nights": 64,
-      "blended_price_per_m": 0.154
+      "nights": 65,
+      "blended_price_per_m": 0.26
     },
     {
       "tag": "parasail/fp4",
       "declared_quant": "fp4",
-      "nights": 64,
+      "nights": 65,
       "blended_price_per_m": 0.2625
     },
     {
       "tag": "parasail/fast",
       "declared_quant": "fp4",
-      "nights": 55,
+      "nights": 56,
       "blended_price_per_m": 0.3
     }
   ],
@@ -174,8 +174,8 @@
         "near-ai/fp4",
         "coreweave/fp4",
         "deepinfra/bf16",
-        "crusoe/bf16",
         "primeintellect/fp4",
+        "crusoe/bf16",
         "digitalocean",
         "baseten/fp4",
         "baseten/fp4/us",
