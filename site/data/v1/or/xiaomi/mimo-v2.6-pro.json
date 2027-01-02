@@ -2,9 +2,9 @@
   "schema": "bitdepth.or.v1",
   "model": "xiaomi/mimo-v2.6-pro",
   "label": "mimo-v2.6-pro",
-  "as_of": "2027-01-01",
-  "nights": 66,
-  "endpoint_count": 7,
+  "as_of": "2027-01-02",
+  "nights": 67,
+  "endpoint_count": 8,
   "reference_rule": "plurality across all endpoints (fewer than two declare bf16 or fp16)",
   "method_url": "https://bitdepth.dev/method",
   "primary_columns": [
@@ -26,9 +26,9 @@
     }
   ],
   "noise_floor": {
-    "math": 70.8,
+    "math": 70.9,
     "json": 100.0,
-    "string": 85.8,
+    "string": 85.9,
     "needle": 100.0,
     "echo": 100.0
   },
@@ -71,23 +71,56 @@
       "held": true
     },
     {
+      "tag": "inworld/fp8",
+      "provider_slug": "inworld",
+      "declared_quant": "fp8",
+      "declared_changed": false,
+      "nights": 1,
+      "exact": null,
+      "exact_sd": null,
+      "string": null,
+      "self_agree": null,
+      "families": {
+        "math": null,
+        "json": null,
+        "string": null,
+        "needle": null,
+        "echo": null
+      },
+      "movement": null,
+      "movement_flag": false,
+      "price_in_per_m": 0.3655,
+      "price_out_per_m": 0.7395,
+      "state": "no_data",
+      "grade": "U",
+      "grade_columns": null,
+      "grade_reason": "absent on 3 or more nights",
+      "grade_what_would_change": [],
+      "grade_window": [
+        "2026-12-27",
+        "2027-01-02"
+      ],
+      "nightly_exact": [],
+      "held": true
+    },
+    {
       "tag": "primalabs/fp8",
       "provider_slug": "primalabs",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 35,
-      "exact": 96.6,
+      "nights": 36,
+      "exact": 96.5,
       "exact_sd": 3.7,
-      "string": 70.4,
-      "self_agree": 90.4,
+      "string": 70.3,
+      "self_agree": 90.5,
       "families": {
-        "math": 88.4,
+        "math": 88.7,
         "json": 100.0,
-        "string": 70.4,
+        "string": 70.3,
         "needle": 100.0,
         "echo": 100.0
       },
-      "movement": -1.6,
+      "movement": 0.5,
       "movement_flag": false,
       "price_in_per_m": 0.792,
       "price_out_per_m": 1.584,
@@ -101,9 +134,9 @@
         },
         "T": {
           "letter": "A",
-          "task_pct": 90.0,
-          "points_below_best": 2.7,
-          "allowance": 6.5,
+          "task_pct": 89.3,
+          "points_below_best": 3.4,
+          "allowance": 6.6,
           "graded_prompts": 150
         },
         "D": {
@@ -123,8 +156,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-26",
-        "2027-01-01"
+        "2026-12-27",
+        "2027-01-02"
       ],
       "nightly_exact": [
         {
@@ -266,6 +299,10 @@
         {
           "date": "2027-01-01",
           "exact": 93.3
+        },
+        {
+          "date": "2027-01-02",
+          "exact": 92.9
         }
       ]
     },
@@ -274,7 +311,7 @@
       "provider_slug": "xiaomi",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 35,
+      "nights": 36,
       "exact": null,
       "exact_sd": null,
       "string": null,
@@ -296,8 +333,8 @@
       "grade_reason": "provider notice period",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-26",
-        "2027-01-01"
+        "2026-12-27",
+        "2027-01-02"
       ],
       "nightly_exact": [],
       "grade_publishes_on": "2027-01-04",
@@ -308,15 +345,15 @@
       "provider_slug": "deepinfra",
       "declared_quant": "fp8",
       "declared_changed": false,
-      "nights": 35,
-      "exact": 96.0,
+      "nights": 36,
+      "exact": 96.1,
       "exact_sd": 3.9,
-      "string": 78.1,
-      "self_agree": 89.1,
+      "string": 78.8,
+      "self_agree": 89.2,
       "families": {
-        "math": 83.9,
+        "math": 84.4,
         "json": 100.0,
-        "string": 78.1,
+        "string": 78.8,
         "needle": 100.0,
         "echo": 100.0
       },
@@ -356,8 +393,8 @@
       "grade_reason": "all columns A",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-26",
-        "2027-01-01"
+        "2026-12-27",
+        "2027-01-02"
       ],
       "nightly_exact": [
         {
@@ -499,6 +536,10 @@
         {
           "date": "2027-01-01",
           "exact": 100.0
+        },
+        {
+          "date": "2027-01-02",
+          "exact": 100.0
         }
       ]
     },
@@ -521,18 +562,20 @@
       },
       "movement": null,
       "movement_flag": false,
-      "price_in_per_m": 0.3655,
-      "price_out_per_m": 0.7395,
-      "state": "held",
-      "grade": "pending",
+      "price_in_per_m": null,
+      "price_out_per_m": null,
+      "state": "untrusted",
+      "grade": "U",
       "grade_columns": null,
-      "grade_reason": "provider notice period",
+      "grade_reason": "not rated while flagged: lost ZDR 2027-01-02",
       "grade_what_would_change": [],
       "grade_window": [
-        "2026-12-26",
-        "2027-01-01"
+        "2026-12-27",
+        "2027-01-02"
       ],
       "nightly_exact": [],
+      "trust_reason": "lost ZDR 2027-01-02",
+      "trust_source_url": "https://openrouter.ai/api/v1/endpoints/zdr",
       "held": true
     },
     {
@@ -610,6 +653,11 @@
     {
       "tag": "inworld",
       "reason": "lost ZDR 2026-12-24",
+      "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
+    },
+    {
+      "tag": "inworld/us",
+      "reason": "lost ZDR 2027-01-02",
       "source_url": "https://openrouter.ai/api/v1/endpoints/zdr"
     },
     {
